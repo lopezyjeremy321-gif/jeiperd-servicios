@@ -1,0 +1,290 @@
+"""Sitio de servicios de Jeiperd Solutions (oleada 1): portada EN/ES + 6 páginas de oferta EN/ES.
+Uso: python scripts/build_site.py"""
+import json
+import shutil
+from html import escape
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SITE = ROOT / "site"
+BASE = "https://jeiperd-servicios.vercel.app"
+CAL = "https://cal.com/viralclip-studio/15min"
+MAIL = "jeremy@jeiperdservices.com"
+SAME = ["https://www.upwork.com/freelancers/~01bc45488b89bdf9de", "https://contra.com/jeremy_lopez_fjmg9qks", "https://github.com/lopezyjeremy321-gif"]
+
+OFFERS = [
+    {"id": "dmarc", "slug": {"en": "dmarc", "es": "dmarc"}, "code": "N1", "min": 150, "monthly": 49,
+     "demo": "https://pp02-dmarc-lab.vercel.app", "repo": "https://github.com/lopezyjeremy321-gif/pp02-dmarc-lab",
+     "en": {"tag": "Email security", "name": "DMARC to p=reject without losing real email",
+            "short": "Stop people sending email in your name. Every legitimate sender found and fixed first.",
+            "problem": ("Since 2024, Google and Yahoo require SPF, DKIM and DMARC from bulk senders; domains left at p=none can still be spoofed for fake invoices.", "https://support.google.com/a/answer/81126"),
+            "includes": ["Read your DMARC aggregate reports and list every service that sends as you", "Fix SPF and DKIM for each legitimate sender", "Staged plan: quarantine 25% → 100% → reject, with the exact DNS record for each step", "Rollback plan at every stage", "Monthly report: new senders, spoofing attempts, alignment rate"],
+            "steps": ["Turn on reports (one DNS record) and read 1–2 weeks of data", "Fix the senders that would break", "Tighten the policy in stages, only when the data says it is safe", "Monthly monitoring"],
+            "price_note": "setup · then monitoring", "time": "2–6 weeks (staged on purpose)",
+            "faq": [("Will my email stop working?", "Not if it is done in stages. Each step only goes ahead when at least 98% of legitimate mail is aligned for 14 days, and each step has a rollback."),
+                    ("Do you need my DNS password?", "No. You or your IT provider apply the records I give you, or you give me a limited DNS role you can revoke.")]},
+     "es": {"tag": "Seguridad de correo", "name": "DMARC a p=reject sin perder correo real",
+            "short": "Que nadie más pueda enviar correo en tu nombre. Primero se encuentra y corrige a cada remitente legítimo.",
+            "problem": ("Desde 2024 Google y Yahoo exigen SPF, DKIM y DMARC a los remitentes masivos; un dominio en p=none sigue siendo suplantable para facturas falsas.", "https://support.google.com/a/answer/81126"),
+            "includes": ["Lectura de tus reportes DMARC y lista de cada servicio que envía en tu nombre", "Corrección de SPF y DKIM de cada remitente legítimo", "Plan por etapas: cuarentena 25 % → 100 % → rechazo, con el registro DNS exacto de cada paso", "Plan de vuelta atrás en cada etapa", "Informe mensual: remitentes nuevos, intentos de suplantación y alineación"],
+            "steps": ["Activar los reportes (un registro DNS) y leer 1–2 semanas de datos", "Corregir los remitentes que se romperían", "Endurecer la política por etapas, solo cuando los datos lo permiten", "Monitoreo mensual"],
+            "price_note": "montaje · después monitoreo", "time": "2–6 semanas (por etapas, a propósito)",
+            "faq": [("¿Se me va a caer el correo?", "No si se hace por etapas. Cada paso solo avanza cuando al menos el 98 % del correo legítimo está alineado durante 14 días, y cada paso tiene vuelta atrás."),
+                    ("¿Necesitas la clave de mi DNS?", "No. Tú o tu proveedor aplican los registros que te doy, o me das un rol limitado de DNS que puedes quitar cuando quieras.")]}},
+    {"id": "accessibility", "slug": {"en": "accessibility", "es": "accesibilidad"}, "code": "N2", "min": 400, "monthly": 149,
+     "demo": "https://pp01-wcag-auditor.vercel.app", "repo": "https://github.com/lopezyjeremy321-gif/pp01-auditor-accesibilidad",
+     "en": {"tag": "Web accessibility", "name": "WCAG 2.2 AA audit and fixes for online stores",
+            "short": "Find the barriers that lock customers out, fix them in code, and keep them from coming back.",
+            "problem": ("UsableNet counted 5,114 digital accessibility lawsuits in the US in 2025, most against companies under $25M in revenue. Overlay widgets are not a fix.", "https://info.usablenet.com/2025-year-end-digital-accessibility-lawsuit-report-plain-text"),
+            "includes": ["Automated + manual audit of your key templates and their states (menu, cart, checkout, forms)", "Report in English and Spanish: each issue with screenshot, WCAG criterion and code fix", "Fixes applied or handed to your developer", "Retest with a dated report", "Monthly regression scan"],
+            "steps": ["Scope the templates that matter (home, product, cart, checkout)", "Audit with tools, keyboard and screen readers", "Fix and retest", "Monitor monthly"],
+            "price_note": "audit + fixes · then monitoring", "time": "1–3 weeks",
+            "faq": [("Will this make me 'ADA compliant'?", "No one can honestly certify that. You get documented conformance findings at a point in time, fixes and a retest. That is real evidence of good faith."),
+                    ("I already have an accessibility widget.", "Overlays do not fix the code; the FTC fined one provider $1M in 2025 over that claim. Keep or remove it, but fix the underlying issues.")]},
+     "es": {"tag": "Accesibilidad web", "name": "Auditoría y corrección WCAG 2.2 AA para tiendas en línea",
+            "short": "Encontrar las barreras que dejan fuera a tus clientes, corregirlas en el código y evitar que vuelvan.",
+            "problem": ("UsableNet contó 5.114 demandas de accesibilidad digital en EE. UU. en 2025, la mayoría contra empresas con menos de $25M de facturación. Los overlays no son la solución.", "https://info.usablenet.com/2025-year-end-digital-accessibility-lawsuit-report-plain-text"),
+            "includes": ["Auditoría automática + manual de tus plantillas clave y sus estados (menú, carrito, pago, formularios)", "Informe en español e inglés: cada problema con captura, criterio WCAG y arreglo en código", "Correcciones aplicadas o entregadas a tu desarrollador", "Re-prueba con informe fechado", "Escaneo mensual de regresiones"],
+            "steps": ["Definir las plantillas que importan (inicio, producto, carrito, pago)", "Auditar con herramientas, teclado y lectores de pantalla", "Corregir y volver a probar", "Monitoreo mensual"],
+            "price_note": "auditoría + correcciones · después monitoreo", "time": "1–3 semanas",
+            "faq": [("¿Con esto quedo 'cumpliendo la ADA'?", "Nadie puede certificarlo con honestidad. Recibes hallazgos documentados en una fecha, correcciones y una re-prueba: evidencia real de buena fe."),
+                    ("Ya tengo un widget de accesibilidad.", "Los overlays no corrigen el código; la FTC multó a un proveedor con $1M en 2025 por afirmarlo. Mantenlo o quítalo, pero corrige los problemas de fondo.")]}},
+    {"id": "msp", "slug": {"en": "msp-white-label", "es": "msp-marca-blanca"}, "code": "N3", "min": 20, "monthly": None, "unit_en": "/hour", "unit_es": "/hora",
+     "demo": "https://pp11-vigia-externo.vercel.app", "repo": "https://github.com/lopezyjeremy321-gif/pp11-vigia-externo",
+     "en": {"tag": "For IT providers (MSPs)", "name": "White-label technician and passive security reports",
+            "short": "Extra hands for your client base, under your brand: L1/L2 support, DMARC, and monthly external-risk reports.",
+            "problem": ("Verizon's 2025 DBIR found ransomware in 88% of the small-business breaches it analyzed; most small clients never see what is exposed until it is used.", "https://www.verizon.com/business/resources/infographics/2025-dbir-smb-snapshot.pdf"),
+            "includes": ["Remote L1/L2 tickets in English and Spanish, UTC-4", "DMARC rollouts for your clients", "Monthly passive attack-surface report per client, with your logo", "Plain-language explanations your clients actually read", "Work only with written authorization from each domain owner"],
+            "steps": ["15-minute call: your stack and ticket flow", "Trial: 5 hours or 3 client reports", "Monthly retainer or hourly"],
+            "price_note": "hourly · or $800–1,500/month retainer", "time": "Start within a week",
+            "faq": [("Will your name appear to my clients?", "No. Reports and emails go out under your brand."),
+                    ("Do you scan aggressively?", "No. Passive checks only (public certificate logs, DNS, one visit per site) and only with the owner's written authorization.")]},
+     "es": {"tag": "Para proveedores de TI (MSP)", "name": "Técnico de marca blanca e informes de seguridad pasiva",
+            "short": "Manos extra para tu cartera, con tu marca: soporte N1/N2, DMARC e informes mensuales de riesgo externo.",
+            "problem": ("El DBIR 2025 de Verizon encontró ransomware en el 88 % de las brechas de pymes analizadas; la mayoría no ve lo que tiene expuesto hasta que lo usan.", "https://www.verizon.com/business/resources/infographics/2025-dbir-smb-snapshot.pdf"),
+            "includes": ["Tickets remotos N1/N2 en español e inglés, UTC-4", "Implantación de DMARC para tus clientes", "Informe mensual de superficie de ataque por cliente, con tu logo", "Explicaciones en lenguaje llano que tus clientes sí leen", "Trabajo solo con autorización escrita de cada dueño de dominio"],
+            "steps": ["Llamada de 15 minutos: tu stack y tu flujo de tickets", "Prueba: 5 horas o 3 informes de clientes", "Retainer mensual o por hora"],
+            "price_note": "por hora · o retainer de $800–1.500/mes", "time": "Empiezo en una semana",
+            "faq": [("¿Mi cliente verá tu nombre?", "No. Los informes y correos salen con tu marca."),
+                    ("¿Escaneas de forma agresiva?", "No. Solo comprobaciones pasivas (registros públicos de certificados, DNS, una visita por sitio) y con autorización escrita del dueño.")]}},
+    {"id": "care", "slug": {"en": "care-plan", "es": "plan-de-cuidado"}, "code": "N9", "min": 150, "monthly": 79,
+     "demo": "https://pp01-wcag-auditor.vercel.app/informe/despues/en.html", "repo": None,
+     "en": {"tag": "Monthly", "name": "Website care plan: accessibility and security, every month",
+            "short": "Your site keeps changing; this keeps it accessible and safe after every change.",
+            "problem": ("Accessibility and security drift: a new plugin, banner or page brings old problems back. A monthly check catches them before a customer or an attacker does.", None),
+            "includes": ["Monthly accessibility regression scan with a short report", "Passive security check: certificates, security headers, DMARC, dangling DNS", "Uptime alert", "Small fixes included each month", "Plain-language summary in English or Spanish"],
+            "steps": ["Setup: baseline audit and monitoring", "Monthly report and fixes", "Cancel anytime"],
+            "price_note": "setup · then $79–199/month", "time": "Live in 3 days",
+            "faq": [("What counts as a small fix?", "Up to an agreed number of minutes per month (set in your plan): alt text, contrast, labels, headers. Bigger work is quoted first."),
+                    ("Can I cancel?", "Yes, month to month with 30 days' notice.")]},
+     "es": {"tag": "Mensual", "name": "Plan de cuidado web: accesibilidad y seguridad cada mes",
+            "short": "Tu web cambia todo el tiempo; esto la mantiene accesible y segura después de cada cambio.",
+            "problem": ("La accesibilidad y la seguridad se deterioran: un plugin, un banner o una página nueva traen problemas de vuelta. Una revisión mensual los detecta antes que un cliente o un atacante.", None),
+            "includes": ["Escaneo mensual de regresiones de accesibilidad con informe corto", "Revisión pasiva de seguridad: certificados, cabeceras, DMARC, DNS colgado", "Alerta de caída", "Arreglos pequeños incluidos cada mes", "Resumen en lenguaje llano en español o inglés"],
+            "steps": ["Montaje: auditoría base y monitoreo", "Informe mensual y arreglos", "Cancelas cuando quieras"],
+            "price_note": "montaje · después $79–199/mes", "time": "Activo en 3 días",
+            "faq": [("¿Qué cuenta como arreglo pequeño?", "Hasta los minutos al mes que fija tu plan: textos alternativos, contraste, etiquetas, cabeceras. Lo grande se cotiza antes."),
+                    ("¿Puedo cancelar?", "Sí, mes a mes con 30 días de aviso.")]}},
+    {"id": "shielded", "slug": {"en": "shielded-website", "es": "web-blindada"}, "code": "N18", "min": 600, "monthly": 149,
+     "demo": "https://pp20-web-blindada.vercel.app/demo/ceiba/", "repo": "https://github.com/lopezyjeremy321-gif/pp20-web-blindada",
+     "en": {"tag": "Law offices & contractors", "name": "Bilingual website that is accessible, private and bar-compliant",
+            "short": "For immigration and injury attorneys and contractors serving Spanish-speaking clients in the US.",
+            "problem": ("Attorney advertising rules apply to websites, privacy laws expect consent before tracking, and Spanish-speaking clients deserve the same information, not a machine translation.", None),
+            "includes": ["Native Spanish + English site meeting WCAG 2.2 AA", "Consent Mode v2 banner that honors Global Privacy Control", "Intake form with server-side validation and replies approved by a person", "Attorney advertising checklist reviewed with the responsible attorney", "Structured data and Google Business Profile guide"],
+            "steps": ["Content and checklist call", "Build and review in both languages", "Launch with measured checks (accessibility, consent, form)", "Care plan"],
+            "price_note": "setup · then $149/month care", "time": "2–3 weeks",
+            "faq": [("Is this legal advice?", "No. The checklist is reviewed with your responsible attorney before launch."),
+                    ("Who writes the Spanish?", "I do, as a native speaker; your team approves it.")]},
+     "es": {"tag": "Despachos y contratistas", "name": "Web bilingüe accesible, privada y con reglas del colegio de abogados",
+            "short": "Para abogados de inmigración y lesiones y contratistas que atienden a clientes en español en EE. UU.",
+            "problem": ("Las reglas de publicidad de abogados aplican a la web, las leyes de privacidad esperan consentimiento antes de rastrear, y los clientes en español merecen la misma información, no una traducción automática.", None),
+            "includes": ["Sitio en español nativo e inglés que cumple WCAG 2.2 AA", "Banner con Consent Mode v2 que respeta Global Privacy Control", "Formulario con validación en el servidor y respuestas aprobadas por una persona", "Lista de publicidad de abogados revisada con el abogado responsable", "Datos estructurados y guía del perfil de Google"],
+            "steps": ["Llamada de contenido y lista de control", "Construcción y revisión en ambos idiomas", "Lanzamiento con pruebas medidas (accesibilidad, consentimiento, formulario)", "Plan de cuidado"],
+            "price_note": "montaje · después $149/mes de cuidado", "time": "2–3 semanas",
+            "faq": [("¿Esto es asesoría legal?", "No. La lista se revisa con tu abogado responsable antes de publicar."),
+                    ("¿Quién escribe el español?", "Yo, como hablante nativo; tu equipo lo aprueba.")]}},
+    {"id": "automation", "slug": {"en": "email-automation", "es": "automatizacion-de-correo"}, "code": "N19", "min": 500, "monthly": 150,
+     "demo": "https://pp16-triaje-correo.vercel.app/demo/", "repo": "https://github.com/lopezyjeremy321-gif/pp16-triaje-correo",
+     "en": {"tag": "AI automation", "name": "Email triage with human approval, and Zapier → n8n migration",
+            "short": "Your inbox sorted every morning with drafts ready; nothing is sent without you. Or move your Zaps to your own server.",
+            "problem": ("Gartner expects over 40% of agentic AI projects to be cancelled by the end of 2027, often for weak risk controls. Human approval is the control.", "https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027"),
+            "includes": ["Gmail or Microsoft 365 with minimal permissions", "Categories, extracted details and drafts that cite your own answers", "Approval queue: approve, edit or reject; editing requires re-approval", "Accuracy measured on your own emails before go-live", "Optional: self-hosted n8n on a hardened server with encrypted backups"],
+            "steps": ["Map your email or your Zaps", "Build and measure on your data", "One week in parallel", "Maintenance plan"],
+            "price_note": "setup · then $150–400/month", "time": "1–2 weeks (n8n migration 2–3)",
+            "faq": [("Can the AI send emails on its own?", "No. Sending goes through one function that requires a person's approval of the exact text."),
+                    ("Is n8n always cheaper than Zapier?", "No. With a small Zapier bill it may not pay off; the calculator in the demo shows the break-even honestly.")]},
+     "es": {"tag": "Automatización con IA", "name": "Triaje de correo con aprobación humana y migración de Zapier a n8n",
+            "short": "Tu bandeja ordenada cada mañana con borradores listos; nada sale sin ti. O pasa tus Zaps a tu propio servidor.",
+            "problem": ("Gartner prevé que más del 40 % de los proyectos de IA agéntica se cancelarán antes de fines de 2027, a menudo por falta de controles de riesgo. La aprobación humana es el control.", "https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027"),
+            "includes": ["Gmail o Microsoft 365 con permisos mínimos", "Categorías, datos extraídos y borradores que citan tus propias respuestas", "Cola de aprobación: aprobar, editar o rechazar; editar exige volver a aprobar", "Precisión medida con tus propios correos antes de activar", "Opcional: n8n en tu propio servidor endurecido, con copias cifradas"],
+            "steps": ["Mapear tu correo o tus Zaps", "Construir y medir con tus datos", "Una semana en paralelo", "Plan de mantenimiento"],
+            "price_note": "montaje · después $150–400/mes", "time": "1–2 semanas (migración n8n 2–3)",
+            "faq": [("¿La IA puede enviar correos sola?", "No. El envío pasa por una única función que exige la aprobación de una persona del texto exacto."),
+                    ("¿n8n siempre sale más barato que Zapier?", "No. Con una factura pequeña de Zapier puede no compensar; la calculadora del demo muestra el punto de equilibrio con honestidad.")]}},
+]
+
+UI = {
+    "en": {"skip": "Skip to content", "theme": "Dark / light", "other": "Español", "services": "Services", "book": "Book 15 min",
+           "kicker": "Security · accessibility · automation", "h1": "Small businesses, <span class=\"u\">properly protected</span>. In English and Spanish.",
+           "lede": "I fix the things that quietly cost you customers or expose you: spoofable email, inaccessible stores, risky automations. Every claim is measured, and every demo is public.",
+           "proof": [("40/40", "seeded accessibility barriers detected in my audit demo"), ("0", "emails sent without human approval in the triage demo"), ("15/15", "seeded risks found by the passive monitor")],
+           "offers_h": "What I do", "how_h": "How I work", "how": ["I measure before I promise: every demo publishes its real numbers, including the bad ones.", "No certificates or guarantees I cannot back: you get documented findings, fixes and retests.", "Human approval for anything an AI or an automation sends.", "Native Spanish, working English, UTC-4 (overlaps US East)."],
+           "about_h": "About", "about": "Jeremy López, Santo Domingo, Dominican Republic. Independent since 2023; before that, technical specialist at Jetragua (2022–2023). Python, Node.js, Linux, Docker, AWS. Every project below has a public demo and its source code.",
+           "from": "from", "includes": "What is included", "how_it": "How it works", "time": "Timeline", "demo": "See the live demo", "code": "Source code", "faq": "Questions", "why": "Why it matters", "source": "Source",
+           "talk": "Talk about your case", "talk_t": "15 minutes, no commitment. Or write to", "back": "All services", "foot": "Prices are starting points; each project is quoted in writing before any work."},
+    "es": {"skip": "Saltar al contenido", "theme": "Oscuro / claro", "other": "English", "services": "Servicios", "book": "Agenda 15 min",
+           "kicker": "Seguridad · accesibilidad · automatización", "h1": "Pequeñas empresas, <span class=\"u\">bien protegidas</span>. En español e inglés.",
+           "lede": "Arreglo lo que en silencio te cuesta clientes o te expone: correo suplantable, tiendas inaccesibles, automatizaciones riesgosas. Cada afirmación está medida y cada demo es pública.",
+           "proof": [("40/40", "barreras de accesibilidad sembradas detectadas en mi demo de auditoría"), ("0", "correos enviados sin aprobación humana en el demo de triaje"), ("15/15", "riesgos sembrados encontrados por el monitor pasivo")],
+           "offers_h": "Qué hago", "how_h": "Cómo trabajo", "how": ["Mido antes de prometer: cada demo publica sus cifras reales, también las malas.", "Nada de certificados ni garantías que no pueda respaldar: hallazgos documentados, correcciones y re-pruebas.", "Aprobación humana para todo lo que envía una IA o una automatización.", "Español nativo, inglés de trabajo, UTC-4 (coincide con el este de EE. UU.)."],
+           "about_h": "Sobre mí", "about": "Jeremy López, Santo Domingo, República Dominicana. Independiente desde 2023; antes, especialista técnico en Jetragua (2022–2023). Python, Node.js, Linux, Docker, AWS. Cada servicio tiene un demo público y su código fuente.",
+           "from": "desde", "includes": "Qué incluye", "how_it": "Cómo funciona", "time": "Plazo", "demo": "Ver el demo en vivo", "code": "Código fuente", "faq": "Preguntas", "why": "Por qué importa", "source": "Fuente",
+           "talk": "Hablemos de tu caso", "talk_t": "15 minutos, sin compromiso. O escribe a", "back": "Todos los servicios", "foot": "Los precios son de partida; cada proyecto se cotiza por escrito antes de empezar."},
+}
+
+
+def path_of(o, lang):
+    return ("/es/" if lang == "es" else "/") + o["slug"][lang] + "/"
+
+
+def price_html(o, lang):
+    t = UI[lang]
+    unit = o.get("unit_" + lang, "")
+    p = f'{t["from"]} <b>${o["min"]:,}</b>{unit}'
+    if o.get("monthly"):
+        p += f' + ${o["monthly"]}/{"mes" if lang == "es" else "mo"}'
+    return p
+
+
+def shell(lang, path, alt, title, desc, body, jsonld):
+    t = UI[lang]
+    home = "/es/" if lang == "es" else "/"
+    ld = "".join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>' for j in jsonld)
+    return f"""<!doctype html>
+<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{escape(title)}</title><meta name="description" content="{escape(desc)}">
+<link rel="canonical" href="{BASE}{path}"><link rel="alternate" hreflang="{'en' if lang == 'es' else 'es'}" href="{BASE}{alt}"><link rel="alternate" hreflang="{lang}" href="{BASE}{path}">
+<meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(desc)}"><meta property="og:url" content="{BASE}{path}"><meta property="og:type" content="website">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="preload" href="/fonts/Archivo-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css"><script src="/theme.js" defer></script>{ld}</head>
+<body><a class="skip" href="#main">{t['skip']}</a>
+<header class="wrap top"><a class="brand" href="{home}"><span class="mk" aria-hidden="true">J</span>Jeiperd Solutions</a>
+<nav aria-label="{'Principal' if lang == 'es' else 'Main'}"><a href="{home}#servicios">{t['services']}</a><a href="{alt}" lang="{'en' if lang == 'es' else 'es'}">{t['other']}</a><button class="theme-btn" id="theme" type="button">{t['theme']}</button><a class="cta" href="{CAL}">{t['book']}</a></nav></header>
+<main id="main" class="wrap">{body}</main>
+<footer class="wrap"><div class="row"><span>Jeiperd Solutions · Jeremy López</span><a href="mailto:{MAIL}">{MAIL}</a><a href="{SAME[0]}">Upwork</a><a href="{SAME[1]}">Contra</a><a href="{SAME[2]}">GitHub</a></div><p>{t['foot']}</p></footer></body></html>"""
+
+
+def org_ld(lang):
+    return {"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Jeiperd Solutions", "url": BASE + ("/es/" if lang == "es" else "/"),
+            "email": MAIL, "areaServed": ["US", "ES", "DO"], "availableLanguage": ["en", "es"], "founder": {"@type": "Person", "name": "Jeremy López"}, "sameAs": SAME,
+            "hasOfferCatalog": {"@type": "OfferCatalog", "name": UI[lang]["services"], "itemListElement": [
+                {"@type": "Offer", "url": BASE + path_of(o, lang), "price": o["min"], "priceCurrency": "USD",
+                 "itemOffered": {"@type": "Service", "name": o[lang]["name"], "description": o[lang]["short"]}} for o in OFFERS]}}
+
+
+def home(lang):
+    t = UI[lang]
+    proof = "".join(f"<li><b>{a}</b> {escape(b)}</li>" for a, b in t["proof"])
+    cards = "".join(f'<li class="offer"><span class="tag">{escape(o[lang]["tag"])}</span><h3><a href="{path_of(o, lang)}">{escape(o[lang]["name"])}</a></h3>'
+                    f'<p>{escape(o[lang]["short"])}</p><p class="price">{price_html(o, lang)}</p></li>' for o in OFFERS)
+    how = "".join(f"<li>{escape(x)}</li>" for x in t["how"])
+    body = (f'<div class="hero"><div><p class="eyebrow">{t["kicker"]}</p><h1>{t["h1"]}</h1><p class="lede">{escape(t["lede"])}</p>'
+            f'<div class="actions"><a class="btn" href="{CAL}">{t["book"]}</a><a class="btn ghost" href="#servicios">{t["services"]}</a></div></div><ul class="proof">{proof}</ul></div>'
+            f'<section id="servicios" aria-labelledby="off"><h2 id="off">{t["offers_h"]}</h2><ul class="offers">{cards}</ul></section>'
+            f'<section aria-labelledby="hw"><div class="cols"><div><h2 id="hw">{t["how_h"]}</h2><ul class="checks">{how}</ul></div>'
+            f'<div><h2>{t["about_h"]}</h2><p>{escape(t["about"])}</p></div></div></section>'
+            f'<section aria-labelledby="tk"><h2 id="tk">{t["talk"]}</h2><p>{t["talk_t"]} <a href="mailto:{MAIL}">{MAIL}</a>.</p><p><a class="btn" href="{CAL}">{t["book"]}</a></p></section>')
+    path, alt = ("/es/", "/") if lang == "es" else ("/", "/es/")
+    title = "Jeiperd Solutions · seguridad, accesibilidad y automatización" if lang == "es" else "Jeiperd Solutions · security, accessibility and automation"
+    return shell(lang, path, alt, title, t["lede"], body, [org_ld(lang)])
+
+
+def offer(o, lang):
+    t, d = UI[lang], o[lang]
+    inc = "".join(f"<li>{escape(x)}</li>" for x in d["includes"])
+    steps = "".join(f"<li><span>{escape(x)}</span></li>" for x in d["steps"])
+    faq = "".join(f"<details><summary>{escape(q)}</summary><p>{escape(a)}</p></details>" for q, a in d["faq"])
+    prob, src = d["problem"]
+    prob_html = escape(prob) + (f' <a href="{src}">{t["source"]}</a>' if src else "")
+    links = f'<a class="btn" href="{o["demo"]}">{t["demo"]}</a>' + (f'<a class="btn ghost" href="{o["repo"]}">{t["code"]}</a>' if o.get("repo") else "")
+    body = (f'<div class="hero"><div><p class="eyebrow">{o["code"]} · {escape(d["tag"])}</p><h1>{escape(d["name"])}</h1><p class="lede">{escape(d["short"])}</p>'
+            f'<div class="actions">{links}</div></div>'
+            f'<div class="card" role="group" aria-label="{"Precio" if lang == "es" else "Price"}"><div class="big">${o["min"]:,}{o.get("unit_" + lang, "")}</div><p class="small">{t["from"]} · {escape(d["price_note"])}</p>'
+            f'<p class="small">{t["time"]}: {escape(d["time"])}</p><a class="btn" href="{CAL}">{t["book"]}</a></div></div>'
+            f'<section aria-labelledby="why"><h2 id="why">{t["why"]}</h2><p class="problem">{prob_html}</p></section>'
+            f'<section aria-labelledby="inc"><div class="cols"><div><h2 id="inc">{t["includes"]}</h2><ul class="checks">{inc}</ul></div>'
+            f'<div><h2>{t["how_it"]}</h2><ol class="steps">{steps}</ol></div></div></section>'
+            f'<section aria-labelledby="fq"><h2 id="fq">{t["faq"]}</h2>{faq}</section>'
+            f'<section aria-labelledby="tk"><h2 id="tk">{t["talk"]}</h2><p>{t["talk_t"]} <a href="mailto:{MAIL}">{MAIL}</a>.</p>'
+            f'<div class="actions"><a class="btn" href="{CAL}">{t["book"]}</a><a class="btn ghost" href="{"/es/" if lang == "es" else "/"}#servicios">{t["back"]}</a></div></section>')
+    other = "en" if lang == "es" else "es"
+    ld_service = {"@context": "https://schema.org", "@type": "Service", "name": d["name"], "description": d["short"], "provider": {"@type": "ProfessionalService", "name": "Jeiperd Solutions", "url": BASE},
+                  "areaServed": ["US", "ES", "DO"], "availableLanguage": ["en", "es"], "url": BASE + path_of(o, lang),
+                  "offers": {"@type": "Offer", "priceCurrency": "USD", "price": o["min"], "priceSpecification": {"@type": "PriceSpecification", "minPrice": o["min"], "priceCurrency": "USD"}}}
+    ld_faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in d["faq"]]}
+    return shell(lang, path_of(o, lang), path_of(o, other), d["name"] + " · Jeiperd Solutions", d["short"], body, [ld_service, ld_faq])
+
+
+ROBOTS = """User-agent: *
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+Sitemap: {base}/sitemap.xml
+"""
+FAVICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#121318"/><path d="M19 7v12a5 5 0 0 1-10 0" fill="none" stroke="#fcfcfa" stroke-width="3.2" stroke-linecap="round"/><circle cx="24" cy="24" r="3" fill="#9fb0ff"/></svg>'
+
+
+def llms_txt():
+    lines = ["# Jeiperd Solutions", "", "> Security, accessibility and AI automation for small businesses, in English and Spanish. Jeremy López, Dominican Republic (UTC-4).", "", "## Services"]
+    lines += [f"- [{o['en']['name']}]({BASE}{path_of(o, 'en')}): {o['en']['short']} From ${o['min']}." for o in OFFERS]
+    lines += ["", "## Servicios (español)"] + [f"- [{o['es']['name']}]({BASE}{path_of(o, 'es')}): {o['es']['short']}" for o in OFFERS]
+    lines += ["", "## Public demos"] + [f"- {o['demo']}" for o in OFFERS]
+    return "\n".join(lines) + "\n"
+
+
+def main():
+    if SITE.exists():
+        for c in SITE.iterdir():
+            if c.name != ".vercel":
+                shutil.rmtree(c) if c.is_dir() else c.unlink()
+    SITE.mkdir(exist_ok=True)
+    shutil.copytree(ROOT / "web" / "fonts", SITE / "fonts")
+    shutil.copy(ROOT / "web" / "site.css", SITE / "site.css")
+    shutil.copy(ROOT.parent / "pp11-vigia-externo" / "web" / "theme.js", SITE / "theme.js")
+    pages = {"index.html": home("en"), "es/index.html": home("es")}
+    for o in OFFERS:
+        for lang in ("en", "es"):
+            pages[path_of(o, lang).strip("/") + "/index.html"] = offer(o, lang)
+    for rel, html in pages.items():
+        p = SITE / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(html, encoding="utf-8")
+    urls = ["/", "/es/"] + [path_of(o, l) for o in OFFERS for l in ("en", "es")]
+    (SITE / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{BASE}{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
+    (SITE / "robots.txt").write_text(ROBOTS.format(base=BASE), encoding="utf-8")
+    (SITE / "llms.txt").write_text(llms_txt(), encoding="utf-8")
+    (SITE / "favicon.svg").write_text(FAVICON, encoding="utf-8")
+    shutil.copy(ROOT.parent / "pp16-triaje-correo" / "vercel.json", SITE / "vercel.json")
+    shutil.copy(ROOT.parent / "pp16-triaje-correo" / "vercel.json", ROOT / "vercel.json")
+    print("ok:", len(pages), "páginas")
+
+
+if __name__ == "__main__":
+    main()
