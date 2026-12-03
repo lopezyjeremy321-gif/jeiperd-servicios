@@ -162,3 +162,9 @@ footer .row { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
 @media (max-width: 900px) { .hero, .cols { grid-template-columns: 1fr; } .offers { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 600px) { .offers { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Directorio de servicios y casos */
+.dir { list-style: none; padding: 0; margin: 1.25rem 0 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); }
+.dir li { border: 1px solid var(--border); background: var(--surface); border-radius: 0.75rem; padding: 1rem 1.1rem; min-width: 0; }
+.dir h3 { font-size: 1.05rem; margin: 0 0 0.4rem; overflow-wrap: anywhere; }
+.dir p { margin: 0; color: var(--fg-muted); font-size: 0.92rem; }

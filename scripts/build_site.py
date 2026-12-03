@@ -171,7 +171,7 @@ def shell(lang, path, alt, title, desc, body, jsonld):
 <header class="wrap top"><a class="brand" href="{home}"><span class="mk" aria-hidden="true">J</span>Jeiperd Solutions</a>
 <nav aria-label="{'Principal' if lang == 'es' else 'Main'}"><a href="{home}#servicios">{t['services']}</a><a href="{alt}" lang="{'en' if lang == 'es' else 'es'}">{t['other']}</a><button class="theme-btn" id="theme" type="button">{t['theme']}</button><a class="cta" href="{CAL}">{t['book']}</a></nav></header>
 <main id="main" class="wrap">{body}</main>
-<footer class="wrap"><div class="row"><span>Jeiperd Solutions · Jeremy López</span><a href="mailto:{MAIL}">{MAIL}</a><a href="{SAME[0]}">Upwork</a><a href="{SAME[1]}">Contra</a><a href="{SAME[2]}">GitHub</a></div><p>{t['foot']}</p></footer></body></html>"""
+<footer class="wrap"><div class="row"><span>Jeiperd Solutions · Jeremy López</span><a href="{DIR_PATH[lang]}">{'Todos los servicios' if lang == 'es' else 'All services'}</a><a href="mailto:{MAIL}">{MAIL}</a><a href="{SAME[0]}">Upwork</a><a href="{SAME[1]}">Contra</a><a href="{SAME[2]}">GitHub</a></div><p>{t['foot']}</p></footer></body></html>"""
 
 
 def org_ld(lang):
@@ -190,7 +190,7 @@ def home(lang):
     how = "".join(f"<li>{escape(x)}</li>" for x in t["how"])
     body = (f'<div class="hero"><div><p class="eyebrow">{t["kicker"]}</p><h1>{t["h1"]}</h1><p class="lede">{escape(t["lede"])}</p>'
             f'<div class="actions"><a class="btn" href="{CAL}">{t["book"]}</a><a class="btn ghost" href="#servicios">{t["services"]}</a></div></div><ul class="proof">{proof}</ul></div>'
-            f'<section id="servicios" aria-labelledby="off"><h2 id="off">{t["offers_h"]}</h2><ul class="offers">{cards}</ul></section>'
+            f'<section id="servicios" aria-labelledby="off"><h2 id="off">{t["offers_h"]}</h2><ul class="offers">{cards}</ul><p><a class="btn ghost" href="{DIR_PATH[lang]}">{"Ver todos los servicios y casos" if lang == "es" else "See all services and case studies"}</a></p></section>'
             f'<section aria-labelledby="hw"><div class="cols"><div><h2 id="hw">{t["how_h"]}</h2><ul class="checks">{how}</ul></div>'
             f'<div><h2>{t["about_h"]}</h2><p>{escape(t["about"])}</p></div></div></section>'
             f'<section aria-labelledby="tk"><h2 id="tk">{t["talk"]}</h2><p>{t["talk_t"]} <a href="mailto:{MAIL}">{MAIL}</a>.</p><p><a class="btn" href="{CAL}">{t["book"]}</a></p></section>')
@@ -223,6 +223,56 @@ def offer(o, lang):
                   "offers": {"@type": "Offer", "priceCurrency": "USD", "price": o["min"], "priceSpecification": {"@type": "PriceSpecification", "minPrice": o["min"], "priceCurrency": "USD"}}}
     ld_faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in d["faq"]]}
     return shell(lang, path_of(o, lang), path_of(o, other), d["name"] + " · Jeiperd Solutions", d["short"], body, [ld_service, ld_faq])
+
+
+DIR_PATH = {"en": "/all-services/", "es": "/es/todos-los-servicios/"}
+PRIVADOS = {"n07-kit-tecnico-rescate"}
+
+
+def _sitios():
+    """Lee de los repos hermanos (ya construidos) la página canónica EN/ES y su título, para el directorio."""
+    import re as _re
+    from html import unescape
+    out = []
+    for d in sorted(ROOT.parent.iterdir()):
+        if not _re.match(r"(n|pp)\d\d-", d.name) or d.name in PRIVADOS or not (d / "site" / "index.html").exists():
+            continue
+        item = {"repo": d.name, "tipo": "servicio" if d.name.startswith("n") else "caso"}
+        for lang, idx in (("en", d / "site" / "index.html"), ("es", d / "site" / "es" / "index.html")):
+            if not idx.exists():
+                continue
+            t = idx.read_text(encoding="utf-8")
+            canon = _re.search(r'rel="canonical" href="([^"]+)"', t)
+            dest = canon.group(1) if canon else f"https://{d.name}.vercel.app" + ("/es/" if lang == "es" else "/")
+            rel = dest.split(".vercel.app", 1)[1] if ".vercel.app" in dest else "/"
+            pagina = d / "site" / rel.strip("/") / "index.html" if rel.strip("/") else idx
+            tt = (pagina if pagina.exists() else idx).read_text(encoding="utf-8")
+            titulo = unescape(_re.search(r"<title>(.*?)</title>", tt, _re.S).group(1).strip())
+            desc = _re.search(r'<meta name="description" content="([^"]*)"', tt)
+            item[lang] = {"url": dest, "titulo": _re.split(r"\s+[·|–—]\s+", titulo)[0], "desc": unescape(desc.group(1)) if desc else ""}
+        if "en" in item or "es" in item:
+            out.append(item)
+    return out
+
+
+def directorio(lang):
+    other = "en" if lang == "es" else "es"
+    sitios = _sitios()
+    es = lang == "es"
+    bloques = []
+    for tipo, h, intro in (("servicio", "Servicios" if es else "Services", "Cada servicio tiene su propia página con precio, alcance y contratación." if es else "Each service has its own page with price, scope and how to hire."),
+                           ("caso", "Casos y herramientas abiertas" if es else "Case studies and open tools", "Demos públicas y código abierto que respaldan cada servicio." if es else "Public demos and open-source code behind each service.")):
+        items = "".join(f'<li><h3><a href="{escape(s[k]["url"])}"{"" if k == lang else f" lang={chr(34)}{k}{chr(34)}"}>{escape(s[k]["titulo"])}</a></h3><p>{escape(s[k]["desc"])}</p></li>'
+                        for s in sitios if s["tipo"] == tipo for k in [lang if lang in s else other])
+        bloques.append(f'<section aria-labelledby="d-{tipo}"><h2 id="d-{tipo}">{h}</h2><p>{intro}</p><ul class="dir">{items}</ul></section>')
+    h1 = "Todos los servicios y casos" if es else "All services and case studies"
+    lede = ("Directorio completo de Jeiperd Solutions: seguridad, accesibilidad, automatización e IA para pequeñas empresas, en español e inglés."
+            if es else "Full directory of Jeiperd Solutions: security, accessibility, automation and AI for small businesses, in English and Spanish.")
+    body = f'<div class="hero"><div><h1>{h1}</h1><p class="lede">{lede}</p></div></div>' + "".join(bloques)
+    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": h1, "url": BASE + DIR_PATH[lang], "inLanguage": lang,
+          "hasPart": [{"@type": "WebPage", "name": s[lang]["titulo"], "url": s[lang]["url"]} for s in sitios if lang in s]}
+    title = ("Todos los servicios · Jeiperd Solutions" if es else "All services and case studies · Jeiperd Solutions")
+    return shell(lang, DIR_PATH[lang], DIR_PATH[other], title, lede, body, [ld])
 
 
 ROBOTS = """User-agent: *
@@ -272,11 +322,13 @@ def main():
     for o in OFFERS:
         for lang in ("en", "es"):
             pages[path_of(o, lang).strip("/") + "/index.html"] = offer(o, lang)
+    for lang in ("en", "es"):
+        pages[DIR_PATH[lang].strip("/") + "/index.html"] = directorio(lang)
     for rel, html in pages.items():
         p = SITE / rel
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(html, encoding="utf-8")
-    urls = ["/", "/es/"] + [path_of(o, l) for o in OFFERS for l in ("en", "es")]
+    urls = ["/", "/es/"] + [path_of(o, l) for o in OFFERS for l in ("en", "es")] + list(DIR_PATH.values())
     (SITE / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{BASE}{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
     (SITE / "robots.txt").write_text(ROBOTS.format(base=BASE), encoding="utf-8")
     (SITE / "llms.txt").write_text(llms_txt(), encoding="utf-8")
@@ -288,3 +340,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+    import seo  # SEO: og/twitter/JSON-LD que falten (scripts/seo.py)
+    print("SEO completado en", seo.completar(ROOT), "páginas")
