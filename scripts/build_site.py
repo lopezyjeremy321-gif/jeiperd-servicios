@@ -171,7 +171,7 @@ def shell(lang, path, alt, title, desc, body, jsonld):
 <header class="wrap top"><a class="brand" href="{home}"><span class="mk" aria-hidden="true">J</span>Jeiperd Solutions</a>
 <nav aria-label="{'Principal' if lang == 'es' else 'Main'}"><a href="{home}#servicios">{t['services']}</a><a href="{alt}" lang="{'en' if lang == 'es' else 'es'}">{t['other']}</a><button class="theme-btn" id="theme" type="button">{t['theme']}</button><a class="cta" href="{CAL}">{t['book']}</a></nav></header>
 <main id="main" class="wrap">{body}</main>
-<footer class="wrap"><div class="row"><span>Jeiperd Solutions · Jeremy López</span><a href="{DIR_PATH[lang]}">{'Todos los servicios' if lang == 'es' else 'All services'}</a><a href="mailto:{MAIL}">{MAIL}</a><a href="{SAME[0]}">Upwork</a><a href="{SAME[1]}">Contra</a><a href="{SAME[2]}">GitHub</a></div><p>{t['foot']}</p></footer></body></html>"""
+<footer class="wrap"><div class="row"><span>Jeiperd Solutions · Jeremy López</span><a href="{DIR_PATH[lang]}">{'Todos los servicios' if lang == 'es' else 'All services'}</a><a href="mailto:{MAIL}">{MAIL}</a><a href="https://wa.me/18094058523" rel="noopener">WhatsApp</a><a href="{SAME[0]}">Upwork</a><a href="{SAME[1]}">Contra</a><a href="{SAME[2]}">GitHub</a></div><p>{t['foot']}</p></footer></body></html>"""
 
 
 def org_ld(lang):
