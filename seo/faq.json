@@ -2,7 +2,7 @@
   "/": [
     {
       "q": "How much does it cost to stop people from sending spoofed email in my company's name?",
-      "a": "DMARC to p=reject starts at $400 plus $49 per month, and every legitimate sender is found and fixed first so your real email keeps arriving. Each project is quoted in writing before any work."
+      "a": "DMARC to p=reject starts at $400 plus $49 per month, and every legitimate sender is found and fixed first so your legitimate email keeps arriving. Each project is quoted in writing before any work."
     },
     {
       "q": "What does an accessibility audit and fix for a small online store start at?",
@@ -70,11 +70,11 @@
     },
     {
       "q": "Can anyone honestly promise my store is fully ADA compliant after an audit?",
-      "a": "No. An honest audit documents conformance findings at a point in time, then fixes and a retest, which is real evidence of good faith. This is not legal advice."
+      "a": "No. An honest audit documents conformance findings at a point in time, then fixes and a retest, which is documented evidence of good faith. This is not legal advice."
     },
     {
       "q": "Does an accessibility widget or overlay fix my website's code?",
-      "a": "No. Overlays do not fix the underlying code, and the FTC fined one overlay provider $1M in 2025 over claims about what it did. The barriers have to be fixed in the site itself."
+      "a": "No. Overlays do not fix the underlying code, so they cannot replace an audit with fixes. The barriers have to be fixed in the site itself."
     },
     {
       "q": "Is the accessibility audit report available in Spanish?",
@@ -204,7 +204,7 @@
   "/es/": [
     {
       "q": "¿Cuánto cuesta evitar que alguien envíe correos falsos en nombre de mi empresa?",
-      "a": "DMARC a p=reject empieza en $400 más $49 al mes, y primero se encuentra y corrige a cada remitente legítimo para que tu correo real siga llegando. Cada proyecto se cotiza por escrito antes de empezar."
+      "a": "DMARC a p=reject empieza en $400 más $49 al mes, y primero se encuentra y corrige a cada remitente legítimo para que tu correo legítimo siga llegando. Cada proyecto se cotiza por escrito antes de empezar."
     },
     {
       "q": "¿Desde cuánto cuesta auditar y corregir la accesibilidad de una tienda en línea pequeña?",
@@ -272,11 +272,11 @@
     },
     {
       "q": "¿Alguien puede prometer con honestidad que mi tienda cumple la ADA tras una auditoría?",
-      "a": "No. Una auditoría honesta documenta hallazgos de conformidad en una fecha, luego arreglos y una nueva prueba, que es evidencia real de buena fe. Esto no es asesoría legal."
+      "a": "No. Una auditoría honesta documenta hallazgos de conformidad en una fecha, luego arreglos y una nueva prueba, que es evidencia documentada de buena fe. Esto no es asesoría legal."
     },
     {
       "q": "¿Un widget u overlay de accesibilidad corrige el código de mi web?",
-      "a": "No. Los overlays no corrigen el código de fondo, y la FTC multó en 2025 a un proveedor con 1 millón de dólares por lo que afirmaba. Las barreras hay que corregirlas en el propio sitio."
+      "a": "No. Los overlays no corrigen el código de fondo, así que no sustituyen una auditoría con arreglos. Las barreras hay que corregirlas en el propio sitio."
     },
     {
       "q": "¿El informe de la auditoría de accesibilidad viene en español?",

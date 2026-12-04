@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://jeiperd-servicios.vercel.app/</loc></url>
-  <url><loc>https://jeiperd-servicios.vercel.app/es/</loc></url>
-  <url><loc>https://jeiperd-servicios.vercel.app/dmarc/</loc></url>
-  <url><loc>https://jeiperd-servicios.vercel.app/es/dmarc/</loc></url>
-  <url><loc>https://jeiperd-servicios.vercel.app/accessibility/</loc></url>
-  <url><loc>https://jeiperd-servicios.vercel.app/es/accesibilidad/</loc></url>
-  <url><loc>https://jeiperd-servicios.vercel.app/msp-white-label/</loc></url>
-  <url><loc>https://jeiperd-servicios.vercel.app/es/msp-marca-blanca/</loc></url>
-  <url><loc>https://jeiperd-servicios.vercel.app/care-plan/</loc></url>
-  <url><loc>https://jeiperd-servicios.vercel.app/es/plan-de-cuidado/</loc></url>
-  <url><loc>https://jeiperd-servicios.vercel.app/shielded-website/</loc></url>
-  <url><loc>https://jeiperd-servicios.vercel.app/es/web-blindada/</loc></url>
-  <url><loc>https://jeiperd-servicios.vercel.app/email-automation/</loc></url>
-  <url><loc>https://jeiperd-servicios.vercel.app/es/automatizacion-de-correo/</loc></url>
-  <url><loc>https://jeiperd-servicios.vercel.app/all-services/</loc></url>
-  <url><loc>https://jeiperd-servicios.vercel.app/es/todos-los-servicios/</loc></url>
+  <url><loc>https://jeiperd-servicios.vercel.app/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://jeiperd-servicios.vercel.app/es/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://jeiperd-servicios.vercel.app/dmarc/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://jeiperd-servicios.vercel.app/es/dmarc/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://jeiperd-servicios.vercel.app/accessibility/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://jeiperd-servicios.vercel.app/es/accesibilidad/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://jeiperd-servicios.vercel.app/msp-white-label/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://jeiperd-servicios.vercel.app/es/msp-marca-blanca/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://jeiperd-servicios.vercel.app/care-plan/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://jeiperd-servicios.vercel.app/es/plan-de-cuidado/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://jeiperd-servicios.vercel.app/shielded-website/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://jeiperd-servicios.vercel.app/es/web-blindada/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://jeiperd-servicios.vercel.app/email-automation/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://jeiperd-servicios.vercel.app/es/automatizacion-de-correo/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://jeiperd-servicios.vercel.app/all-services/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://jeiperd-servicios.vercel.app/es/todos-los-servicios/</loc><lastmod>2026-12-04</lastmod></url>
 </urlset>

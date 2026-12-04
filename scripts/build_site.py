@@ -10,12 +10,13 @@ SITE = ROOT / "site"
 BASE = "https://jeiperd-servicios.vercel.app"
 CAL = "https://cal.com/viralclip-studio/15min"
 MAIL = "jeremy@jeiperdservices.com"
+TEXTOS = json.loads((ROOT / "seo" / "textos.json").read_text(encoding="utf-8"))
 SAME = ["https://www.upwork.com/freelancers/~01bc45488b89bdf9de", "https://contra.com/jeremy_lopez_fjmg9qks", "https://github.com/lopezyjeremy321-gif"]
 
 OFFERS = [
     {"id": "dmarc", "slug": {"en": "dmarc", "es": "dmarc"}, "code": "N1", "min": 400, "monthly": 49,
      "demo": "https://pp02-dmarc-lab.vercel.app", "repo": "https://github.com/lopezyjeremy321-gif/pp02-dmarc-lab",
-     "en": {"tag": "Email security", "name": "DMARC to p=reject without losing real email",
+     "en": {"tag": "Email security", "name": "DMARC setup to p=reject without losing legitimate email",
             "short": "Stop people sending email in your name. Every legitimate sender found and fixed first.",
             "problem": ("Since 2024, Google and Yahoo require SPF, DKIM and DMARC from bulk senders; domains left at p=none can still be spoofed for fake invoices.", "https://support.google.com/a/answer/81126"),
             "includes": ["Read your DMARC aggregate reports and list every service that sends as you", "Fix SPF and DKIM for each legitimate sender", "Staged plan: quarantine 25% → 100% → reject, with the exact DNS record for each step", "Rollback plan at every stage", "Monthly report: new senders, spoofing attempts, alignment rate"],
@@ -23,7 +24,7 @@ OFFERS = [
             "price_note": "setup · then monitoring", "time": "2–6 weeks (staged on purpose)",
             "faq": [("Will my email stop working?", "Not if it is done in stages. Each step only goes ahead when at least 98% of legitimate mail is aligned for 14 days, and each step has a rollback."),
                     ("Do you need my DNS password?", "No. You or your IT provider apply the records I give you, or you give me a limited DNS role you can revoke.")]},
-     "es": {"tag": "Seguridad de correo", "name": "DMARC a p=reject sin perder correo real",
+     "es": {"tag": "Seguridad de correo", "name": "Configurar DMARC a p=reject sin perder correo legítimo",
             "short": "Que nadie más pueda enviar correo en tu nombre. Primero se encuentra y corrige a cada remitente legítimo.",
             "problem": ("Desde 2024 Google y Yahoo exigen SPF, DKIM y DMARC a los remitentes masivos; un dominio en p=none sigue siendo suplantable para facturas falsas.", "https://support.google.com/a/answer/81126"),
             "includes": ["Lectura de tus reportes DMARC y lista de cada servicio que envía en tu nombre", "Corrección de SPF y DKIM de cada remitente legítimo", "Plan por etapas: cuarentena 25 % → 100 % → rechazo, con el registro DNS exacto de cada paso", "Plan de vuelta atrás en cada etapa", "Informe mensual: remitentes nuevos, intentos de suplantación y alineación"],
@@ -39,16 +40,16 @@ OFFERS = [
             "includes": ["Automated + manual audit of your key templates and their states (menu, cart, checkout, forms)", "Report in English and Spanish: each issue with screenshot, WCAG criterion and code fix", "Fixes applied or handed to your developer", "Retest with a dated report", "Monthly regression scan"],
             "steps": ["Scope the templates that matter (home, product, cart, checkout)", "Audit with tools, keyboard and screen readers", "Fix and retest", "Monitor monthly"],
             "price_note": "audit + fixes · then monitoring", "time": "1–3 weeks",
-            "faq": [("Will this make me 'ADA compliant'?", "No one can honestly certify that. You get documented conformance findings at a point in time, fixes and a retest. That is real evidence of good faith."),
-                    ("I already have an accessibility widget.", "Overlays do not fix the code; the FTC fined one provider $1M in 2025 over that claim. Keep or remove it, but fix the underlying issues.")]},
+            "faq": [("Will this make me 'ADA compliant'?", "No one can honestly certify that. You get documented conformance findings at a point in time, fixes and a retest. That is documented evidence of good faith."),
+                    ("I already have an accessibility widget.", "Overlays do not fix the code. Keep or remove it, but fix the underlying issues.")]},
      "es": {"tag": "Accesibilidad web", "name": "Auditoría y corrección WCAG 2.2 AA para tiendas en línea",
             "short": "Encontrar las barreras que dejan fuera a tus clientes, corregirlas en el código y evitar que vuelvan.",
             "problem": ("UsableNet contó 5.114 demandas de accesibilidad digital en EE. UU. en 2025, la mayoría contra empresas con menos de $25M de facturación. Los overlays no son la solución.", "https://info.usablenet.com/2025-year-end-digital-accessibility-lawsuit-report-plain-text"),
             "includes": ["Auditoría automática + manual de tus plantillas clave y sus estados (menú, carrito, pago, formularios)", "Informe en español e inglés: cada problema con captura, criterio WCAG y arreglo en código", "Correcciones aplicadas o entregadas a tu desarrollador", "Re-prueba con informe fechado", "Escaneo mensual de regresiones"],
             "steps": ["Definir las plantillas que importan (inicio, producto, carrito, pago)", "Auditar con herramientas, teclado y lectores de pantalla", "Corregir y volver a probar", "Monitoreo mensual"],
             "price_note": "auditoría + correcciones · después monitoreo", "time": "1–3 semanas",
-            "faq": [("¿Con esto quedo 'cumpliendo la ADA'?", "Nadie puede certificarlo con honestidad. Recibes hallazgos documentados en una fecha, correcciones y una re-prueba: evidencia real de buena fe."),
-                    ("Ya tengo un widget de accesibilidad.", "Los overlays no corrigen el código; la FTC multó a un proveedor con $1M en 2025 por afirmarlo. Mantenlo o quítalo, pero corrige los problemas de fondo.")]}},
+            "faq": [("¿Con esto quedo 'cumpliendo la ADA'?", "Nadie puede certificarlo con honestidad. Recibes hallazgos documentados en una fecha, correcciones y una re-prueba: evidencia documentada de buena fe."),
+                    ("Ya tengo un widget de accesibilidad.", "Los overlays no corrigen el código. Mantenlo o quítalo, pero corrige los problemas de fondo.")]}},
     {"id": "msp", "slug": {"en": "msp-white-label", "es": "msp-marca-blanca"}, "code": "N3", "min": 40, "monthly": None, "unit_en": "/hour", "unit_es": "/hora",
      "demo": "https://pp11-vigia-externo.vercel.app", "repo": "https://github.com/lopezyjeremy321-gif/pp11-vigia-externo",
      "en": {"tag": "For IT providers (MSPs)", "name": "White-label technician and passive security reports",
@@ -87,7 +88,7 @@ OFFERS = [
                     ("¿Puedo cancelar?", "Sí, mes a mes con 30 días de aviso.")]}},
     {"id": "shielded", "slug": {"en": "shielded-website", "es": "web-blindada"}, "code": "N18", "min": 600, "monthly": 149,
      "demo": "https://pp20-web-blindada.vercel.app/demo/ceiba/", "repo": "https://github.com/lopezyjeremy321-gif/pp20-web-blindada",
-     "en": {"tag": "Law offices & contractors", "name": "Bilingual website that is accessible, private and bar-compliant",
+     "en": {"tag": "Law offices & contractors", "name": "Bilingual websites for law offices and contractors",
             "short": "For immigration and injury attorneys and contractors serving Spanish-speaking clients in the US.",
             "problem": ("Attorney advertising rules apply to websites, privacy laws expect consent before tracking, and Spanish-speaking clients deserve the same information, not a machine translation.", None),
             "includes": ["Native Spanish + English site meeting WCAG 2.2 AA", "Consent Mode v2 banner that honors Global Privacy Control", "Intake form with server-side validation and replies approved by a person", "Attorney advertising checklist reviewed with the responsible attorney", "Structured data and Google Business Profile guide"],
@@ -95,7 +96,7 @@ OFFERS = [
             "price_note": "setup · then $149/month care", "time": "2–3 weeks",
             "faq": [("Is this legal advice?", "No. The checklist is reviewed with your responsible attorney before launch."),
                     ("Who writes the Spanish?", "I do, as a native speaker; your team approves it.")]},
-     "es": {"tag": "Despachos y contratistas", "name": "Web bilingüe accesible, privada y con reglas del colegio de abogados",
+     "es": {"tag": "Despachos y contratistas", "name": "Web bilingüe para despachos de abogados y contratistas",
             "short": "Para abogados de inmigración y lesiones y contratistas que atienden a clientes en español en EE. UU.",
             "problem": ("Las reglas de publicidad de abogados aplican a la web, las leyes de privacidad esperan consentimiento antes de rastrear, y los clientes en español merecen la misma información, no una traducción automática.", None),
             "includes": ["Sitio en español nativo e inglés que cumple WCAG 2.2 AA", "Banner con Consent Mode v2 que respeta Global Privacy Control", "Formulario con validación en el servidor y respuestas aprobadas por una persona", "Lista de publicidad de abogados revisada con el abogado responsable", "Datos estructurados y guía del perfil de Google"],
@@ -125,18 +126,18 @@ OFFERS = [
 
 UI = {
     "en": {"skip": "Skip to content", "theme": "Dark / light", "other": "Español", "services": "Services", "book": "Book 15 min",
-           "kicker": "Security · accessibility · automation", "h1": "Small businesses, <span class=\"u\">properly protected</span>. In English and Spanish.",
-           "lede": "I fix the things that quietly cost you customers or expose you: spoofable email, inaccessible stores, risky automations. Every claim is measured, and every demo is public.",
+           "h1": "Email security, web accessibility and AI automation for small businesses",
+           "lede": "In English and Spanish, I fix what costs you customers or exposes you: spoofable email, inaccessible stores, risky automations. Every claim is measured, and every demo is public.",
            "proof": [("40/40", "seeded accessibility barriers detected in my audit demo"), ("0", "emails sent without human approval in the triage demo"), ("15/15", "seeded risks found by the passive monitor")],
-           "offers_h": "What I do", "how_h": "How I work", "how": ["I measure before I promise: every demo publishes its real numbers, including the bad ones.", "No certificates or guarantees I cannot back: you get documented findings, fixes and retests.", "Human approval for anything an AI or an automation sends.", "Native Spanish, working English, UTC-4 (overlaps US East)."],
+           "offers_h": "What I do", "how_h": "How I work", "how": ["I measure before I promise: every demo publishes its measured numbers, including the bad ones.", "No certificates or guarantees I cannot back: you get documented findings, fixes and retests.", "Human approval for anything an AI or an automation sends.", "Native Spanish, working English, UTC-4 (overlaps US East)."],
            "about_h": "About", "about": "Jeremy López, Santo Domingo, Dominican Republic. Independent since 2023; before that, technical specialist at Jetragua (2022–2023). Python, Node.js, Linux, Docker, AWS. Every project below has a public demo and its source code.",
            "from": "from", "includes": "What is included", "how_it": "How it works", "time": "Timeline", "demo": "See the live demo", "code": "Source code", "faq": "Questions", "why": "Why it matters", "source": "Source",
            "talk": "Talk about your case", "talk_t": "15 minutes, no commitment. Or write to", "back": "All services", "foot": "Prices are starting points; each project is quoted in writing before any work."},
     "es": {"skip": "Saltar al contenido", "theme": "Oscuro / claro", "other": "English", "services": "Servicios", "book": "Agenda 15 min",
-           "kicker": "Seguridad · accesibilidad · automatización", "h1": "Pequeñas empresas, <span class=\"u\">bien protegidas</span>. En español e inglés.",
-           "lede": "Arreglo lo que en silencio te cuesta clientes o te expone: correo suplantable, tiendas inaccesibles, automatizaciones riesgosas. Cada afirmación está medida y cada demo es pública.",
+           "h1": "Seguridad de correo, accesibilidad web y automatización con IA para pymes",
+           "lede": "En español e inglés, arreglo lo que te cuesta clientes o te expone: correo suplantable, tiendas inaccesibles, automatizaciones riesgosas. Cada afirmación está medida y cada demo es pública.",
            "proof": [("40/40", "barreras de accesibilidad sembradas detectadas en mi demo de auditoría"), ("0", "correos enviados sin aprobación humana en el demo de triaje"), ("15/15", "riesgos sembrados encontrados por el monitor pasivo")],
-           "offers_h": "Qué hago", "how_h": "Cómo trabajo", "how": ["Mido antes de prometer: cada demo publica sus cifras reales, también las malas.", "Nada de certificados ni garantías que no pueda respaldar: hallazgos documentados, correcciones y re-pruebas.", "Aprobación humana para todo lo que envía una IA o una automatización.", "Español nativo, inglés de trabajo, UTC-4 (coincide con el este de EE. UU.)."],
+           "offers_h": "Qué hago", "how_h": "Cómo trabajo", "how": ["Mido antes de prometer: cada demo publica sus cifras medidas, también las malas.", "Nada de certificados ni garantías que no pueda respaldar: hallazgos documentados, correcciones y re-pruebas.", "Aprobación humana para todo lo que envía una IA o una automatización.", "Español nativo, inglés de trabajo, UTC-4 (coincide con el este de EE. UU.)."],
            "about_h": "Sobre mí", "about": "Jeremy López, Santo Domingo, República Dominicana. Independiente desde 2023; antes, especialista técnico en Jetragua (2022–2023). Python, Node.js, Linux, Docker, AWS. Cada servicio tiene un demo público y su código fuente.",
            "from": "desde", "includes": "Qué incluye", "how_it": "Cómo funciona", "time": "Plazo", "demo": "Ver el demo en vivo", "code": "Código fuente", "faq": "Preguntas", "why": "Por qué importa", "source": "Fuente",
            "talk": "Hablemos de tu caso", "talk_t": "15 minutos, sin compromiso. O escribe a", "back": "Todos los servicios", "foot": "Los precios son de partida; cada proyecto se cotiza por escrito antes de empezar."},
@@ -169,7 +170,7 @@ def shell(lang, path, alt, title, desc, body, jsonld):
 <link rel="stylesheet" href="/site.css"><script src="/theme.js" defer></script>{ld}</head>
 <body><a class="skip" href="#main">{t['skip']}</a>
 <header class="wrap top"><a class="brand" href="{home}"><span class="mk" aria-hidden="true">J</span>Jeiperd Solutions</a>
-<nav aria-label="{'Principal' if lang == 'es' else 'Main'}"><a href="{home}#servicios">{t['services']}</a><a href="{alt}" lang="{'en' if lang == 'es' else 'es'}">{t['other']}</a><button class="theme-btn" id="theme" type="button">{t['theme']}</button><a class="cta" href="{CAL}">{t['book']}</a></nav></header>
+<nav aria-label="{'Principal' if lang == 'es' else 'Main'}"><a href="{home}#servicios">{t['services']}</a><a href="{alt}" lang="{'en' if lang == 'es' else 'es'}">{t['other']}</a><button class="theme-btn" id="theme" type="button">{t['theme']}</button><a href="{CAL}">{t['book']}</a></nav></header>
 <main id="main" class="wrap">{body}</main>
 <footer class="wrap"><div class="row"><span>Jeiperd Solutions · Jeremy López</span><a href="{DIR_PATH[lang]}">{'Todos los servicios' if lang == 'es' else 'All services'}</a><a href="mailto:{MAIL}">{MAIL}</a><a href="https://wa.me/18094058523" rel="noopener">WhatsApp</a><a href="/privacidad/">{"Privacidad" if lang == "es" else "Privacy"}</a><a href="/terminos/">{"Términos" if lang == "es" else "Terms"}</a><a href="{SAME[0]}">Upwork</a><a href="{SAME[1]}">Contra</a><a href="{SAME[2]}">GitHub</a></div><p>{t['foot']}</p></footer></body></html>"""
 
@@ -188,14 +189,14 @@ def home(lang):
     cards = "".join(f'<li class="offer"><span class="tag">{escape(o[lang]["tag"])}</span><h3><a href="{path_of(o, lang)}">{escape(o[lang]["name"])}</a></h3>'
                     f'<p>{escape(o[lang]["short"])}</p><p class="price">{price_html(o, lang)}</p></li>' for o in OFFERS)
     how = "".join(f"<li>{escape(x)}</li>" for x in t["how"])
-    body = (f'<div class="hero"><div><p class="eyebrow">{t["kicker"]}</p><h1>{t["h1"]}</h1><p class="lede">{escape(t["lede"])}</p>'
+    body = (f'<div class="hero"><div><h1>{escape(t["h1"])}</h1><p class="lede">{escape(t["lede"])}</p>'
             f'<div class="actions"><a class="btn" href="{CAL}">{t["book"]}</a><a class="btn ghost" href="#servicios">{t["services"]}</a></div></div><ul class="proof">{proof}</ul></div>'
-            f'<section id="servicios" aria-labelledby="off"><h2 id="off">{t["offers_h"]}</h2><ul class="offers">{cards}</ul><p><a class="btn ghost" href="{DIR_PATH[lang]}">{"Ver todos los servicios y casos" if lang == "es" else "See all services and case studies"}</a></p></section>'
+            f'<section id="servicios" aria-labelledby="off"><h2 id="off">{t["offers_h"]}</h2><ul class="offers">{cards}</ul><p><a href="{DIR_PATH[lang]}">{"Ver todos los servicios y casos" if lang == "es" else "See all services and case studies"}</a></p></section>'
             f'<section aria-labelledby="hw"><div class="cols"><div><h2 id="hw">{t["how_h"]}</h2><ul class="checks">{how}</ul></div>'
             f'<div><h2>{t["about_h"]}</h2><p>{escape(t["about"])}</p></div></div></section>'
-            f'<section aria-labelledby="tk"><h2 id="tk">{t["talk"]}</h2><p>{t["talk_t"]} <a href="mailto:{MAIL}">{MAIL}</a>.</p><p><a class="btn" href="{CAL}">{t["book"]}</a></p></section>')
+            f'<section aria-labelledby="tk"><h2 id="tk">{t["talk"]}</h2><p>{t["talk_t"]} <a href="mailto:{MAIL}">{MAIL}</a>.</p><p><a class="btn ghost" href="{CAL}">{t["book"]}</a></p></section>')
     path, alt = ("/es/", "/") if lang == "es" else ("/", "/es/")
-    title = "Jeiperd Solutions · seguridad, accesibilidad y automatización" if lang == "es" else "Jeiperd Solutions · security, accessibility and automation"
+    title = TEXTOS["/es/" if lang == "es" else "/"]["title"]
     return shell(lang, path, alt, title, t["lede"], body, [org_ld(lang)])
 
 
@@ -206,8 +207,8 @@ def offer(o, lang):
     faq = "".join(f"<details><summary>{escape(q)}</summary><p>{escape(a)}</p></details>" for q, a in d["faq"])
     prob, src = d["problem"]
     prob_html = escape(prob) + (f' <a href="{src}">{t["source"]}</a>' if src else "")
-    links = f'<a class="btn" href="{o["demo"]}">{t["demo"]}</a>' + (f'<a class="btn ghost" href="{o["repo"]}">{t["code"]}</a>' if o.get("repo") else "")
-    body = (f'<div class="hero"><div><p class="eyebrow">{o["code"]} · {escape(d["tag"])}</p><h1>{escape(d["name"])}</h1><p class="lede">{escape(d["short"])}</p>'
+    links = f'<a class="btn ghost" href="{o["demo"]}">{t["demo"]}</a>' + (f'<a href="{o["repo"]}">{t["code"]}</a>' if o.get("repo") else "")
+    body = (f'<div class="hero"><div><h1>{escape(d["name"])}</h1><p class="lede">{escape(d["short"])}</p>'
             f'<div class="actions">{links}</div></div>'
             f'<div class="card" role="group" aria-label="{"Precio" if lang == "es" else "Price"}"><div class="big">${o["min"]:,}{o.get("unit_" + lang, "")}</div><p class="small">{t["from"]} · {escape(d["price_note"])}</p>'
             f'<p class="small">{t["time"]}: {escape(d["time"])}</p><a class="btn" href="{CAL}">{t["book"]}</a></div></div>'
@@ -216,13 +217,13 @@ def offer(o, lang):
             f'<div><h2>{t["how_it"]}</h2><ol class="steps">{steps}</ol></div></div></section>'
             f'<section aria-labelledby="fq"><h2 id="fq">{t["faq"]}</h2>{faq}</section>'
             f'<section aria-labelledby="tk"><h2 id="tk">{t["talk"]}</h2><p>{t["talk_t"]} <a href="mailto:{MAIL}">{MAIL}</a>.</p>'
-            f'<div class="actions"><a class="btn" href="{CAL}">{t["book"]}</a><a class="btn ghost" href="{"/es/" if lang == "es" else "/"}#servicios">{t["back"]}</a></div></section>')
+            f'<div class="actions"><a class="btn ghost" href="{CAL}">{t["book"]}</a><a href="{"/es/" if lang == "es" else "/"}#servicios">{t["back"]}</a></div></section>')
     other = "en" if lang == "es" else "es"
     ld_service = {"@context": "https://schema.org", "@type": "Service", "name": d["name"], "description": d["short"], "provider": {"@type": "ProfessionalService", "name": "Jeiperd Solutions", "url": BASE},
                   "areaServed": ["US", "ES", "DO"], "availableLanguage": ["en", "es"], "url": BASE + path_of(o, lang),
                   "offers": {"@type": "Offer", "priceCurrency": "USD", "price": o["min"], "priceSpecification": {"@type": "PriceSpecification", "minPrice": o["min"], "priceCurrency": "USD"}}}
     ld_faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in d["faq"]]}
-    return shell(lang, path_of(o, lang), path_of(o, other), d["name"] + " · Jeiperd Solutions", d["short"], body, [ld_service, ld_faq])
+    return shell(lang, path_of(o, lang), path_of(o, other), d["name"] + " | Jeiperd", d["short"], body, [ld_service, ld_faq])
 
 
 DIR_PATH = {"en": "/all-services/", "es": "/es/todos-los-servicios/"}
@@ -265,13 +266,14 @@ def directorio(lang):
         items = "".join(f'<li><h3><a href="{escape(s[k]["url"])}"{"" if k == lang else f" lang={chr(34)}{k}{chr(34)}"}>{escape(s[k]["titulo"])}</a></h3><p>{escape(s[k]["desc"])}</p></li>'
                         for s in sitios if s["tipo"] == tipo for k in [lang if lang in s else other])
         bloques.append(f'<section aria-labelledby="d-{tipo}"><h2 id="d-{tipo}">{h}</h2><p>{intro}</p><ul class="dir">{items}</ul></section>')
-    h1 = "Todos los servicios y casos" if es else "All services and case studies"
+    h1 = "Todos los servicios y casos para pequeñas empresas" if es else "All services and case studies for small businesses"
     lede = ("Directorio completo de Jeiperd Solutions: seguridad, accesibilidad, automatización e IA para pequeñas empresas, en español e inglés."
             if es else "Full directory of Jeiperd Solutions: security, accessibility, automation and AI for small businesses, in English and Spanish.")
-    body = f'<div class="hero"><div><h1>{h1}</h1><p class="lede">{lede}</p></div></div>' + "".join(bloques)
+    body = (f'<div class="hero"><div><h1>{h1}</h1><p class="lede">{lede}</p>'
+            f'<div class="actions"><a class="btn" href="{CAL}">{UI[lang]["book"]}</a></div></div></div>' + "".join(bloques))
     ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": h1, "url": BASE + DIR_PATH[lang], "inLanguage": lang,
           "hasPart": [{"@type": "WebPage", "name": s[lang]["titulo"], "url": s[lang]["url"]} for s in sitios if lang in s]}
-    title = ("Todos los servicios · Jeiperd Solutions" if es else "All services and case studies · Jeiperd Solutions")
+    title = TEXTOS[DIR_PATH[lang]]["title"]
     return shell(lang, DIR_PATH[lang], DIR_PATH[other], title, lede, body, [ld])
 
 

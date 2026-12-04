@@ -51,9 +51,9 @@ class Tokens(unittest.TestCase):
 class Content(unittest.TestCase):
     PAGES = sorted((ROOT / "site").rglob("index.html"))
 
-    def test_hay_17_paginas(self):
+    def test_hay_18_paginas(self):
         # 6 servicios x 2 idiomas + 2 portadas + 2 directorios (todos los servicios)
-        self.assertEqual(len(self.PAGES), 17)  # 16 del hub + /terminos/
+        self.assertEqual(len(self.PAGES), 18)  # 16 del hub + /terminos/ + /privacidad/ (las crea scripts/seo.py)
 
     def test_sin_promesas_prohibidas(self):
         banned = re.compile(r"\b(guaranteed|garantizad[oa]s?|certified|certificad[oa]|100 ?% (secure|seguro|compliant)|#1 en google|ADA compliant guaranteed)\b", re.I)

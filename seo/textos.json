@@ -1,58 +1,66 @@
 {
   "/": {
-    "title": "Email security, accessibility and automation · Jeiperd",
+    "title": "Small business email security and accessibility | Jeiperd",
     "description": "DMARC setup, WCAG 2.2 audits, website care plans and AI email triage for small businesses, in English and Spanish. Every demo is public. Book 15 minutes."
   },
   "/es/": {
-    "title": "Seguridad de correo, accesibilidad y automatización, Jeiperd",
+    "title": "Seguridad de correo y accesibilidad para pymes | Jeiperd",
     "description": "DMARC, auditorías WCAG 2.2, plan de cuidado web y triaje de correo con IA para pequeñas empresas, en español e inglés. Cada demo es pública. Agenda 15 min."
   },
   "/accessibility/": {
-    "title": "WCAG 2.2 AA audit and fixes for online stores, from $1,500",
-    "description": "Automated and manual WCAG 2.2 AA audit of your store templates, code fixes, a dated retest and monthly scans. Reports in English and Spanish. From $1,500."
+    "title": "WCAG 2.2 AA audit and fixes for online stores | Jeiperd",
+    "description": "Automated and manual WCAG 2.2 AA audit of your store templates, code fixes, a dated retest and monthly scans. From $1,500. Book a 15-minute call."
   },
   "/es/accesibilidad/": {
-    "title": "Auditoría WCAG 2.2 AA para tiendas en línea, desde $1.500",
-    "description": "Auditoría automática y manual de tu tienda, correcciones en el código, re-prueba con informe fechado y escaneo mensual. Informe en español e inglés."
+    "title": "Auditoría WCAG 2.2 AA para tiendas en línea | Jeiperd",
+    "description": "Auditoría automática y manual de tu tienda, correcciones en el código, re-prueba con informe fechado y escaneo mensual. Desde $1.500. Agenda 15 minutos."
   },
   "/care-plan/": {
-    "title": "Website care plan: monthly accessibility and security checks",
-    "description": "Monthly accessibility regression scan, passive security check, uptime alerts and small fixes included. Setup from $150, then $79–199/month. Cancel anytime."
+    "title": "Website care plan for small businesses | Jeiperd",
+    "description": "Monthly accessibility regression scan, passive security check, uptime alerts and small fixes. Setup from $150, then $79–199/month. Book 15 minutes."
   },
   "/es/plan-de-cuidado/": {
-    "title": "Plan de cuidado web: accesibilidad y seguridad cada mes",
-    "description": "Escaneo mensual de accesibilidad, revisión pasiva de seguridad, alerta de caída y arreglos pequeños incluidos. Montaje desde $150, luego $79–199 al mes."
+    "title": "Plan de cuidado web para pequeñas empresas | Jeiperd",
+    "description": "Escaneo mensual de accesibilidad, revisión pasiva de seguridad, alerta de caída y arreglos pequeños. Montaje desde $150, luego $79–199/mes. Agenda 15 min."
   },
   "/dmarc/": {
-    "title": "DMARC setup to p=reject without losing real email",
+    "title": "DMARC setup to p=reject for small businesses | Jeiperd",
     "description": "Every legitimate sender found and fixed, then a staged move to p=reject with a rollback at each step. From $400 setup plus monitoring. Book 15 minutes."
   },
   "/es/dmarc/": {
-    "title": "Configurar DMARC a p=reject sin perder correo real",
-    "description": "Se encuentra y corrige a cada remitente legítimo y luego se pasa a p=reject por etapas, con vuelta atrás en cada paso. Desde $400 más monitoreo mensual."
+    "title": "Configurar DMARC a p=reject para pymes | Jeiperd",
+    "description": "Se corrige cada remitente legítimo y luego se pasa a p=reject por etapas, con vuelta atrás en cada paso. Desde $400 más monitoreo. Agenda 15 minutos."
   },
   "/email-automation/": {
-    "title": "AI email triage with human approval, plus Zapier to n8n",
-    "description": "Your inbox sorted each morning with drafts ready; nothing is sent without your approval. Optional move from Zapier to self-hosted n8n. From $500 setup."
+    "title": "AI email triage with human approval | Jeiperd",
+    "description": "Your inbox sorted each morning with drafts ready; nothing is sent without your approval. Optional Zapier to n8n move. From $500 setup. Book 15 minutes."
   },
   "/es/automatizacion-de-correo/": {
-    "title": "Triaje de correo con IA y aprobación humana, y Zapier a n8n",
-    "description": "Tu bandeja ordenada cada mañana con borradores listos; nada sale sin tu aprobación. Opcional: pasar de Zapier a n8n autoalojado. Desde $500 de montaje."
+    "title": "Triaje de correo con IA y aprobación humana | Jeiperd",
+    "description": "Tu bandeja ordenada cada mañana con borradores listos; nada sale sin tu aprobación. Opcional: de Zapier a n8n. Desde $500 de montaje. Agenda 15 minutos."
   },
   "/msp-white-label/": {
-    "title": "White-label technician for MSPs: L1/L2, DMARC, reports",
-    "description": "Remote L1/L2 tickets in English and Spanish, DMARC rollouts and monthly passive attack-surface reports under your brand. From $40/hour or a retainer."
+    "title": "White-label technician for MSPs | Jeiperd",
+    "description": "Remote L1/L2 tickets in English and Spanish, DMARC rollouts and monthly passive attack-surface reports under your brand. From $40/hour. Book 15 minutes."
   },
   "/es/msp-marca-blanca/": {
-    "title": "Técnico de marca blanca para MSP: N1/N2, DMARC e informes",
-    "description": "Tickets remotos N1/N2 en español e inglés, DMARC para tus clientes e informes mensuales de superficie de ataque con tu marca. Desde $40/hora o retainer."
+    "title": "Técnico de marca blanca para MSP | Jeiperd",
+    "description": "Tickets N1/N2 en español e inglés, DMARC para tus clientes e informes mensuales de superficie de ataque con tu marca. Desde $40/hora. Agenda 15 minutos."
   },
   "/shielded-website/": {
-    "title": "Bilingual websites for law firms and contractors, from $600",
-    "description": "Native Spanish and English site for immigration and injury attorneys and contractors: WCAG 2.2 AA, Consent Mode v2 and an attorney advertising checklist."
+    "title": "Bilingual websites for law firms and contractors | Jeiperd",
+    "description": "Native Spanish and English site for immigration and injury attorneys and contractors: WCAG 2.2 AA, Consent Mode v2, intake form. From $600. Book a call."
   },
   "/es/web-blindada/": {
-    "title": "Web bilingüe para abogados y contratistas, desde $600",
-    "description": "Sitio en español nativo e inglés para abogados de inmigración y lesiones y contratistas: WCAG 2.2 AA, Consent Mode v2 y reglas de publicidad de abogados."
+    "title": "Web bilingüe para abogados y contratistas | Jeiperd",
+    "description": "Sitio en español nativo e inglés para abogados de inmigración y lesiones y contratistas: WCAG 2.2 AA, Consent Mode v2 y formulario. Desde $600. Agenda."
+  },
+  "/all-services/": {
+    "title": "All services and case studies for small businesses | Jeiperd",
+    "description": "Every Jeiperd Solutions service and public case study in one place: security, accessibility, automation and AI, each with its own page. Book 15 minutes."
+  },
+  "/es/todos-los-servicios/": {
+    "title": "Todos los servicios y casos para pymes | Jeiperd",
+    "description": "Todos los servicios y casos públicos de Jeiperd Solutions: seguridad, accesibilidad, automatización e IA, cada uno con su propia página. Agenda 15 min."
   }
 }
