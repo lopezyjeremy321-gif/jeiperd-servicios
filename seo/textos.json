@@ -17,11 +17,11 @@
   },
   "/care-plan/": {
     "title": "Website care plan for small businesses | Jeiperd",
-    "description": "Monthly accessibility regression scan, passive security check, uptime alerts and small fixes. Setup from $150, then $79–199/month. Book 15 minutes."
+    "description": "Daily backups with a monthly tested restore, staged updates with rollback and weekly accessibility and security checks. From $79/month. Book 15 minutes."
   },
   "/es/plan-de-cuidado/": {
     "title": "Plan de cuidado web para pequeñas empresas | Jeiperd",
-    "description": "Escaneo mensual de accesibilidad, revisión pasiva de seguridad, alerta de caída y arreglos pequeños. Montaje desde $150, luego $79–199/mes. Agenda 15 min."
+    "description": "Copias diarias con restauración probada cada mes, actualizaciones con vuelta atrás y revisiones semanales de accesibilidad y seguridad. Desde $79/mes."
   },
   "/dmarc/": {
     "title": "DMARC setup to p=reject for small businesses | Jeiperd",

@@ -1,14 +1,14 @@
 ---
 title: "Plan de cuidado web para pequeñas empresas | Jeiperd"
-description: "Escaneo mensual de accesibilidad, revisión pasiva de seguridad, alerta de caída y arreglos pequeños. Montaje desde $150, luego $79–199/mes. Agenda 15 min."
+description: "Copias diarias con restauración probada cada mes, actualizaciones con vuelta atrás y revisiones semanales de accesibilidad y seguridad. Desde $79/mes."
 url: "https://jeiperd-servicios.vercel.app/es/plan-de-cuidado/"
 lang: "es"
 updated: "2026-12-04"
 ---
 
-# Plan de cuidado web: accesibilidad y seguridad cada mes
+# Plan de cuidado web: copias probadas, actualizaciones seguras y revisiones semanales
 
-Tu web cambia todo el tiempo; esto la mantiene accesible y segura después de cada cambio.
+Copias probadas, actualizaciones con vuelta atrás y revisiones semanales de accesibilidad y seguridad, para que cada cambio sea seguro.
 
 [Ver el demo en vivo](https://pp01-wcag-auditor.vercel.app/informe/despues/en.html)[Página completa del servicio, con casos y preguntas frecuentes](https://n09-plan-cuidado-web.vercel.app/)
 
@@ -25,23 +25,23 @@ La accesibilidad y la seguridad se deterioran: un plugin, un banner o una págin
 
 ## Qué incluye
 
-- Escaneo mensual de regresiones de accesibilidad con informe corto
-- Revisión pasiva de seguridad: certificados, cabeceras, DMARC, DNS colgado
-- Alerta de caída
-- Arreglos pequeños incluidos cada mes
-- Resumen en lenguaje llano en español o inglés
+- Copias diarias fuera del servidor, con una restauración probada cada mes
+- Actualizaciones primero en una copia de pruebas, con vuelta atrás automática
+- Escaneo semanal automático de accesibilidad (axe, WCAG 2.2 AA) y revisión pasiva de seguridad: TLS, cabeceras, DMARC
+- Alertas de caída y de vencimiento de TLS
+- Informe mensual de una página en español o inglés, y de 30 minutos a 4 horas de cambios pequeños según el plan
 
 ## Cómo funciona
 
-- Montaje: auditoría base y monitoreo
-- Informe mensual y arreglos
-- Cancelas cuando quieras
+- Montaje ($150 una vez): copias, copia de pruebas, monitoreo y primer informe
+- Revisiones semanales e informe mensual
+- Cancelas mes a mes con 30 días de aviso
 
 ## Preguntas
 
-### ¿Qué cuenta como arreglo pequeño?
+### ¿Qué cuenta como cambio pequeño?
 
-Hasta los minutos al mes que fija tu plan: textos alternativos, contraste, etiquetas, cabeceras. Lo grande se cotiza antes.
+Básico incluye 30 minutos al mes, Plus 2 horas y Pro 4 horas: textos alternativos, contraste, etiquetas, ediciones pequeñas. Lo grande se cotiza antes.
 
 ### ¿Puedo cancelar?
 
@@ -77,7 +77,7 @@ La página indica activo en 3 días. El montaje en ese plazo es una auditoría b
 
 ### ¿Qué pasa durante el montaje?
 
-Se hace una auditoría base de la web y se activa el monitoreo. Esa base es la referencia con la que se comparan los escaneos mensuales.
+Se hace una auditoría base de la web y se activa el monitoreo. Esa base es la referencia con la que se comparan los escaneos semanales.
 
 ### ¿Qué necesito darte para empezar?
 
@@ -209,7 +209,7 @@ Un plugin, un banner o una página nueva pueden traer de vuelta problemas viejos
 
 ### ¿Un banner de cookies o un plugin nuevo puede dañar la accesibilidad?
 
-Sí, pueden añadir controles sin etiqueta o sin contraste, o atrapar el foco del teclado. Es el tipo de regresión que un escaneo mensual ayuda a notar.
+Sí, pueden añadir controles sin etiqueta o sin contraste, o atrapar el foco del teclado. Es el tipo de regresión que un escaneo semanal ayuda a notar.
 
 ### ¿Un overlay de accesibilidad arregla mi web en lugar de este plan?
 

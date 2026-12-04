@@ -1,14 +1,14 @@
 ---
 title: "Website care plan for small businesses | Jeiperd"
-description: "Monthly accessibility regression scan, passive security check, uptime alerts and small fixes. Setup from $150, then $79–199/month. Book 15 minutes."
+description: "Daily backups with a monthly tested restore, staged updates with rollback and weekly accessibility and security checks. From $79/month. Book 15 minutes."
 url: "https://jeiperd-servicios.vercel.app/care-plan/"
 lang: "en"
 updated: "2026-12-04"
 ---
 
-# Website care plan: accessibility and security, every month
+# Website care plan: tested backups, safe updates and weekly checks
 
-Your site keeps changing; this keeps it accessible and safe after every change.
+Tested backups, staged updates with rollback and weekly accessibility and security checks, so every change stays safe.
 
 [See the live demo](https://pp01-wcag-auditor.vercel.app/informe/despues/en.html)[Full service page, with case studies and FAQ](https://n09-plan-cuidado-web.vercel.app/)
 
@@ -25,23 +25,23 @@ Accessibility and security drift: a new plugin, banner or page brings old proble
 
 ## What is included
 
-- Monthly accessibility regression scan with a short report
-- Passive security check: certificates, security headers, DMARC, dangling DNS
-- Uptime alert
-- Small fixes included each month
-- Plain-language summary in English or Spanish
+- Daily off-server backups, with one restore tested every month
+- Updates in a staging copy first, with automatic rollback
+- Weekly automated accessibility scan (axe, WCAG 2.2 AA) and passive security checks: certificates, headers, DMARC
+- Uptime and TLS alerts
+- Monthly one-page report in English or Spanish, and 30 minutes to 4 hours of small changes depending on the plan
 
 ## How it works
 
-- Setup: baseline audit and monitoring
-- Monthly report and fixes
-- Cancel anytime
+- Setup ($150 once): backups, staging, monitoring and first report
+- Weekly checks and monthly report
+- Cancel month to month with 30 days' notice
 
 ## Questions
 
-### What counts as a small fix?
+### What counts as a small change?
 
-Up to an agreed number of minutes per month (set in your plan): alt text, contrast, labels, headers. Bigger work is quoted first.
+Basic includes 30 minutes a month, Plus 2 hours and Pro 4 hours: alt text, contrast, labels, small edits. Bigger work is quoted first.
 
 ### Can I cancel?
 
@@ -77,7 +77,7 @@ The page says live in 3 days. The setup in that time is a baseline audit and the
 
 ### What happens during setup?
 
-A baseline audit of the site is done and monitoring is switched on. The baseline is what later monthly scans are compared against.
+A baseline audit of the site is done and monitoring is switched on. The baseline is what later weekly scans are compared against.
 
 ### What do I need to give you to get started?
 
@@ -209,7 +209,7 @@ A new plugin, banner or page can reintroduce old issues, because the site keeps 
 
 ### Can a cookie banner or a new plugin hurt accessibility?
 
-Yes, they can add controls that lack labels or contrast, or trap keyboard focus. That is the kind of regression a monthly scan helps notice.
+Yes, they can add controls that lack labels or contrast, or trap keyboard focus. That is the kind of regression a weekly scan helps notice.
 
 ### Does an accessibility overlay fix my site instead of this plan?
 

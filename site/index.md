@@ -44,9 +44,9 @@ from **$40**/hour
 
 - Monthly
 
-### [Website care plan: accessibility and security, every month](https://jeiperd-servicios.vercel.app/care-plan/)
+### [Website care plan: tested backups, safe updates and weekly checks](https://jeiperd-servicios.vercel.app/care-plan/)
 
-Your site keeps changing; this keeps it accessible and safe after every change.
+Tested backups, staged updates with rollback and weekly accessibility and security checks, so every change stays safe.
 
 from **$150** + $79/mo
 

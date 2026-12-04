@@ -2042,7 +2042,7 @@
     },
     {
       "q": "What happens during setup?",
-      "a": "A baseline audit of the site is done and monitoring is switched on. The baseline is what later monthly scans are compared against."
+      "a": "A baseline audit of the site is done and monitoring is switched on. The baseline is what later weekly scans are compared against."
     },
     {
       "q": "What do I need to give you to get started?",
@@ -2174,7 +2174,7 @@
     },
     {
       "q": "Can a cookie banner or a new plugin hurt accessibility?",
-      "a": "Yes, they can add controls that lack labels or contrast, or trap keyboard focus. That is the kind of regression a monthly scan helps notice."
+      "a": "Yes, they can add controls that lack labels or contrast, or trap keyboard focus. That is the kind of regression a weekly scan helps notice."
     },
     {
       "q": "Does an accessibility overlay fix my site instead of this plan?",
@@ -2244,7 +2244,7 @@
     },
     {
       "q": "¿Qué pasa durante el montaje?",
-      "a": "Se hace una auditoría base de la web y se activa el monitoreo. Esa base es la referencia con la que se comparan los escaneos mensuales."
+      "a": "Se hace una auditoría base de la web y se activa el monitoreo. Esa base es la referencia con la que se comparan los escaneos semanales."
     },
     {
       "q": "¿Qué necesito darte para empezar?",
@@ -2376,7 +2376,7 @@
     },
     {
       "q": "¿Un banner de cookies o un plugin nuevo puede dañar la accesibilidad?",
-      "a": "Sí, pueden añadir controles sin etiqueta o sin contraste, o atrapar el foco del teclado. Es el tipo de regresión que un escaneo mensual ayuda a notar."
+      "a": "Sí, pueden añadir controles sin etiqueta o sin contraste, o atrapar el foco del teclado. Es el tipo de regresión que un escaneo semanal ayuda a notar."
     },
     {
       "q": "¿Un overlay de accesibilidad arregla mi web en lugar de este plan?",

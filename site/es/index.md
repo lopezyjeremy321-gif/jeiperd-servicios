@@ -44,9 +44,9 @@ desde **$40**/hora
 
 - Mensual
 
-### [Plan de cuidado web: accesibilidad y seguridad cada mes](https://jeiperd-servicios.vercel.app/es/plan-de-cuidado/)
+### [Plan de cuidado web: copias probadas, actualizaciones seguras y revisiones semanales](https://jeiperd-servicios.vercel.app/es/plan-de-cuidado/)
 
-Tu web cambia todo el tiempo; esto la mantiene accesible y segura después de cada cambio.
+Copias probadas, actualizaciones con vuelta atrás y revisiones semanales de accesibilidad y seguridad, para que cada cambio sea seguro.
 
 desde **$150** + $79/mes
 
