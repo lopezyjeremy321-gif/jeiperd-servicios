@@ -3,9 +3,9 @@
 > Security, accessibility and AI automation for small businesses, in English and Spanish. Jeremy López, Dominican Republic (UTC-4).
 
 ## Services
-- [DMARC to p=reject without losing real email](https://jeiperd-servicios.vercel.app/dmarc/): Stop people sending email in your name. Every legitimate sender found and fixed first. From $150.
-- [WCAG 2.2 AA audit and fixes for online stores](https://jeiperd-servicios.vercel.app/accessibility/): Find the barriers that lock customers out, fix them in code, and keep them from coming back. From $400.
-- [White-label technician and passive security reports](https://jeiperd-servicios.vercel.app/msp-white-label/): Extra hands for your client base, under your brand: L1/L2 support, DMARC, and monthly external-risk reports. From $20.
+- [DMARC to p=reject without losing real email](https://jeiperd-servicios.vercel.app/dmarc/): Stop people sending email in your name. Every legitimate sender found and fixed first. From $400.
+- [WCAG 2.2 AA audit and fixes for online stores](https://jeiperd-servicios.vercel.app/accessibility/): Find the barriers that lock customers out, fix them in code, and keep them from coming back. From $1500.
+- [White-label technician and passive security reports](https://jeiperd-servicios.vercel.app/msp-white-label/): Extra hands for your client base, under your brand: L1/L2 support, DMARC, and monthly external-risk reports. From $40.
 - [Website care plan: accessibility and security, every month](https://jeiperd-servicios.vercel.app/care-plan/): Your site keeps changing; this keeps it accessible and safe after every change. From $150.
 - [Bilingual website that is accessible, private and bar-compliant](https://jeiperd-servicios.vercel.app/shielded-website/): For immigration and injury attorneys and contractors serving Spanish-speaking clients in the US. From $600.
 - [Email triage with human approval, and Zapier → n8n migration](https://jeiperd-servicios.vercel.app/email-automation/): Your inbox sorted every morning with drafts ready; nothing is sent without you. Or move your Zaps to your own server. From $500.

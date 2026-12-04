@@ -8,11 +8,11 @@
     "description": "DMARC, auditorías WCAG 2.2, plan de cuidado web y triaje de correo con IA para pequeñas empresas, en español e inglés. Cada demo es pública. Agenda 15 min."
   },
   "/accessibility/": {
-    "title": "WCAG 2.2 AA audit and fixes for online stores, from $400",
-    "description": "Automated and manual WCAG 2.2 AA audit of your store templates, code fixes, a dated retest and monthly scans. Reports in English and Spanish. From $400."
+    "title": "WCAG 2.2 AA audit and fixes for online stores, from $1,500",
+    "description": "Automated and manual WCAG 2.2 AA audit of your store templates, code fixes, a dated retest and monthly scans. Reports in English and Spanish. From $1,500."
   },
   "/es/accesibilidad/": {
-    "title": "Auditoría WCAG 2.2 AA para tiendas en línea, desde $400",
+    "title": "Auditoría WCAG 2.2 AA para tiendas en línea, desde $1.500",
     "description": "Auditoría automática y manual de tu tienda, correcciones en el código, re-prueba con informe fechado y escaneo mensual. Informe en español e inglés."
   },
   "/care-plan/": {
@@ -25,11 +25,11 @@
   },
   "/dmarc/": {
     "title": "DMARC setup to p=reject without losing real email",
-    "description": "Every legitimate sender found and fixed, then a staged move to p=reject with a rollback at each step. From $150 setup plus monitoring. Book 15 minutes."
+    "description": "Every legitimate sender found and fixed, then a staged move to p=reject with a rollback at each step. From $400 setup plus monitoring. Book 15 minutes."
   },
   "/es/dmarc/": {
     "title": "Configurar DMARC a p=reject sin perder correo real",
-    "description": "Se encuentra y corrige a cada remitente legítimo y luego se pasa a p=reject por etapas, con vuelta atrás en cada paso. Desde $150 más monitoreo mensual."
+    "description": "Se encuentra y corrige a cada remitente legítimo y luego se pasa a p=reject por etapas, con vuelta atrás en cada paso. Desde $400 más monitoreo mensual."
   },
   "/email-automation/": {
     "title": "AI email triage with human approval, plus Zapier to n8n",
@@ -41,11 +41,11 @@
   },
   "/msp-white-label/": {
     "title": "White-label technician for MSPs: L1/L2, DMARC, reports",
-    "description": "Remote L1/L2 tickets in English and Spanish, DMARC rollouts and monthly passive attack-surface reports under your brand. From $20/hour or a retainer."
+    "description": "Remote L1/L2 tickets in English and Spanish, DMARC rollouts and monthly passive attack-surface reports under your brand. From $40/hour or a retainer."
   },
   "/es/msp-marca-blanca/": {
     "title": "Técnico de marca blanca para MSP: N1/N2, DMARC e informes",
-    "description": "Tickets remotos N1/N2 en español e inglés, DMARC para tus clientes e informes mensuales de superficie de ataque con tu marca. Desde $20/hora o retainer."
+    "description": "Tickets remotos N1/N2 en español e inglés, DMARC para tus clientes e informes mensuales de superficie de ataque con tu marca. Desde $40/hora o retainer."
   },
   "/shielded-website/": {
     "title": "Bilingual websites for law firms and contractors, from $600",
