@@ -66,6 +66,14 @@ Your inbox sorted every morning with drafts ready; nothing is sent without you. 
 
 from **$500** + $150/mo
 
+- AI security
+
+### [LLM security audit at a fixed price, for chatbots and RAG apps](https://jeiperd-servicios.vercel.app/llm-security-audit/)
+
+Can someone talk your AI assistant into leaking data, and does it answer customers correctly? Tested in staging, in English and Spanish, with code fixes.
+
+from **$1,500**
+
 [See all services and case studies](https://jeiperd-servicios.vercel.app/all-services/)
 
 ## How I work

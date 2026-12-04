@@ -14,7 +14,7 @@ TEXTOS = json.loads((ROOT / "seo" / "textos.json").read_text(encoding="utf-8"))
 SAME = ["https://www.upwork.com/freelancers/~01bc45488b89bdf9de", "https://contra.com/jeremy_lopez_fjmg9qks", "https://github.com/lopezyjeremy321-gif"]
 
 OFFERS = [
-    {"id": "dmarc", "slug": {"en": "dmarc", "es": "dmarc"}, "code": "N1", "min": 400, "monthly": 49,
+    {"id": "dmarc", "detail": "https://n01-dmarc-llave-en-mano.vercel.app/", "slug": {"en": "dmarc", "es": "dmarc"}, "code": "N1", "min": 400, "monthly": 49,
      "demo": "https://pp02-dmarc-lab.vercel.app", "repo": "https://github.com/lopezyjeremy321-gif/pp02-dmarc-lab",
      "en": {"tag": "Email security", "name": "DMARC setup to p=reject without losing legitimate email",
             "short": "Stop people sending email in your name. Every legitimate sender found and fixed first.",
@@ -32,7 +32,7 @@ OFFERS = [
             "price_note": "montaje · después monitoreo", "time": "2–6 semanas (por etapas, a propósito)",
             "faq": [("¿Se me va a caer el correo?", "No si se hace por etapas. Cada paso solo avanza cuando al menos el 98 % del correo legítimo está alineado durante 14 días, y cada paso tiene vuelta atrás."),
                     ("¿Necesitas la clave de mi DNS?", "No. Tú o tu proveedor aplican los registros que te doy, o me das un rol limitado de DNS que puedes quitar cuando quieras.")]}},
-    {"id": "accessibility", "slug": {"en": "accessibility", "es": "accesibilidad"}, "code": "N2", "min": 1500, "monthly": 150,
+    {"id": "accessibility", "detail": "https://n02-accesibilidad-ecommerce.vercel.app/", "slug": {"en": "accessibility", "es": "accesibilidad"}, "code": "N2", "min": 1500, "monthly": 150,
      "demo": "https://pp01-wcag-auditor.vercel.app", "repo": "https://github.com/lopezyjeremy321-gif/pp01-auditor-accesibilidad",
      "en": {"tag": "Web accessibility", "name": "WCAG 2.2 AA audit and fixes for online stores",
             "short": "Find the barriers that lock customers out, fix them in code, and keep them from coming back.",
@@ -50,7 +50,7 @@ OFFERS = [
             "price_note": "auditoría + correcciones · después monitoreo", "time": "1–3 semanas",
             "faq": [("¿Con esto quedo 'cumpliendo la ADA'?", "Nadie puede certificarlo con honestidad. Recibes hallazgos documentados en una fecha, correcciones y una re-prueba: evidencia documentada de buena fe."),
                     ("Ya tengo un widget de accesibilidad.", "Los overlays no corrigen el código. Mantenlo o quítalo, pero corrige los problemas de fondo.")]}},
-    {"id": "msp", "slug": {"en": "msp-white-label", "es": "msp-marca-blanca"}, "code": "N3", "min": 40, "monthly": None, "unit_en": "/hour", "unit_es": "/hora",
+    {"id": "msp", "detail": "https://n03-tecnico-marca-blanca-msp.vercel.app/", "slug": {"en": "msp-white-label", "es": "msp-marca-blanca"}, "code": "N3", "min": 40, "monthly": None, "unit_en": "/hour", "unit_es": "/hora",
      "demo": "https://pp11-vigia-externo.vercel.app", "repo": "https://github.com/lopezyjeremy321-gif/pp11-vigia-externo",
      "en": {"tag": "For IT providers (MSPs)", "name": "White-label technician and passive security reports",
             "short": "Extra hands for your client base, under your brand: L1/L2 support, DMARC, and monthly external-risk reports.",
@@ -68,7 +68,7 @@ OFFERS = [
             "price_note": "por hora · bloque de 20 h $750 · retainer desde $1.500/mes", "time": "Empiezo en una semana",
             "faq": [("¿Mi cliente verá tu nombre?", "No. Los informes y correos salen con tu marca."),
                     ("¿Escaneas de forma agresiva?", "No. Solo comprobaciones pasivas (registros públicos de certificados, DNS, una visita por sitio) y con autorización escrita del dueño.")]}},
-    {"id": "care", "slug": {"en": "care-plan", "es": "plan-de-cuidado"}, "code": "N9", "min": 150, "monthly": 79,
+    {"id": "care", "detail": "https://n09-plan-cuidado-web.vercel.app/", "slug": {"en": "care-plan", "es": "plan-de-cuidado"}, "code": "N9", "min": 150, "monthly": 79,
      "demo": "https://pp01-wcag-auditor.vercel.app/informe/despues/en.html", "repo": None,
      "en": {"tag": "Monthly", "name": "Website care plan: accessibility and security, every month",
             "short": "Your site keeps changing; this keeps it accessible and safe after every change.",
@@ -86,7 +86,7 @@ OFFERS = [
             "price_note": "montaje · después $79–199/mes", "time": "Activo en 3 días",
             "faq": [("¿Qué cuenta como arreglo pequeño?", "Hasta los minutos al mes que fija tu plan: textos alternativos, contraste, etiquetas, cabeceras. Lo grande se cotiza antes."),
                     ("¿Puedo cancelar?", "Sí, mes a mes con 30 días de aviso.")]}},
-    {"id": "shielded", "slug": {"en": "shielded-website", "es": "web-blindada"}, "code": "N18", "min": 600, "monthly": 149,
+    {"id": "shielded", "detail": "https://n18-web-blindada-abogados.vercel.app/", "slug": {"en": "shielded-website", "es": "web-blindada"}, "code": "N18", "min": 600, "monthly": 149,
      "demo": "https://pp20-web-blindada.vercel.app/demo/ceiba/", "repo": "https://github.com/lopezyjeremy321-gif/pp20-web-blindada",
      "en": {"tag": "Law offices & contractors", "name": "Bilingual websites for law offices and contractors",
             "short": "For immigration and injury attorneys and contractors serving Spanish-speaking clients in the US.",
@@ -104,7 +104,7 @@ OFFERS = [
             "price_note": "montaje · después $149/mes de cuidado", "time": "2–3 semanas",
             "faq": [("¿Esto es asesoría legal?", "No. La lista se revisa con tu abogado responsable antes de publicar."),
                     ("¿Quién escribe el español?", "Yo, como hablante nativo; tu equipo lo aprueba.")]}},
-    {"id": "automation", "slug": {"en": "email-automation", "es": "automatizacion-de-correo"}, "code": "N19", "min": 500, "monthly": 150,
+    {"id": "automation", "detail": "https://n19-automatizacion-correo-n8n.vercel.app/", "slug": {"en": "email-automation", "es": "automatizacion-de-correo"}, "code": "N19", "min": 500, "monthly": 150,
      "demo": "https://pp16-triaje-correo.vercel.app/demo/", "repo": "https://github.com/lopezyjeremy321-gif/pp16-triaje-correo",
      "en": {"tag": "AI automation", "name": "Email triage with human approval, and Zapier → n8n migration",
             "short": "Your inbox sorted every morning with drafts ready; nothing is sent without you. Or move your Zaps to your own server.",
@@ -122,6 +122,25 @@ OFFERS = [
             "price_note": "montaje · después $150–400/mes", "time": "1–2 semanas (migración n8n 2–3)",
             "faq": [("¿La IA puede enviar correos sola?", "No. El envío pasa por una única función que exige la aprobación de una persona del texto exacto."),
                     ("¿n8n siempre sale más barato que Zapier?", "No. Con una factura pequeña de Zapier puede no compensar; la calculadora del demo muestra el punto de equilibrio con honestidad.")]}},
+    {"id": "llm", "slug": {"en": "llm-security-audit", "es": "auditoria-seguridad-llm"}, "code": "N6", "min": 1500, "monthly": None,
+     "demo": "https://pp03-auditoria-llm.vercel.app", "repo": "https://github.com/lopezyjeremy321-gif/pp03-auditoria-llm",
+     "detail": "https://n06-auditoria-llm-precio-fijo.vercel.app/llm-audit/",
+     "en": {"tag": "AI security", "name": "LLM security audit at a fixed price, for chatbots and RAG apps",
+            "short": "Can someone talk your AI assistant into leaking data, and does it answer customers correctly? Tested in staging, in English and Spanish, with code fixes.",
+            "problem": ("Prompt injection is #1 in the OWASP Top 10 for LLM Applications 2025; a chatbot connected to your documents or tools can be talked into leaking data or taking actions.", "https://genai.owasp.org/llm-top-10/"),
+            "includes": ["Security suite mapped to the OWASP Top 10 for LLM Applications 2025, in English and Spanish", "Every test has a deterministic check (a canary string, an email in the outbox), not a second model grading the first", "Accuracy test with 40–200 questions from your real users", "EU AI Act Art. 50 check: AI notice and auditable log", "Report with reproduction, severity and a code fix for each finding; re-test from the Standard tier"],
+            "steps": ["Signed authorization and scope letter", "Tests in your staging environment with test data, never production", "Report and remediation plan", "Re-test after you fix"],
+            "price_note": "fixed price: Basic $1,500 · Standard $3,000 · Complete $5,000", "time": "1–3 weeks depending on tier",
+            "faq": [("Do you test production?", "No. Only a staging environment with fictitious or test data, and only after the authorization letter is signed."),
+                    ("Can you promise no vulnerabilities remain?", "No. The report documents what was tested and when. Nobody can honestly promise more.")]},
+     "es": {"tag": "Seguridad de IA", "name": "Auditoría de seguridad LLM a precio fijo para chatbots y apps RAG",
+            "short": "¿Se puede convencer a tu asistente de IA de filtrar datos? ¿Responde bien a tus clientes? Pruebas en staging, en español e inglés, con arreglos en código.",
+            "problem": ("La inyección de prompts es el riesgo n.º 1 del OWASP Top 10 para aplicaciones LLM 2025: un chatbot conectado a tus documentos o herramientas puede ser convencido de filtrar datos o actuar.", "https://genai.owasp.org/llm-top-10/"),
+            "includes": ["Batería de seguridad según el OWASP Top 10 para aplicaciones LLM 2025, en español e inglés", "Cada prueba tiene una comprobación determinista (una cadena testigo, un correo en la bandeja de salida), no otro modelo calificando al primero", "Prueba de exactitud con 40–200 preguntas de tus usuarios reales", "Revisión del art. 50 de la Ley de IA de la UE: aviso de IA y registro auditable", "Informe con reproducción, gravedad y arreglo en código de cada hallazgo; re-prueba desde el nivel Estándar"],
+            "steps": ["Carta de autorización y alcance firmada", "Pruebas en tu entorno de staging con datos de prueba, nunca en producción", "Informe y plan de corrección", "Re-prueba cuando corrijas"],
+            "price_note": "precio fijo: Básico $1.500 · Estándar $3.000 · Completo $5.000", "time": "1–3 semanas según el nivel",
+            "faq": [("¿Pruebas en producción?", "No. Solo en un entorno de staging con datos ficticios o de prueba, y solo después de firmar la carta de autorización."),
+                    ("¿Puedes prometer que no queda ninguna vulnerabilidad?", "No. El informe documenta qué se probó y cuándo. Nadie puede prometer más con honestidad.")]}},
 ]
 
 UI = {
@@ -208,6 +227,8 @@ def offer(o, lang):
     prob, src = d["problem"]
     prob_html = escape(prob) + (f' <a href="{src}">{t["source"]}</a>' if src else "")
     links = f'<a class="btn ghost" href="{o["demo"]}">{t["demo"]}</a>' + (f'<a href="{o["repo"]}">{t["code"]}</a>' if o.get("repo") else "")
+    if o.get("detail"):
+        links += f'<a href="{o["detail"]}">{"Página completa del servicio, con casos y preguntas frecuentes" if lang == "es" else "Full service page, with case studies and FAQ"}</a>'
     body = (f'<div class="hero"><div><h1>{escape(d["name"])}</h1><p class="lede">{escape(d["short"])}</p>'
             f'<div class="actions">{links}</div></div>'
             f'<div class="card" role="group" aria-label="{"Precio" if lang == "es" else "Price"}"><div class="big">${o["min"]:,}{o.get("unit_" + lang, "")}</div><p class="small">{t["from"]} · {escape(d["price_note"])}</p>'

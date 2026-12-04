@@ -66,6 +66,14 @@ Tu bandeja ordenada cada mañana con borradores listos; nada sale sin ti. O pasa
 
 desde **$500** + $150/mes
 
+- Seguridad de IA
+
+### [Auditoría de seguridad LLM a precio fijo para chatbots y apps RAG](https://jeiperd-servicios.vercel.app/es/auditoria-seguridad-llm/)
+
+¿Se puede convencer a tu asistente de IA de filtrar datos? ¿Responde bien a tus clientes? Pruebas en staging, en español e inglés, con arreglos en código.
+
+desde **$1,500**
+
 [Ver todos los servicios y casos](https://jeiperd-servicios.vercel.app/es/todos-los-servicios/)
 
 ## Cómo trabajo

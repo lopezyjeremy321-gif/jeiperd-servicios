@@ -10,7 +10,7 @@ updated: "2026-12-04"
 
 Para abogados de inmigración y lesiones y contratistas que atienden a clientes en español en EE. UU.
 
-[Ver el demo en vivo](https://pp20-web-blindada.vercel.app/demo/ceiba/)[Código fuente](https://github.com/lopezyjeremy321-gif/pp20-web-blindada)
+[Ver el demo en vivo](https://pp20-web-blindada.vercel.app/demo/ceiba/)[Código fuente](https://github.com/lopezyjeremy321-gif/pp20-web-blindada)[Página completa del servicio, con casos y preguntas frecuentes](https://n18-web-blindada-abogados.vercel.app/)
 
 $600
 

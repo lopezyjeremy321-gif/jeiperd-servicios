@@ -806,5 +806,2833 @@
       "q": "¿Los precios de la página son cotizaciones finales?",
       "a": "No. Son precios de partida en dólares, y cada proyecto se cotiza por escrito antes de empezar."
     }
+  ],
+  "/dmarc/": [
+    {
+      "q": "How much does DMARC setup to p=reject cost for one small business domain?",
+      "a": "It starts at $400 for one domain with up to 5 sending services. Each project is quoted in writing before any work starts."
+    },
+    {
+      "q": "What is the difference between the Starter, Growth and Multi-domain DMARC plans?",
+      "a": "Starter is $400 for one domain and up to 5 senders. Growth is $800 for up to 12 senders. Multi-domain is $1,200 for several domains or subdomains."
+    },
+    {
+      "q": "How long does it take to get a domain from p=none to p=reject?",
+      "a": "Between 2 and 6 weeks, staged on purpose. The time depends on how many services send as you and how quickly each DNS change gets approved."
+    },
+    {
+      "q": "Why can't you just switch my DMARC policy to reject on day one?",
+      "a": "Because the policy only tightens when the data says it is safe: at least 98% of legitimate mail aligned for 14 days at each step. Jumping ahead risks blocking real email."
+    },
+    {
+      "q": "How and when do I pay for the DMARC service?",
+      "a": "By card through Creem. How the total is split between start and finish is set in the written scope you sign before any work begins."
+    },
+    {
+      "q": "What happens after I book and pay for the setup?",
+      "a": "You sign the scope document and make the first payment, then give me the domain, mail systems and a technical contact. The first DNS step turns on reports, with your written approval."
+    },
+    {
+      "q": "What do I need to give you to get started?",
+      "a": "The domain, DNS access or someone who can publish records, the list of tools that send email (CRM, invoicing, newsletters, website forms) and a technical contact."
+    },
+    {
+      "q": "How fast does my IT person need to publish the DNS records you send?",
+      "a": "As soon as they reasonably can. The timeline assumes DNS changes are approved quickly, and slow approvals push the project toward the long end of the range."
+    },
+    {
+      "q": "Will you change my DNS records without asking me first?",
+      "a": "No. Every DNS change needs your written approval before it is published, and every step has a rollback plan."
+    },
+    {
+      "q": "What exactly do I receive at the end of a DMARC project?",
+      "a": "The list of every service that sends as you, SPF and DKIM fixes for each legitimate sender, the exact DNS record for each stage, rollback plans and a final report with a before and after."
+    },
+    {
+      "q": "What does monthly DMARC monitoring include and what does it cost?",
+      "a": "Reports, alerts about new senders and a monthly report. It is optional and billed monthly at $49, $99 or $150 depending on the plan."
+    },
+    {
+      "q": "Do I have to pay for monitoring after the setup is finished?",
+      "a": "No, monitoring is optional and separate from the setup fee. It is the way to notice new services that start sending as your domain later."
+    },
+    {
+      "q": "What is in the monthly DMARC report?",
+      "a": "The current policy, how much legitimate mail is aligned, new senders found, spoofing attempts, any incidents, and what is needed from you, in plain language."
+    },
+    {
+      "q": "Is the DMARC setup a one-time fee or a subscription?",
+      "a": "The setup is a one-time payment. Monitoring is the only recurring item, and it is optional."
+    },
+    {
+      "q": "Can I see how your DMARC tool works before hiring you?",
+      "a": "Yes. There is a live demo with fictional data (the domain ortega-lane.test and documentation IP ranges), and the page links the source code. No client data was used."
+    },
+    {
+      "q": "Is the code of your DMARC report reader open source?",
+      "a": "The page links the source code, and the repository states an MIT license. The demo runs on invented data, not on any client's reports."
+    },
+    {
+      "q": "What if more than 5 services send email as my domain?",
+      "a": "The Growth plan covers up to 12 senders at $800. For more than that, the project is quoted in writing before any work."
+    },
+    {
+      "q": "I have several domains and subdomains. How is that priced?",
+      "a": "The Multi-domain plan is $1,200 and covers several domains or subdomains. Because each project is quoted in writing, the final figure is confirmed before work starts."
+    },
+    {
+      "q": "What if one of my email platforms cannot sign DKIM?",
+      "a": "Fixing third-party platforms that cannot sign DKIM is not included. The report will show which sender it is, so you can switch it, send from a subdomain or ask the vendor."
+    },
+    {
+      "q": "Do you promise that my emails will always reach the inbox?",
+      "a": "No. Inbox placement depends on each receiving provider, and that is not promised. DMARC helps prove who sent a message; it does not decide where it lands."
+    },
+    {
+      "q": "How do you find every service that sends email as my domain?",
+      "a": "By reading 1 to 2 weeks of DMARC aggregate reports and comparing them with your list. Doubtful sources are confirmed with you, never guessed."
+    },
+    {
+      "q": "What are DMARC aggregate reports and who sends them?",
+      "a": "They are XML summaries that mailbox providers send to the address in your rua tag. They show which IPs sent mail using your domain and whether SPF and DKIM passed."
+    },
+    {
+      "q": "What is the difference between p=none, p=quarantine and p=reject?",
+      "a": "With none, receivers only report. With quarantine, failing mail is usually sent to spam. With reject, failing mail is refused. Each receiver decides how strictly to apply it."
+    },
+    {
+      "q": "What does pct=25 mean in a DMARC record?",
+      "a": "It applies your policy to 25% of the messages that fail DMARC. It lets you tighten gradually, for example quarantine at 25%, then 100%, before moving to reject."
+    },
+    {
+      "q": "What is the difference between SPF alignment and DKIM alignment?",
+      "a": "DMARC passes when SPF or DKIM passes and its domain matches the visible From domain. A sender can pass SPF yet still fail DMARC if the domains do not match."
+    },
+    {
+      "q": "Why does SPF have a limit of 10 DNS lookups?",
+      "a": "The SPF standard caps the lookups from includes and similar terms at 10. Going over makes the record invalid for some receivers, so fixing SPF often means trimming unused services."
+    },
+    {
+      "q": "Can my domain have two SPF records?",
+      "a": "No. A domain should publish a single SPF TXT record. Two records can make SPF fail, so they need to be merged into one."
+    },
+    {
+      "q": "What is a DKIM selector and where is it published?",
+      "a": "A selector is a label that points to a public key in a TXT record under _domainkey on your domain. Each sending service usually has its own selector."
+    },
+    {
+      "q": "Does email forwarding break DMARC?",
+      "a": "It can. Forwarding often breaks SPF, while DKIM usually survives if the message is not changed. Mailing lists that edit messages can break DKIM too."
+    },
+    {
+      "q": "Does DMARC protect me from lookalike domains?",
+      "a": "No. DMARC protects your exact domain from being used as the sender. Domains that only look similar need other measures, such as monitoring and takedown requests."
+    },
+    {
+      "q": "Do I need DMARC if I only send a few emails per month?",
+      "a": "The Google and Yahoo requirements target bulk senders, but any domain left at p=none can still be spoofed for fake invoices. A staged policy can still make sense for small senders."
+    },
+    {
+      "q": "What do Google and Yahoo require from bulk senders?",
+      "a": "Since 2024 they ask bulk senders for SPF, DKIM and DMARC. Exact thresholds and details are set by each provider, so check their current sender guidelines."
+    },
+    {
+      "q": "Is leaving DMARC at p=none enough?",
+      "a": "It is a start, because it gives you reports, but it does not block anything. A domain at p=none can still be spoofed."
+    },
+    {
+      "q": "Will p=reject stop all phishing aimed at my customers?",
+      "a": "No. It only blocks messages that spoof your exact domain and fail DMARC. Lookalike domains and compromised real accounts need other defenses."
+    },
+    {
+      "q": "What does the rollback plan look like at each stage?",
+      "a": "Each stage has its own way back: lowering pct or returning to the previous policy by editing the DMARC TXT record. You see it before you approve the step."
+    },
+    {
+      "q": "How long does a DMARC DNS change take to apply?",
+      "a": "It depends on the TTL of the record and on each receiver's caching, from minutes to hours. Lowering the TTL before a change helps a rollback take effect faster."
+    },
+    {
+      "q": "Where do the DMARC reports go and who can read them?",
+      "a": "To a mailbox set in your rua tag. The reports and sender lists are treated as confidential, stored outside public repositories and deleted 30 days after the engagement ends."
+    },
+    {
+      "q": "Do you scan my servers or systems during the project?",
+      "a": "No. Active scanning is not part of the service. The work uses public DNS records and the reports your own domain receives."
+    },
+    {
+      "q": "Which email platforms do you fix SPF and DKIM for?",
+      "a": "Each legitimate sender found in your reports, such as Google, Microsoft, Mailchimp or an invoicing tool, as long as the platform can sign DKIM."
+    },
+    {
+      "q": "Can I set up DMARC myself with a free tool instead of hiring you?",
+      "a": "You can. The hard parts are finding every sender and tightening safely, which is what the staged plan and rollbacks cover. The trade-off is your time against the fee."
+    },
+    {
+      "q": "How is this different from just buying a DMARC monitoring tool?",
+      "a": "A tool shows reports. This service also reads them, fixes SPF and DKIM for each sender, tightens the policy in stages and sends a monthly report."
+    },
+    {
+      "q": "What if a tool I forgot about is sending email as my domain?",
+      "a": "That is what the first weeks of reports are for. It gets listed and fixed or classified as spoofing before the policy gets stricter."
+    },
+    {
+      "q": "What if a new legitimate sender appears after p=reject?",
+      "a": "Its mail may be refused until it is aligned. Monitoring flags new senders so they can be fixed, and the rollback lets you ease the policy if something important is affected."
+    },
+    {
+      "q": "Who is responsible if something goes wrong during the project?",
+      "a": "That is set in the written scope document you sign before work starts. Have your lawyer review it if your company requires it."
+    },
+    {
+      "q": "Can I talk to you before paying anything?",
+      "a": "Yes. There is a free 15-minute call with no commitment, or you can write to jeremy@jeiperdservices.com or use WhatsApp."
+    },
+    {
+      "q": "Do you offer the service in Spanish as well as English?",
+      "a": "Yes. The service page and the scope document exist in English and Spanish."
+    },
+    {
+      "q": "Where is the provider located?",
+      "a": "Jeiperd Solutions is based in the Dominican Republic and works remotely with clients in English and Spanish."
+    },
+    {
+      "q": "What happens if my team is slow to approve the DNS changes?",
+      "a": "The timeline stretches within the 2 to 6 week range. The second payment falls due at p=reject or at week 6, whichever comes first."
+    },
+    {
+      "q": "Should a domain I never send email from get a DMARC policy too?",
+      "a": "Many people publish p=reject for parked domains, with an empty SPF record, to prevent spoofing. It is a technical option to discuss for your case."
+    },
+    {
+      "q": "Do subdomains need their own DMARC policy?",
+      "a": "A subdomain inherits the main domain's policy unless the record sets a different one with the sp tag or the subdomain publishes its own. Subdomains that send mail should be checked."
+    }
+  ],
+  "/es/dmarc/": [
+    {
+      "q": "¿Cuánto cuesta configurar DMARC hasta p=reject para el dominio de una pyme?",
+      "a": "Desde $400 por un dominio con hasta 5 servicios que envían correo. Cada proyecto se cotiza por escrito antes de empezar."
+    },
+    {
+      "q": "¿Qué diferencia hay entre los planes Starter, Growth y Multi-domain de DMARC?",
+      "a": "Starter cuesta $400 por un dominio y hasta 5 remitentes. Growth, $800 por hasta 12 remitentes. Multi-domain, $1.200 por varios dominios o subdominios."
+    },
+    {
+      "q": "¿Cuánto tarda llevar un dominio de p=none a p=reject?",
+      "a": "Entre 2 y 6 semanas, por etapas a propósito. Depende de cuántos servicios envían en tu nombre y de la rapidez con que se aprueba cada cambio de DNS."
+    },
+    {
+      "q": "¿Por qué no pueden poner mi política DMARC en rechazo desde el primer día?",
+      "a": "Porque la política solo se endurece cuando los datos lo permiten: al menos 98 % del correo legítimo alineado durante 14 días en cada paso. Adelantarse arriesga bloquear correo real."
+    },
+    {
+      "q": "¿Cómo y cuándo se paga el servicio de DMARC?",
+      "a": "Con tarjeta a través de Creem. Cómo se reparte el total entre el inicio y el final se fija en el alcance escrito que firmas antes de empezar."
+    },
+    {
+      "q": "¿Qué pasa después de contratar y pagar el montaje?",
+      "a": "Firmas el documento de alcance y haces el primer pago; luego me das el dominio, los sistemas de correo y un contacto técnico. El primer paso en el DNS activa los reportes, con tu aprobación escrita."
+    },
+    {
+      "q": "¿Qué necesito entregarte para empezar?",
+      "a": "El dominio, acceso al DNS o a alguien que publique los registros, la lista de herramientas que envían correo (CRM, facturación, boletines, formularios web) y un contacto técnico."
+    },
+    {
+      "q": "¿En cuánto tiempo debe publicar mi encargado de TI los registros DNS que me envíes?",
+      "a": "En cuanto pueda. El plazo cuenta con que los cambios de DNS se aprueben rápido, y las aprobaciones lentas llevan el proyecto al extremo largo del rango."
+    },
+    {
+      "q": "¿Van a cambiar mis registros DNS sin preguntarme antes?",
+      "a": "No. Cada cambio de DNS necesita tu aprobación escrita antes de publicarse, y cada paso tiene su plan de vuelta atrás."
+    },
+    {
+      "q": "¿Qué recibo exactamente al terminar un proyecto de DMARC?",
+      "a": "La lista de cada servicio que envía en tu nombre, las correcciones de SPF y DKIM de cada remitente legítimo, el registro DNS exacto de cada etapa, los planes de vuelta atrás y un informe final con el antes y el después."
+    },
+    {
+      "q": "¿Qué incluye el monitoreo mensual de DMARC y cuánto cuesta?",
+      "a": "Informes, avisos de remitentes nuevos y un informe mensual. Es opcional y se paga cada mes: $49, $99 o $150 según el plan."
+    },
+    {
+      "q": "¿Tengo que pagar monitoreo cuando termine el montaje?",
+      "a": "No, el monitoreo es opcional y va aparte del precio del montaje. Sirve para notar servicios nuevos que empiecen a enviar con tu dominio más adelante."
+    },
+    {
+      "q": "¿Qué trae el informe mensual de DMARC?",
+      "a": "La política actual, cuánto correo legítimo está alineado, los remitentes nuevos, los intentos de suplantación, las incidencias y lo que se necesita de ti, en lenguaje llano."
+    },
+    {
+      "q": "¿El montaje de DMARC es un pago único o una suscripción?",
+      "a": "El montaje es un pago único. Lo único recurrente es el monitoreo, que es opcional."
+    },
+    {
+      "q": "¿Puedo ver cómo funciona tu herramienta de DMARC antes de contratarte?",
+      "a": "Sí. Hay un demo en vivo con datos ficticios (el dominio ortega-lane.test y rangos de IP de documentación) y la página enlaza el código fuente. No se usaron datos de clientes."
+    },
+    {
+      "q": "¿El código de tu lector de reportes DMARC es de código abierto?",
+      "a": "La página enlaza el código fuente y el repositorio indica licencia MIT. El demo corre con datos inventados, no con reportes de ningún cliente."
+    },
+    {
+      "q": "¿Qué pasa si más de 5 servicios envían correo con mi dominio?",
+      "a": "El plan Growth cubre hasta 12 remitentes por $800. Si hay más, el proyecto se cotiza por escrito antes de empezar."
+    },
+    {
+      "q": "Tengo varios dominios y subdominios, ¿cómo se cobra?",
+      "a": "El plan Multi-domain cuesta $1.200 y cubre varios dominios o subdominios. Como cada proyecto se cotiza por escrito, la cifra final se confirma antes de empezar."
+    },
+    {
+      "q": "¿Qué pasa si una de mis plataformas de correo no puede firmar DKIM?",
+      "a": "Arreglar plataformas de terceros que no pueden firmar DKIM no está incluido. El informe te dirá cuál es, para que la cambies, envíes desde un subdominio o consultes al proveedor."
+    },
+    {
+      "q": "¿Prometes que mis correos llegarán siempre a la bandeja de entrada?",
+      "a": "No. La llegada a la bandeja depende de cada proveedor receptor y no se promete. DMARC ayuda a probar quién envió un mensaje; no decide dónde cae."
+    },
+    {
+      "q": "¿Cómo encuentras todos los servicios que envían correo con mi dominio?",
+      "a": "Leyendo 1 a 2 semanas de reportes agregados de DMARC y comparándolos con tu lista. Las fuentes dudosas se confirman contigo, nunca se adivinan."
+    },
+    {
+      "q": "¿Qué son los reportes agregados de DMARC y quién los envía?",
+      "a": "Son resúmenes en XML que los proveedores de correo mandan a la dirección de tu etiqueta rua. Muestran qué IP envió con tu dominio y si pasaron SPF y DKIM."
+    },
+    {
+      "q": "¿Qué diferencia hay entre p=none, p=quarantine y p=reject?",
+      "a": "Con none, los receptores solo informan. Con quarantine, el correo que falla suele ir a spam. Con reject, se rechaza. Cada receptor decide cuán estrictamente la aplica."
+    },
+    {
+      "q": "¿Qué significa pct=25 en un registro DMARC?",
+      "a": "Aplica tu política al 25 % de los mensajes que fallan DMARC. Permite endurecer poco a poco, por ejemplo cuarentena al 25 %, luego al total, antes de pasar a rechazo."
+    },
+    {
+      "q": "¿Qué diferencia hay entre alineación SPF y alineación DKIM?",
+      "a": "DMARC pasa cuando SPF o DKIM pasan y su dominio coincide con el dominio visible del remitente (From). Un remitente puede pasar SPF y aun así fallar DMARC si los dominios no coinciden."
+    },
+    {
+      "q": "¿Por qué SPF tiene un límite de 10 consultas DNS?",
+      "a": "El estándar de SPF limita a 10 las consultas de los include y términos parecidos. Pasarse invalida el registro para algunos receptores, así que arreglar SPF suele implicar quitar servicios sin uso."
+    },
+    {
+      "q": "¿Puede mi dominio tener dos registros SPF?",
+      "a": "No. Un dominio debe publicar un solo registro TXT de SPF. Dos registros pueden hacer que SPF falle, así que hay que unirlos en uno."
+    },
+    {
+      "q": "¿Qué es un selector DKIM y dónde se publica?",
+      "a": "Es una etiqueta que apunta a una clave pública en un registro TXT bajo _domainkey de tu dominio. Cada servicio que envía suele tener su propio selector."
+    },
+    {
+      "q": "¿El reenvío de correo rompe DMARC?",
+      "a": "Puede. El reenvío suele romper SPF, mientras que DKIM normalmente sobrevive si el mensaje no se modifica. Las listas de correo que editan el mensaje también pueden romper DKIM."
+    },
+    {
+      "q": "¿DMARC me protege de dominios parecidos al mío?",
+      "a": "No. DMARC protege tu dominio exacto para que no se use como remitente. Los dominios que solo se parecen requieren otras medidas, como vigilancia y solicitudes de baja."
+    },
+    {
+      "q": "¿Necesito DMARC si solo envío unos pocos correos al mes?",
+      "a": "Las exigencias de Google y Yahoo apuntan a remitentes masivos, pero cualquier dominio en p=none puede suplantarse para facturas falsas. Una política por etapas puede tener sentido también para un remitente pequeño."
+    },
+    {
+      "q": "¿Qué exigen Google y Yahoo a los remitentes masivos?",
+      "a": "Desde 2024 piden SPF, DKIM y DMARC a los remitentes masivos. Los umbrales exactos los fija cada proveedor, así que conviene revisar sus guías vigentes."
+    },
+    {
+      "q": "¿Es suficiente dejar DMARC en p=none?",
+      "a": "Es un inicio, porque da reportes, pero no bloquea nada. Un dominio en p=none sigue pudiendo suplantarse."
+    },
+    {
+      "q": "¿p=reject detiene todo el phishing dirigido a mis clientes?",
+      "a": "No. Solo bloquea mensajes que suplantan tu dominio exacto y fallan DMARC. Los dominios parecidos y las cuentas reales comprometidas necesitan otras defensas."
+    },
+    {
+      "q": "¿Cómo es el plan de vuelta atrás en cada etapa?",
+      "a": "Cada etapa tiene su camino de regreso: bajar pct o volver a la política anterior editando el registro TXT de DMARC. Lo ves antes de aprobar el paso."
+    },
+    {
+      "q": "¿Cuánto tarda en aplicarse un cambio de DNS de DMARC?",
+      "a": "Depende del TTL del registro y de la caché de cada receptor, de minutos a horas. Bajar el TTL antes de un cambio ayuda a que una vuelta atrás surta efecto más rápido."
+    },
+    {
+      "q": "¿A dónde van los reportes DMARC y quién los puede leer?",
+      "a": "A un buzón definido en tu etiqueta rua. Los reportes y la lista de remitentes se tratan como confidenciales, se guardan fuera de repositorios públicos y se borran 30 días después de terminar."
+    },
+    {
+      "q": "¿Escanean mis servidores o sistemas durante el proyecto?",
+      "a": "No. El escaneo activo no forma parte del servicio. El trabajo usa registros DNS públicos y los reportes que recibe tu propio dominio."
+    },
+    {
+      "q": "¿Para qué plataformas de correo corriges SPF y DKIM?",
+      "a": "Para cada remitente legítimo que aparezca en tus reportes, como Google, Microsoft, Mailchimp o una herramienta de facturación, siempre que la plataforma pueda firmar DKIM."
+    },
+    {
+      "q": "¿Puedo configurar DMARC yo mismo con una herramienta gratuita en vez de contratarte?",
+      "a": "Se puede. Lo difícil es encontrar a todos los remitentes y endurecer sin riesgo, que es lo que cubren el plan por etapas y las vueltas atrás. La comparación es tu tiempo frente al precio."
+    },
+    {
+      "q": "¿En qué se diferencia esto de comprar una herramienta de monitoreo DMARC?",
+      "a": "Una herramienta muestra reportes. Este servicio además los lee, corrige SPF y DKIM de cada remitente, endurece la política por etapas y envía un informe mensual."
+    },
+    {
+      "q": "¿Y si una herramienta que olvidé está enviando correo con mi dominio?",
+      "a": "Para eso sirven las primeras semanas de reportes. Se lista y se corrige o se clasifica como suplantación antes de endurecer la política."
+    },
+    {
+      "q": "¿Qué pasa si aparece un remitente legítimo nuevo después de p=reject?",
+      "a": "Su correo podría rechazarse hasta que se alinee. El monitoreo avisa de remitentes nuevos para corregirlos, y la vuelta atrás permite aflojar la política si se afecta algo importante."
+    },
+    {
+      "q": "¿Quién responde si algo sale mal durante el proyecto?",
+      "a": "Eso se fija en el documento de alcance escrito que firmas antes de empezar. Si tu empresa lo exige, que lo revise tu abogado."
+    },
+    {
+      "q": "¿Puedo hablar contigo antes de pagar nada?",
+      "a": "Sí. Hay una llamada gratuita de 15 minutos sin compromiso, o puedes escribir a jeremy@jeiperdservices.com o por WhatsApp."
+    },
+    {
+      "q": "¿Ofreces el servicio en español además de inglés?",
+      "a": "Sí. La página del servicio y el documento de alcance existen en español e inglés."
+    },
+    {
+      "q": "¿Dónde está ubicado el proveedor?",
+      "a": "Jeiperd Solutions está en República Dominicana y trabaja en remoto con clientes en español e inglés."
+    },
+    {
+      "q": "¿Qué pasa si mi equipo tarda en aprobar los cambios de DNS?",
+      "a": "El plazo se alarga dentro del rango de 2 a 6 semanas. El segundo pago vence al llegar a p=reject o en la semana 6, lo que ocurra primero."
+    },
+    {
+      "q": "¿Un dominio desde el que nunca envío correo también necesita política DMARC?",
+      "a": "Mucha gente publica p=reject en dominios estacionados, con un registro SPF vacío, para evitar que los suplanten. Es una opción técnica que se puede ver en tu caso."
+    },
+    {
+      "q": "¿Los subdominios necesitan su propia política DMARC?",
+      "a": "Un subdominio hereda la política del dominio principal, salvo que el registro fije otra con la etiqueta sp o que el subdominio publique la suya. Los subdominios que envían correo conviene revisarlos."
+    }
+  ],
+  "/accessibility/": [
+    {
+      "q": "How much does a WCAG 2.2 AA accessibility audit with fixes cost for an online store?",
+      "a": "It starts at $1,500 for up to 10 page templates. Each project is quoted in writing before any work starts."
+    },
+    {
+      "q": "What are the price tiers for a store accessibility audit?",
+      "a": "Up to 10 templates is $1,500, up to 25 templates is $3,000, and a large or bilingual store is $6,000. The final figure is confirmed in a written quote."
+    },
+    {
+      "q": "How long does an accessibility audit and remediation take?",
+      "a": "Between 1 and 3 weeks. It depends on how many templates are in scope and how quickly the fixes can be applied."
+    },
+    {
+      "q": "What counts as a template and how do we choose which ones to audit?",
+      "a": "A template is a type of page, such as home, category, product, cart, checkout, account or a form. We scope the ones that matter most for buying first."
+    },
+    {
+      "q": "What do I need to give you to start the audit?",
+      "a": "The store URL, your platform, the list of templates, a staging site if you have one, your deadline, and whether you have received a demand letter or lawsuit."
+    },
+    {
+      "q": "Do you test my live store or a staging copy?",
+      "a": "Staging is preferred. You authorize in writing which URLs may be tested, and third-party systems are not tested."
+    },
+    {
+      "q": "What happens after I pay for the audit?",
+      "a": "You sign the scope document with the written authorization, pay, and fill in the intake form. Then the automated and manual testing of the agreed templates begins."
+    },
+    {
+      "q": "How is the payment split between audit and fixes?",
+      "a": "By card through Creem. How the audit, the fixes and any monitoring are billed is set in the written scope you sign before work starts."
+    },
+    {
+      "q": "Are the fixes included in the starting price?",
+      "a": "The page lists the price as audit plus fixes, from $1,500. How many fixes are done by me or by your developer is settled in the written quote."
+    },
+    {
+      "q": "Can my own developer apply the fixes instead of you?",
+      "a": "Yes. Fixes can be applied by me or handed to your developer, with the screenshot, the WCAG criterion and the code fix for each issue."
+    },
+    {
+      "q": "What exactly will I receive after the audit?",
+      "a": "A report in English and Spanish listing each issue with a screenshot, the WCAG criterion and a code fix, plus a prioritized remediation plan and, after the fixes, a dated retest report."
+    },
+    {
+      "q": "Do I get the accessibility report in Spanish?",
+      "a": "Yes. The report comes in English and Spanish."
+    },
+    {
+      "q": "How is the audit done, with tools or by hand?",
+      "a": "Both. Automated testing covers every template and interactive state, and manual testing covers keyboard only, screen readers, zoom and reflow."
+    },
+    {
+      "q": "What manual tests do you run on my store?",
+      "a": "Keyboard-only use, NVDA and VoiceOver, zoom at 200% and 400%, and reflow at a 320 px width."
+    },
+    {
+      "q": "Why isn't an automated scan like axe enough?",
+      "a": "Automated tools detect only part of the issues. Things like keyboard order, screen reader announcements and clear error messages need a person to test them."
+    },
+    {
+      "q": "Which states of the page do you test besides the page itself?",
+      "a": "Interactive states such as an open menu, a dialog, and a form showing errors, because many barriers only appear there."
+    },
+    {
+      "q": "What is the retest and what does the dated report show?",
+      "a": "After the fixes, the same templates and states are tested again, and a dated report shows what was resolved and what remains."
+    },
+    {
+      "q": "What does monthly accessibility monitoring include and cost?",
+      "a": "A monthly regression scan to catch new issues after your site changes. Monitoring plans start at $150 per month and are optional."
+    },
+    {
+      "q": "Is monitoring necessary after the fixes?",
+      "a": "It is optional. A site changes with every new theme, app or banner, so monitoring is how you notice regressions."
+    },
+    {
+      "q": "Do you install an accessibility overlay or widget on my store?",
+      "a": "No. No overlays are installed or recommended. The work is done in the code."
+    },
+    {
+      "q": "Why can't an overlay widget fix accessibility problems?",
+      "a": "An overlay adds a layer on top of the page and does not correct the underlying code, so many barriers remain for keyboard and screen reader users."
+    },
+    {
+      "q": "What should I do if I have already received a demand letter or lawsuit?",
+      "a": "Tell me at intake. Work is coordinated with your attorney, who leads the legal strategy; I only provide technical findings. This is not legal advice."
+    },
+    {
+      "q": "Does the audit protect me from an accessibility lawsuit?",
+      "a": "It cannot promise that. It gives you documented findings, fixes and a retest as evidence of effort. For legal questions, talk to a lawyer."
+    },
+    {
+      "q": "What does WCAG 2.2 AA actually mean?",
+      "a": "WCAG is the web accessibility guideline set from the W3C. Version 2.2 is the latest, and AA is the conformance level most laws and contracts refer to."
+    },
+    {
+      "q": "What changed between WCAG 2.1 and WCAG 2.2?",
+      "a": "Among the additions are focus not obscured, a minimum target size, dragging alternatives, accessible authentication and not asking for the same information twice."
+    },
+    {
+      "q": "What is the difference between WCAG levels A, AA and AAA?",
+      "a": "A is the basic level, AA adds requirements such as color contrast and visible focus, and AAA is the most demanding. AA is the usual target for stores."
+    },
+    {
+      "q": "Does the audit cover EN 301 549 for European customers?",
+      "a": "The scope document includes EN 301 549 for EU clients, next to WCAG 2.2 AA. Say at intake if you sell in the EU."
+    },
+    {
+      "q": "Does the European Accessibility Act apply to my online store?",
+      "a": "It applies to B2C e-commerce in the EU from 28 June 2025, according to the project material. Whether it covers your business is a legal question for your lawyer."
+    },
+    {
+      "q": "What contrast ratio does WCAG ask for in text?",
+      "a": "At least 4.5:1 for normal text and 3:1 for large text, and 3:1 for interface components like button borders."
+    },
+    {
+      "q": "Why do product images need alt text?",
+      "a": "Screen reader users cannot see the image, so the alt text conveys what it shows. Decorative images should have an empty alt so they are skipped."
+    },
+    {
+      "q": "Can a customer complete checkout using only a keyboard?",
+      "a": "That is one of the first things tested. Every field, button and payment step should be reachable and operable without a mouse, in a sensible order."
+    },
+    {
+      "q": "Why do checkout form fields need labels and linked error messages?",
+      "a": "A screen reader needs the label to say what a field is, and an error tied to its field to say what went wrong. Placeholder text alone is not a label."
+    },
+    {
+      "q": "What is a keyboard trap, like in a newsletter popup?",
+      "a": "A keyboard trap is when focus enters a component, such as a modal, and the user cannot leave with the keyboard. It blocks purchases for people who do not use a mouse."
+    },
+    {
+      "q": "What does visible focus mean and why does it matter?",
+      "a": "It means a clear outline shows which element has keyboard focus. Without it, keyboard users cannot tell where they are on the page."
+    },
+    {
+      "q": "What is the minimum target size in WCAG 2.2?",
+      "a": "The AA criterion asks for clickable targets of at least 24 by 24 CSS pixels, or enough spacing around smaller ones."
+    },
+    {
+      "q": "Do videos on my store need captions?",
+      "a": "Pre-recorded video with speech needs captions at level A, and audio description rules may also apply. Product videos with audio are worth checking."
+    },
+    {
+      "q": "What does 200% zoom and 320 px reflow testing mean?",
+      "a": "The page must stay usable when text is enlarged or the window is narrow, without sideways scrolling or lost content. It also helps on small phones."
+    },
+    {
+      "q": "Is there a free scanner I can try on my own store first?",
+      "a": "Yes. The service has a free one-page scanner that you run yourself on your own store, and it asks you to confirm authorization first. It finds only what automatic checks can detect."
+    },
+    {
+      "q": "Is there a demo of the auditor I can see before hiring you?",
+      "a": "Yes. A fictional store called Casa Tamarindo is shown in a broken version with 40 planted barriers and a fixed one. It is a demo, not a client."
+    },
+    {
+      "q": "Does the auditor detect all barriers in a real store?",
+      "a": "Not all. The demo reached 40 of 40 because I planted the barriers myself. On real sites, automated tools find only a part, hence the manual review."
+    },
+    {
+      "q": "Do you audit PDFs, mobile apps or only store pages?",
+      "a": "The service on this page covers store page templates. PDFs and apps are not listed here, so ask me at the 15-minute call if you need them."
+    },
+    {
+      "q": "Can you review the Spanish content of my store too?",
+      "a": "A Spanish content review, covering alt text, captions and plain language, is listed as an optional extra in the scope document."
+    },
+    {
+      "q": "Which ecommerce platform do I need to be on?",
+      "a": "The page does not limit the platform. You tell me your platform at intake, and the plan is built around your templates and who can edit the code."
+    },
+    {
+      "q": "What about accessibility issues in third-party widgets like chat or payment frames?",
+      "a": "They can appear in the report, but I may not be able to edit another vendor's code. The report would show what to ask the vendor or replace."
+    },
+    {
+      "q": "Who is responsible if something goes wrong in the project?",
+      "a": "That is set in the written scope document you sign before work starts. Have your lawyer review it if your company requires it."
+    },
+    {
+      "q": "How is my staging access and findings data protected?",
+      "a": "Staging credentials and findings are confidential, kept outside public repositories and deleted 30 days after the engagement ends."
+    },
+    {
+      "q": "Can I talk to you before paying anything?",
+      "a": "Yes. There is a free 15-minute call with no commitment, or you can write to jeremy@jeiperdservices.com or use WhatsApp."
+    },
+    {
+      "q": "Where is the provider based?",
+      "a": "Jeiperd Solutions is based in the Dominican Republic and works remotely with clients in English and Spanish."
+    },
+    {
+      "q": "In what order are the fixes prioritized?",
+      "a": "First what blocks a purchase for keyboard or screen reader users, then what affects the most pages, and cosmetic items last."
+    },
+    {
+      "q": "Do I need an accessibility statement on my store?",
+      "a": "It depends on your country and customers, so ask your lawyer. A statement usually lists the standard followed, known limits and a way to contact you."
+    }
+  ],
+  "/es/accesibilidad/": [
+    {
+      "q": "¿Cuánto cuesta una auditoría de accesibilidad WCAG 2.2 AA con correcciones para una tienda en línea?",
+      "a": "Desde $1.500 por hasta 10 plantillas de página. Cada proyecto se cotiza por escrito antes de empezar."
+    },
+    {
+      "q": "¿Cuáles son los precios por tamaño de tienda en la auditoría de accesibilidad?",
+      "a": "Hasta 10 plantillas, $1.500; hasta 25 plantillas, $3.000; tienda grande o bilingüe, $6.000. La cifra final se confirma en una cotización escrita."
+    },
+    {
+      "q": "¿Cuánto tarda una auditoría de accesibilidad con sus correcciones?",
+      "a": "Entre 1 y 3 semanas. Depende de cuántas plantillas entren y de qué tan rápido se puedan aplicar las correcciones."
+    },
+    {
+      "q": "¿Qué es una plantilla y cómo elegimos cuáles auditar?",
+      "a": "Una plantilla es un tipo de página, como inicio, categoría, producto, carrito, pago, cuenta o un formulario. Se definen primero las que más importan para comprar."
+    },
+    {
+      "q": "¿Qué necesito darte para empezar la auditoría?",
+      "a": "La URL de la tienda, tu plataforma, la lista de plantillas, un sitio de pruebas (staging) si lo tienes, tu fecha límite y si has recibido una carta o demanda."
+    },
+    {
+      "q": "¿Prueban mi tienda real o una copia de pruebas?",
+      "a": "Es preferible el staging. Tú autorizas por escrito qué URL se pueden probar, y no se prueban sistemas de terceros."
+    },
+    {
+      "q": "¿Qué pasa después de pagar la auditoría?",
+      "a": "Firmas el documento de alcance con la autorización escrita, pagas y llenas el formulario de alta. Luego empiezan las pruebas automáticas y manuales de las plantillas acordadas."
+    },
+    {
+      "q": "¿Cómo se divide el pago entre la auditoría y las correcciones?",
+      "a": "Con tarjeta por Creem. Cómo se cobran la auditoría, las correcciones y el monitoreo se fija en el alcance escrito que firmas antes de empezar."
+    },
+    {
+      "q": "¿Las correcciones están incluidas en el precio de partida?",
+      "a": "La página presenta el precio como auditoría más correcciones, desde $1.500. Cuántas correcciones hago yo o tu desarrollador se define en la cotización escrita."
+    },
+    {
+      "q": "¿Puede mi propio desarrollador aplicar las correcciones en vez de ti?",
+      "a": "Sí. Las correcciones pueden aplicarse por mí o entregarse a tu desarrollador, con captura, criterio WCAG y arreglo en código para cada problema."
+    },
+    {
+      "q": "¿Qué recibo exactamente después de la auditoría?",
+      "a": "Un informe en español e inglés con cada problema, su captura, el criterio WCAG y el arreglo en código, más un plan de corrección priorizado y, tras las correcciones, un informe fechado de re-prueba."
+    },
+    {
+      "q": "¿Recibo el informe de accesibilidad en español?",
+      "a": "Sí. El informe viene en español e inglés."
+    },
+    {
+      "q": "¿Cómo se hace la auditoría, con herramientas o a mano?",
+      "a": "Con ambas. Las pruebas automáticas cubren cada plantilla y estado interactivo, y las manuales cubren teclado, lectores de pantalla, zoom y reflujo."
+    },
+    {
+      "q": "¿Qué pruebas manuales hacen en mi tienda?",
+      "a": "Uso solo con teclado, NVDA y VoiceOver, zoom al 200 % y 400 %, y reflujo con un ancho de 320 px."
+    },
+    {
+      "q": "¿Por qué no basta un escáner automático como axe?",
+      "a": "Las herramientas automáticas detectan solo una parte de los problemas. El orden del teclado, lo que anuncia un lector de pantalla o la claridad de un error requieren que una persona lo pruebe."
+    },
+    {
+      "q": "¿Qué estados de la página prueban además de la página en sí?",
+      "a": "Estados interactivos como un menú abierto, un diálogo y un formulario con errores, porque muchas barreras solo aparecen ahí."
+    },
+    {
+      "q": "¿Qué es la re-prueba y qué muestra el informe fechado?",
+      "a": "Tras las correcciones se vuelven a probar las mismas plantillas y estados, y un informe fechado muestra qué quedó resuelto y qué falta."
+    },
+    {
+      "q": "¿Qué incluye el monitoreo mensual de accesibilidad y cuánto cuesta?",
+      "a": "Un escaneo mensual de regresiones para detectar problemas nuevos cuando tu sitio cambie. Los planes de monitoreo parten de $150 al mes y son opcionales."
+    },
+    {
+      "q": "¿Es necesario el monitoreo después de las correcciones?",
+      "a": "Es opcional. Un sitio cambia con cada tema, app o banner nuevos, y el monitoreo es la forma de notar regresiones."
+    },
+    {
+      "q": "¿Instalan algún overlay o widget de accesibilidad en mi tienda?",
+      "a": "No. No se instalan ni se recomiendan overlays. El trabajo se hace en el código."
+    },
+    {
+      "q": "¿Por qué un widget overlay no puede arreglar los problemas de accesibilidad?",
+      "a": "Un overlay añade una capa encima de la página y no corrige el código de fondo, así que muchas barreras siguen existiendo para quien usa teclado o lector de pantalla."
+    },
+    {
+      "q": "¿Qué hago si ya recibí una carta de demanda o una demanda?",
+      "a": "Dímelo en el alta. El trabajo se coordina con tu abogado, que dirige la estrategia legal; yo solo aporto hallazgos técnicos. Esto no es asesoría legal."
+    },
+    {
+      "q": "¿La auditoría me protege de una demanda de accesibilidad?",
+      "a": "No se puede prometer eso. Te da hallazgos documentados, correcciones y una re-prueba como evidencia de esfuerzo. Para temas legales, consulta a un abogado."
+    },
+    {
+      "q": "¿Qué significa realmente WCAG 2.2 AA?",
+      "a": "WCAG son las pautas de accesibilidad web del W3C. La versión 2.2 es la más reciente, y AA es el nivel de conformidad al que se refieren la mayoría de leyes y contratos."
+    },
+    {
+      "q": "¿Qué cambió entre WCAG 2.1 y WCAG 2.2?",
+      "a": "Entre las novedades están el foco no oculto, un tamaño mínimo de objetivo, alternativas al arrastre, la autenticación accesible y no pedir dos veces la misma información."
+    },
+    {
+      "q": "¿Qué diferencia hay entre los niveles A, AA y AAA de WCAG?",
+      "a": "A es el nivel básico, AA añade requisitos como contraste de color y foco visible, y AAA es el más exigente. AA es la meta habitual para tiendas."
+    },
+    {
+      "q": "¿La auditoría cubre la norma EN 301 549 para clientes europeos?",
+      "a": "El documento de alcance incluye EN 301 549 para clientes de la UE, junto a WCAG 2.2 AA. Avisa en el alta si vendes en la UE."
+    },
+    {
+      "q": "¿La Ley Europea de Accesibilidad aplica a mi tienda en línea?",
+      "a": "Según el material del proyecto, aplica al comercio electrónico B2C en la UE desde el 28 de junio de 2025. Si cubre tu negocio es una pregunta legal para tu abogado."
+    },
+    {
+      "q": "¿Qué relación de contraste pide WCAG para el texto?",
+      "a": "Al menos 4,5:1 para texto normal y 3:1 para texto grande, y 3:1 para componentes de interfaz como el borde de un botón."
+    },
+    {
+      "q": "¿Por qué las imágenes de producto necesitan texto alternativo?",
+      "a": "Quien usa lector de pantalla no ve la imagen, y el texto alternativo transmite lo que muestra. Las imágenes decorativas deben llevar alt vacío para que se omitan."
+    },
+    {
+      "q": "¿Puede un cliente completar el pago usando solo el teclado?",
+      "a": "Es de las primeras cosas que se prueban. Cada campo, botón y paso de pago debe poder alcanzarse y operarse sin ratón, en un orden lógico."
+    },
+    {
+      "q": "¿Por qué los campos del pago necesitan etiqueta y mensajes de error asociados?",
+      "a": "El lector de pantalla necesita la etiqueta para decir qué es un campo, y un error ligado al campo para decir qué falló. El texto de ejemplo (placeholder) solo no es una etiqueta."
+    },
+    {
+      "q": "¿Qué es una trampa de teclado, como en una ventana del boletín?",
+      "a": "Es cuando el foco entra a un componente, como un modal, y la persona no puede salir con el teclado. Bloquea compras a quien no usa ratón."
+    },
+    {
+      "q": "¿Qué es el foco visible y por qué importa?",
+      "a": "Es un contorno claro que muestra qué elemento tiene el foco del teclado. Sin él, quien navega con teclado no sabe en qué parte de la página está."
+    },
+    {
+      "q": "¿Cuál es el tamaño mínimo de objetivo en WCAG 2.2?",
+      "a": "El criterio AA pide objetivos pulsables de al menos 24 por 24 píxeles CSS, o suficiente espacio alrededor de los más pequeños."
+    },
+    {
+      "q": "¿Los videos de mi tienda necesitan subtítulos?",
+      "a": "El video grabado con voz necesita subtítulos en el nivel A, y pueden aplicar también reglas de audiodescripción. Conviene revisar los videos de producto con audio."
+    },
+    {
+      "q": "¿Qué significa la prueba de zoom al 200 % y reflujo a 320 px?",
+      "a": "La página debe seguir siendo usable cuando se agranda el texto o la ventana es estrecha, sin desplazamiento lateral ni contenido perdido. También ayuda en móviles pequeños."
+    },
+    {
+      "q": "¿Hay un escáner gratuito para probar primero en mi propia tienda?",
+      "a": "Sí. El servicio tiene un escáner gratuito de una página que tú ejecutas en tu tienda y que te pide confirmar la autorización. Solo detecta lo que las comprobaciones automáticas pueden ver."
+    },
+    {
+      "q": "¿Hay un demo del auditor que pueda ver antes de contratarte?",
+      "a": "Sí. Una tienda ficticia llamada Casa Tamarindo se muestra en una versión rota con 40 barreras sembradas y otra corregida. Es un demo, no un cliente."
+    },
+    {
+      "q": "¿El auditor detecta todas las barreras de una tienda real?",
+      "a": "No todas. El demo llegó a 40 de 40 porque yo mismo sembré las barreras. En sitios reales las herramientas automáticas encuentran solo una parte, por eso se añade la revisión manual."
+    },
+    {
+      "q": "¿Auditan PDF, apps móviles o solo páginas de tienda?",
+      "a": "El servicio de esta página cubre plantillas de páginas de tienda. Los PDF y las apps no figuran aquí, así que pregúntame en la llamada de 15 minutos si los necesitas."
+    },
+    {
+      "q": "¿Pueden revisar también el contenido en español de mi tienda?",
+      "a": "La revisión del contenido en español, con texto alternativo, subtítulos y lenguaje claro, aparece como un extra opcional en el documento de alcance."
+    },
+    {
+      "q": "¿En qué plataforma de comercio electrónico tengo que estar?",
+      "a": "La página no limita la plataforma. Me dices cuál usas en el alta, y el plan se arma según tus plantillas y quién puede editar el código."
+    },
+    {
+      "q": "¿Y los problemas de accesibilidad en widgets de terceros, como el chat o el marco de pago?",
+      "a": "Pueden aparecer en el informe, pero quizá no pueda editar el código de otro proveedor. El informe indicaría qué pedir al proveedor o qué reemplazar."
+    },
+    {
+      "q": "¿Quién responde si algo sale mal en el proyecto?",
+      "a": "Eso se fija en el documento de alcance escrito que firmas antes de empezar. Si tu empresa lo exige, que lo revise tu abogado."
+    },
+    {
+      "q": "¿Cómo se protegen mis accesos de staging y los hallazgos?",
+      "a": "Los accesos de staging y los hallazgos son confidenciales, se guardan fuera de repositorios públicos y se borran 30 días después de terminar."
+    },
+    {
+      "q": "¿Puedo hablar contigo antes de pagar nada?",
+      "a": "Sí. Hay una llamada gratuita de 15 minutos sin compromiso, o puedes escribir a jeremy@jeiperdservices.com o por WhatsApp."
+    },
+    {
+      "q": "¿Dónde está ubicado el proveedor?",
+      "a": "Jeiperd Solutions está en República Dominicana y trabaja en remoto con clientes en español e inglés."
+    },
+    {
+      "q": "¿En qué orden se priorizan las correcciones?",
+      "a": "Primero lo que bloquea una compra a quien usa teclado o lector de pantalla, luego lo que afecta a más páginas, y al final lo cosmético."
+    },
+    {
+      "q": "¿Necesito una declaración de accesibilidad en mi tienda?",
+      "a": "Depende de tu país y de tus clientes, así que consúltalo con tu abogado. Una declaración suele indicar la norma seguida, los límites conocidos y cómo contactarte."
+    }
+  ],
+  "/msp-white-label/": [
+    {
+      "q": "How do I hire a white-label technician for my MSP, step by step?",
+      "a": "Start with the 15-minute call about your stack and ticket flow, then pick a trial, an hourly deal, a 20-hour block or a monthly retainer. Each project is quoted in writing before any work starts."
+    },
+    {
+      "q": "What happens after I say yes and pay for the first block or retainer?",
+      "a": "Work can start within about a week, following the scope, dates and billing in the written quote you accepted. Anything beyond that scope is quoted separately first."
+    },
+    {
+      "q": "What do I need to give you before you can start working on my tickets?",
+      "a": "Mainly access to your ticket flow, a clear scope of which clients are covered, and written authorization from each domain owner for any security checks. Passwords never go by chat."
+    },
+    {
+      "q": "How much does white-label MSP support cost per hour?",
+      "a": "Hourly work starts at $40 per hour. It is a starting point: each project is quoted in writing before any work."
+    },
+    {
+      "q": "Is the $750 block of 20 hours worth it compared with paying hourly?",
+      "a": "The block works out to $37.50 per hour against $40 hourly, and the hours are logged per ticket. It makes sense if you expect to use all 20 hours within the block's validity, which the service materials set at 90 days."
+    },
+    {
+      "q": "What does the monthly retainer include and who is it for?",
+      "a": "The retainer starts at $1,500 per month for up to 45 hours, Monday to Friday, 08:00-18:00 UTC-4. It suits an MSP with steady monthly overflow rather than occasional projects."
+    },
+    {
+      "q": "How does the 5-hour or 3-report trial work?",
+      "a": "You test the service with 5 hours of work or 3 client reports before choosing hourly or a monthly retainer. It lets you judge the quality of tickets and reports on your own clients."
+    },
+    {
+      "q": "Can I try you on just three clients before committing to anything bigger?",
+      "a": "Yes, the trial can be three client reports, so you see the monthly passive report and its plain-language explanations on real accounts. Each domain still needs its owner's written authorization."
+    },
+    {
+      "q": "What days, hours and time zone do you cover?",
+      "a": "Monday to Friday, 08:00-18:00 in Santo Domingo (UTC-4, no daylight saving). There is no weekend or overnight coverage by default."
+    },
+    {
+      "q": "What are your working hours in New York and in Madrid?",
+      "a": "In winter that is 07:00-17:00 in New York and 13:00-23:00 in Madrid. In summer it is 08:00-18:00 in New York and 14:00-24:00 in Madrid, because UTC-4 does not change."
+    },
+    {
+      "q": "How fast do you reply to a normal ticket?",
+      "a": "First response is within 4 working hours for a normal ticket and within 1 hour for an urgent one during coverage hours. These are response times, not committed resolution times."
+    },
+    {
+      "q": "What counts as an urgent ticket?",
+      "a": "Urgent means a service that is down or an active security incident. Anything else is handled as a normal ticket."
+    },
+    {
+      "q": "Do you offer 24/7 or after-hours on-call support?",
+      "a": "No 24/7. After-hours work is possible only under a written on-call agreement for specific dates, billed at 1.5 times the hourly rate."
+    },
+    {
+      "q": "What happens if you miss the response times we agreed?",
+      "a": "If first-response times are missed more than twice in a month, your MSP gets 2 free hours on the next invoice. That is the credit described in the service levels."
+    },
+    {
+      "q": "What happens when you are on vacation or unavailable?",
+      "a": "Absences are announced two weeks ahead, and open work is handed back or paused as agreed. You can plan around it instead of finding out mid-ticket."
+    },
+    {
+      "q": "How will I know where a ticket stands while you work on it?",
+      "a": "Updates go into the ticket in your own PSA, at least once per working day while it is open. Your clients' view of progress stays under your control."
+    },
+    {
+      "q": "What is the difference between L1 and L2 tickets, and which do you take?",
+      "a": "L1 covers first-line issues such as accounts, access and common how-to problems; L2 covers deeper troubleshooting and configuration. The service covers remote L1 and L2 work, not on-site visits."
+    },
+    {
+      "q": "Do you do on-site visits or work in person?",
+      "a": "No. On-site work is not part of the service; everything is remote, in English and Spanish."
+    },
+    {
+      "q": "Can you speak with my end clients on the phone in English?",
+      "a": "Calls with end clients in English are not included: spoken English is intermediate, while written English is fine. Spanish support is available, so tickets and written communication work well."
+    },
+    {
+      "q": "Do you handle tickets in both English and Spanish?",
+      "a": "Yes, remote L1/L2 tickets in English and Spanish, and the plain-language explanations can be written in either language. Handy for MSPs with bilingual client bases."
+    },
+    {
+      "q": "Who actually does the work, a team or one person?",
+      "a": "The service levels are built to be realistic for one person: Jeremy López of Jeiperd Solutions. That is why there is no 24/7 coverage and absences are announced in advance."
+    },
+    {
+      "q": "Do we sign an NDA or a subcontracting agreement first?",
+      "a": "A mutual NDA and a subcontracting agreement exist as English and Spanish templates in the partner kit. Review them with your own lawyer; they are not legal advice."
+    },
+    {
+      "q": "What exactly is in the monthly attack-surface report for each client?",
+      "a": "It covers the client's public subdomains, email setup (SPF and DMARC), TLS/HTTPS, browser protection headers, dangling DNS records, and visible software compared with the CISA KEV list. It also shows what changed since last month."
+    },
+    {
+      "q": "Can the report carry my logo, colors and contact details?",
+      "a": "Yes, reports are produced with your logo, brand color and contact, as HTML and PDF in English or Spanish. If your brand color is too light to read, it is darkened to a readable contrast."
+    },
+    {
+      "q": "How much does a monthly surface report cost per client?",
+      "a": "The service materials list $40 per client per month for the passive report with its month-to-month comparison. Confirm the final figure in the written quote."
+    },
+    {
+      "q": "Is the live demo report based on a real client?",
+      "a": "No. The demo uses a fictional MSP and fictional clients with reserved .test domains and made-up data. The source code is public so you can see how it works."
+    },
+    {
+      "q": "What do you need from a client before running a report on their domain?",
+      "a": "Written authorization from the person who owns or administers the domain, naming the domains covered and a validity period. A template exists for it; it is orientation, not legal advice."
+    },
+    {
+      "q": "What will you never do on a client's domain, even if I ask?",
+      "a": "No port scanning, subdomain brute force, fuzzing, exploitation, password testing or social engineering. Any active test would need a separate written authorization."
+    },
+    {
+      "q": "Why does a report sometimes need a declared list of hosts?",
+      "a": "Wildcard TLS entries in public logs can hide subdomains, so passive discovery misses them. A list of known hosts supplied by the owner fills that gap."
+    },
+    {
+      "q": "What is a dangling DNS record and why does it matter?",
+      "a": "It is a DNS entry still pointing to a service that no longer exists, which can let someone else claim that name (subdomain takeover). A passive check can flag it without touching the target."
+    },
+    {
+      "q": "What is the CISA KEV catalog and why do you compare against it?",
+      "a": "KEV is CISA's list of vulnerabilities known to be exploited in the wild. Comparing visible software with it helps prioritize what to patch first, with the caveat that visible versions are not always complete."
+    },
+    {
+      "q": "What do you do if a report finds something critical?",
+      "a": "The authorization template includes a named contact for critical findings, and the plan is to notify that contact in under 24 hours. The finding is explained in plain language, not just listed."
+    },
+    {
+      "q": "How much does a DMARC rollout cost for one client domain?",
+      "a": "The service materials list $250 per domain for a staged migration to p=reject, up to 8 sending services, delivered under your brand. Confirm in the written quote."
+    },
+    {
+      "q": "How long does a DMARC migration take?",
+      "a": "Typically 4 to 8 weeks, because the policy is raised in stages. The dates are fixed in each work order."
+    },
+    {
+      "q": "Why does DMARC take weeks and not one afternoon?",
+      "a": "You first monitor who really sends mail for the domain, then tighten the policy in steps. Jumping straight to reject risks blocking legitimate mail such as invoices or newsletters."
+    },
+    {
+      "q": "What is the difference between p=none, p=quarantine and p=reject?",
+      "a": "p=none only reports, p=quarantine asks receivers to treat failing mail as suspicious (often the spam folder), and p=reject asks them to refuse it. Receivers decide how strictly to apply it."
+    },
+    {
+      "q": "What do SPF, DKIM and DMARC each do?",
+      "a": "SPF lists the servers allowed to send for a domain, DKIM signs messages so changes can be detected, and DMARC tells receivers what to do when both fail to align with the visible From domain."
+    },
+    {
+      "q": "Will my client's email stop working during a DMARC project?",
+      "a": "It should not if the policy is raised in stages after confirming every legitimate sender. Mistakes happen when a sender is missed, which is why the monitoring phase matters."
+    },
+    {
+      "q": "What if my client has more than 8 email senders?",
+      "a": "The listed $250 price covers up to 8 senders per domain. Beyond that, ask on the call and it will be quoted in writing."
+    },
+    {
+      "q": "Do you review Microsoft 365 tenants for MSPs?",
+      "a": "Yes, as a read-only review of up to 50 users, listed at $200 per tenant, with the report under your brand. Larger tenants can be discussed on the call."
+    },
+    {
+      "q": "Can you prepare evidence for a client's cyber insurance questionnaire?",
+      "a": "Yes, an evidence pack per tenant is listed at $350. It documents what is in place; it does not decide whether the insurer will approve or price a policy."
+    },
+    {
+      "q": "How do you handle client credentials safely?",
+      "a": "Passwords are never accepted by chat; a secure method is agreed during onboarding, and access should be removed when the work ends. Reviews like the Microsoft 365 one are read-only."
+    },
+    {
+      "q": "How do you track and report the hours I am billed?",
+      "a": "Hours are logged per ticket, and an hours sheet is one of the deliverables you can brand. That makes billing your own clients easier."
+    },
+    {
+      "q": "Can I resell your reports to my clients and set my own price?",
+      "a": "The reports go out under your brand, and what you charge your clients is your decision. You are billed for the service, not tied to a retail price."
+    },
+    {
+      "q": "Is this a good fit for a very small MSP with only a few clients?",
+      "a": "It can be, since the trial is only 5 hours or 3 reports and hourly work has no big commitment. A larger retainer makes more sense once you have steady monthly volume."
+    },
+    {
+      "q": "When does a retainer beat hourly billing?",
+      "a": "At full use, $1,500 for 45 hours is about $33 per hour versus $40 hourly. If you rarely use that many hours, an hourly deal or a block costs less."
+    },
+    {
+      "q": "Can I show your report to an auditor as proof my client is secure or compliant?",
+      "a": "No. The report is a passive snapshot of what is visible from the outside, not an audit or an assessment of legal compliance, and it is not legal advice."
+    },
+    {
+      "q": "Does this replace my RMM, EDR or monitoring stack?",
+      "a": "No. The reports show the outside view, and L1/L2 tickets add hands to your queue; there is no 24/7 monitoring or replacement of your own tooling."
+    },
+    {
+      "q": "Which deliverables can I get under my own brand besides the monthly report?",
+      "a": "Four types are produced with your branding: the monthly client report, a DMARC migration close-out, a Microsoft 365 review and an hours sheet. Each comes in English and Spanish, as HTML and PDF."
+    },
+    {
+      "q": "Does the service work for MSPs in Spain or Latin America as well as the US?",
+      "a": "The service is designed for small MSPs in the United States and Spain, and the Santo Domingo hours overlap with both, plus bilingual tickets. Confirm your timing needs on the 15-minute call."
+    }
+  ],
+  "/es/msp-marca-blanca/": [
+    {
+      "q": "¿Cómo contrato a un técnico de marca blanca para mi MSP, paso a paso?",
+      "a": "Empiezas con la llamada de 15 minutos sobre tu stack y tu flujo de tickets, y luego eliges prueba, pago por hora, bloque de 20 horas o retainer mensual. Cada proyecto se cotiza por escrito antes de empezar."
+    },
+    {
+      "q": "¿Qué pasa después de aceptar y pagar el primer bloque o el retainer?",
+      "a": "El trabajo puede arrancar en aproximadamente una semana, según el alcance, las fechas y la facturación de la cotización que aceptaste. Lo que salga de ese alcance se cotiza aparte antes."
+    },
+    {
+      "q": "¿Qué necesito darte antes de que empieces con mis tickets?",
+      "a": "Sobre todo acceso a tu flujo de tickets, un alcance claro de qué clientes cubres y la autorización escrita de cada dueño de dominio para las revisiones de seguridad. Las contraseñas nunca van por chat."
+    },
+    {
+      "q": "¿Cuánto cuesta el soporte de marca blanca por hora para un MSP?",
+      "a": "El trabajo por hora parte de $40. Es un precio de partida: cada proyecto se cotiza por escrito antes de empezar."
+    },
+    {
+      "q": "¿Vale la pena el bloque de 20 horas por $750 frente a pagar por hora?",
+      "a": "El bloque sale a $37,50 por hora frente a $40 por hora, y las horas se registran por ticket. Conviene si piensas usar las 20 horas dentro de la vigencia del bloque, que en el material del servicio es de 90 días."
+    },
+    {
+      "q": "¿Qué incluye el retainer mensual y para quién sirve?",
+      "a": "El retainer parte de $1.500 al mes por hasta 45 horas, de lunes a viernes, 08:00-18:00 (UTC-4). Sirve a un MSP con desborde mensual constante más que a uno con proyectos sueltos."
+    },
+    {
+      "q": "¿Cómo funciona la prueba de 5 horas o 3 informes?",
+      "a": "Pruebas el servicio con 5 horas de trabajo o 3 informes de clientes antes de elegir pago por hora o retainer. Así juzgas la calidad de los tickets y de los informes con tus propios clientes."
+    },
+    {
+      "q": "¿Puedo probar con solo tres clientes antes de comprometerme con algo más grande?",
+      "a": "Sí, la prueba puede ser de tres informes de clientes, y ves el informe pasivo mensual y sus explicaciones en lenguaje llano con cuentas reales. Cada dominio sigue necesitando la autorización escrita de su dueño."
+    },
+    {
+      "q": "¿Qué días, horario y zona horaria cubres?",
+      "a": "De lunes a viernes, 08:00-18:00 en Santo Domingo (UTC-4, sin horario de verano). Por defecto no hay cobertura de fines de semana ni de noche."
+    },
+    {
+      "q": "¿Cuál es tu horario en Nueva York y en Madrid?",
+      "a": "En invierno son 07:00-17:00 en Nueva York y 13:00-23:00 en Madrid. En verano son 08:00-18:00 en Nueva York y 14:00-24:00 en Madrid, porque UTC-4 no cambia."
+    },
+    {
+      "q": "¿En cuánto tiempo respondes un ticket normal?",
+      "a": "La primera respuesta llega en 4 horas laborables para un ticket normal y en 1 hora para uno urgente dentro del horario de cobertura. Son tiempos de respuesta, no de resolución comprometidos."
+    },
+    {
+      "q": "¿Qué cuenta como ticket urgente?",
+      "a": "Urgente es un servicio caído o un incidente de seguridad activo. Todo lo demás se atiende como ticket normal."
+    },
+    {
+      "q": "¿Ofreces guardia 24/7 o atención fuera de horario?",
+      "a": "No hay 24/7. Fuera de horario solo se trabaja con un acuerdo de guardia escrito para fechas concretas, a 1,5 veces la tarifa por hora."
+    },
+    {
+      "q": "¿Qué pasa si no cumples los tiempos de respuesta acordados?",
+      "a": "Si la primera respuesta se incumple más de dos veces en un mes, tu MSP recibe 2 horas gratis en la siguiente factura. Es el crédito que describen los niveles de servicio."
+    },
+    {
+      "q": "¿Qué pasa cuando estás de vacaciones o no estás disponible?",
+      "a": "Las ausencias se avisan con dos semanas de antelación y el trabajo abierto se devuelve o se pausa según se acuerde. Así puedes planificar sin sorpresas a mitad de un ticket."
+    },
+    {
+      "q": "¿Cómo sabré en qué punto está un ticket mientras trabajas en él?",
+      "a": "Las actualizaciones van en el ticket de tu propio PSA, al menos una vez por día laborable mientras siga abierto. La visibilidad hacia tus clientes sigue en tus manos."
+    },
+    {
+      "q": "¿Qué diferencia hay entre tickets N1 y N2, y cuáles atiendes?",
+      "a": "N1 es la primera línea (cuentas, accesos, dudas comunes) y N2 es diagnóstico y configuración más a fondo. El servicio cubre N1 y N2 en remoto, no visitas presenciales."
+    },
+    {
+      "q": "¿Haces visitas presenciales o trabajo en sitio?",
+      "a": "No. El trabajo presencial no forma parte del servicio; todo es remoto, en español e inglés."
+    },
+    {
+      "q": "¿Puedes hablar por teléfono en inglés con mis clientes finales?",
+      "a": "Las llamadas con clientes finales en inglés no están incluidas: el inglés hablado es intermedio y el escrito está bien. El español sí está cubierto, tanto en tickets como en comunicación escrita."
+    },
+    {
+      "q": "¿Atiendes tickets en español y en inglés?",
+      "a": "Sí, tickets remotos N1/N2 en ambos idiomas, y las explicaciones en lenguaje llano pueden redactarse en cualquiera. Útil si tu cartera es bilingüe."
+    },
+    {
+      "q": "¿Quién hace el trabajo en realidad, un equipo o una persona?",
+      "a": "Los niveles de servicio están pensados para una sola persona: Jeremy López, de Jeiperd Solutions. Por eso no hay 24/7 y las ausencias se avisan con antelación."
+    },
+    {
+      "q": "¿Firmamos un NDA o un acuerdo de subcontratación antes de empezar?",
+      "a": "Existen un NDA mutuo y un acuerdo de subcontratación como plantillas en español e inglés dentro del kit de socio. Revísalas con tu propio abogado; no son asesoría legal."
+    },
+    {
+      "q": "¿Qué contiene exactamente el informe mensual de superficie de ataque de cada cliente?",
+      "a": "Incluye los subdominios públicos del cliente, el correo (SPF y DMARC), TLS/HTTPS, las cabeceras de protección del navegador, registros DNS colgados y el software visible comparado con la lista CISA KEV. También muestra qué cambió desde el mes anterior."
+    },
+    {
+      "q": "¿Puede el informe llevar mi logo, mis colores y mis datos de contacto?",
+      "a": "Sí, los informes salen con tu logo, color de marca y contacto, en HTML y PDF, en español o inglés. Si tu color es demasiado claro para leerse, se oscurece hasta un contraste legible."
+    },
+    {
+      "q": "¿Cuánto cuesta el informe mensual de superficie por cliente?",
+      "a": "El material del servicio lista $40 por cliente al mes por el informe pasivo con su comparación mes a mes. Confirma la cifra final en la cotización escrita."
+    },
+    {
+      "q": "¿El informe del demo en vivo es de un cliente real?",
+      "a": "No. El demo usa un MSP y clientes ficticios con dominios .test reservados y datos inventados. El código fuente es público para que veas cómo funciona."
+    },
+    {
+      "q": "¿Qué necesitas de un cliente antes de lanzar un informe sobre su dominio?",
+      "a": "La autorización escrita de quien es dueño o administrador del dominio, con los dominios cubiertos y una vigencia. Hay una plantilla; es orientativa y no es asesoría legal."
+    },
+    {
+      "q": "¿Qué no harás nunca sobre el dominio de un cliente, aunque yo lo pida?",
+      "a": "Ni escaneo de puertos, ni fuerza bruta de subdominios, ni fuzzing, ni explotación, ni pruebas de contraseñas ni ingeniería social. Cualquier prueba activa requeriría una autorización escrita aparte."
+    },
+    {
+      "q": "¿Por qué a veces el informe necesita una lista declarada de hosts?",
+      "a": "Las entradas TLS comodín de los registros públicos pueden ocultar subdominios y el descubrimiento pasivo no los ve. Una lista de hosts conocidos aportada por el dueño cubre ese hueco."
+    },
+    {
+      "q": "¿Qué es un registro DNS colgado y por qué importa?",
+      "a": "Es una entrada DNS que sigue apuntando a un servicio que ya no existe, y otra persona podría reclamar ese nombre (toma de subdominio). Una revisión pasiva puede señalarlo sin tocar el destino."
+    },
+    {
+      "q": "¿Qué es el catálogo CISA KEV y por qué comparan contra él?",
+      "a": "KEV es la lista de CISA de vulnerabilidades que se sabe que se explotan. Cruzar el software visible con ella ayuda a priorizar qué parchear primero, con la cautela de que las versiones visibles no siempre son completas."
+    },
+    {
+      "q": "¿Qué haces si un informe encuentra algo crítico?",
+      "a": "La plantilla de autorización incluye un contacto designado para hallazgos críticos, y el plan es avisarle en menos de 24 horas. El hallazgo se explica en lenguaje llano, no solo se lista."
+    },
+    {
+      "q": "¿Cuánto cuesta implantar DMARC en el dominio de un cliente?",
+      "a": "El material del servicio lista $250 por dominio para una migración por etapas hasta p=reject, con hasta 8 servicios de envío, entregada con tu marca. Confírmalo en la cotización escrita."
+    },
+    {
+      "q": "¿Cuánto tarda una migración DMARC?",
+      "a": "Normalmente de 4 a 8 semanas, porque la política se endurece por etapas. Las fechas se fijan en cada orden de trabajo."
+    },
+    {
+      "q": "¿Por qué DMARC lleva semanas y no una tarde?",
+      "a": "Primero se observa quién envía correo de verdad por el dominio y luego se endurece la política poco a poco. Saltar directo a reject arriesga bloquear correo legítimo, como facturas o boletines."
+    },
+    {
+      "q": "¿Qué diferencia hay entre p=none, p=quarantine y p=reject?",
+      "a": "p=none solo informa, p=quarantine pide tratar el correo que falla como sospechoso (suele ir a spam) y p=reject pide rechazarlo. Cada receptor decide cuán estrictamente aplicarlo."
+    },
+    {
+      "q": "¿Qué hace cada uno: SPF, DKIM y DMARC?",
+      "a": "SPF lista los servidores autorizados a enviar por un dominio, DKIM firma los mensajes para detectar alteraciones y DMARC indica a los receptores qué hacer cuando ninguno alinea con el dominio visible en From."
+    },
+    {
+      "q": "¿Se le caerá el correo a mi cliente durante un proyecto de DMARC?",
+      "a": "No debería, si la política se sube por etapas tras confirmar todos los remitentes legítimos. Los problemas aparecen cuando se pasa por alto un remitente, por eso la fase de observación importa."
+    },
+    {
+      "q": "¿Qué pasa si mi cliente tiene más de 8 remitentes de correo?",
+      "a": "El precio listado de $250 cubre hasta 8 remitentes por dominio. Si hay más, consúltalo en la llamada y se cotiza por escrito."
+    },
+    {
+      "q": "¿Revisas tenants de Microsoft 365 para MSPs?",
+      "a": "Sí, como revisión en solo lectura de hasta 50 usuarios, listada a $200 por tenant, con el informe bajo tu marca. Tenants mayores se pueden hablar en la llamada."
+    },
+    {
+      "q": "¿Puedes preparar evidencias para el cuestionario de seguro cibernético de un cliente?",
+      "a": "Sí, un paquete de evidencias por tenant, listado a $350. Documenta lo que existe; no decide si la aseguradora aprobará o cotizará una póliza."
+    },
+    {
+      "q": "¿Cómo manejas con seguridad las credenciales de los clientes?",
+      "a": "Nunca se reciben contraseñas por chat; el método seguro se acuerda en el arranque y el acceso debe retirarse al terminar. Revisiones como la de Microsoft 365 son de solo lectura."
+    },
+    {
+      "q": "¿Cómo registras y reportas las horas que me facturas?",
+      "a": "Las horas se registran por ticket, y una hoja de horas es uno de los entregables que puedes llevar con tu marca. Eso facilita facturar a tus propios clientes."
+    },
+    {
+      "q": "¿Puedo revender tus informes a mis clientes con mi propio precio?",
+      "a": "Los informes salen con tu marca y lo que cobres a tus clientes lo decides tú. A ti se te factura el servicio, sin un precio de venta impuesto."
+    },
+    {
+      "q": "¿Sirve para un MSP muy pequeño con pocos clientes?",
+      "a": "Puede servir: la prueba es solo de 5 horas o 3 informes y el trabajo por hora no pide gran compromiso. Un retainer mayor tiene más sentido cuando ya hay volumen mensual constante."
+    },
+    {
+      "q": "¿Cuándo conviene más un retainer que pagar por horas?",
+      "a": "A uso completo, $1.500 por 45 horas son unos $33 por hora frente a $40 por hora. Si rara vez usas tantas horas, el pago por hora o un bloque sale más barato."
+    },
+    {
+      "q": "¿Puedo enseñar tu informe a un auditor como prueba de que mi cliente es seguro o está en regla?",
+      "a": "No. El informe es una foto pasiva de lo visible desde fuera, no una auditoría ni una evaluación de cumplimiento legal, y no es asesoría legal."
+    },
+    {
+      "q": "¿Esto reemplaza mi RMM, mi EDR o mi monitoreo?",
+      "a": "No. Los informes muestran la vista externa y los tickets N1/N2 suman manos a tu cola; no hay monitoreo 24/7 ni sustitución de tus herramientas."
+    },
+    {
+      "q": "¿Qué entregables puedo recibir con mi propia marca además del informe mensual?",
+      "a": "Se producen cuatro tipos con tu marca: el informe mensual del cliente, el cierre de una migración DMARC, una revisión de Microsoft 365 y una hoja de horas. Cada uno sale en español e inglés, en HTML y PDF."
+    },
+    {
+      "q": "¿El servicio sirve a MSPs de España o Latinoamérica además de EE. UU.?",
+      "a": "El servicio está pensado para MSPs pequeños de Estados Unidos y España, el horario de Santo Domingo se solapa con ambos y los tickets son bilingües. Confirma tus necesidades de horario en la llamada de 15 minutos."
+    }
+  ],
+  "/care-plan/": [
+    {
+      "q": "How do I sign up for the website care plan, step by step?",
+      "a": "Book the 15-minute call, choose a plan, and get a written quote before any work. Then comes the $150 setup and the monthly fee of $79 to $199 depending on the plan."
+    },
+    {
+      "q": "How much will I pay in the first month?",
+      "a": "The setup starts at $150 one time, plus the first monthly fee of $79 to $199 by plan; with Basic that is $229. Prices are starting points confirmed in a written quote."
+    },
+    {
+      "q": "What is the difference between the Basic, Plus and Pro plans?",
+      "a": "Monthly prices are $79, $129 and $199. In the contract template, higher plans get more monthly change time (30 minutes, 2 hours, 4 hours) and faster first replies (48 hours, 24 hours, 8 working hours)."
+    },
+    {
+      "q": "Which plan should a small business with a handful of pages choose?",
+      "a": "If the site rarely changes and you can wait a day or two for answers, Basic is the usual starting point. Choose a higher plan if you update often or need faster replies."
+    },
+    {
+      "q": "How long until the plan is live after I order?",
+      "a": "The page says live in 3 days. The setup in that time is a baseline audit and the monitoring."
+    },
+    {
+      "q": "What happens during setup?",
+      "a": "A baseline audit of the site is done and monitoring is switched on. The baseline is what later monthly scans are compared against."
+    },
+    {
+      "q": "What do I need to give you to get started?",
+      "a": "The site address, confirmation that you own or control it, and where possible an administrator account with multi-factor login or hosting access. Credentials should travel through a password manager."
+    },
+    {
+      "q": "Do I have to share my own admin password?",
+      "a": "No, a dedicated administrator account with multi-factor login is the safer way, as in the contract template. Credentials go through a password manager and you remove access when the plan ends."
+    },
+    {
+      "q": "Does the plan work on any website platform?",
+      "a": "The accessibility and passive security checks look at the public site, so they do not depend on the platform. Fixes depend on what access you give; the demonstration site runs WordPress."
+    },
+    {
+      "q": "What does the monthly report contain?",
+      "a": "A short accessibility regression report, the passive security check results, uptime, the small fixes made and a plain-language summary in English or Spanish."
+    },
+    {
+      "q": "What is an accessibility regression scan?",
+      "a": "It is an automated scan that compares the site against its earlier state to catch accessibility problems introduced by new plugins, banners or pages."
+    },
+    {
+      "q": "Does an automated accessibility scan find everything?",
+      "a": "No, automated scans find only part of the issues. Many problems, such as confusing reading order or unclear wording, need human review."
+    },
+    {
+      "q": "Does the plan make my site WCAG compliant?",
+      "a": "No. It monitors and fixes small items so problems do not pile up, but it does not confirm legal conformance and is not legal advice."
+    },
+    {
+      "q": "What does the passive security check look at?",
+      "a": "TLS/HTTPS, security headers, DMARC and dangling DNS records, plus publicly exposed files according to the contract template. It reads public information and does not try to break in."
+    },
+    {
+      "q": "What are security headers and why check them?",
+      "a": "They are instructions your server sends so browsers apply protections against things like script injection and clickjacking. Missing ones are common and often cheap to add."
+    },
+    {
+      "q": "What is a dangling DNS record?",
+      "a": "A DNS entry that still points to a service you no longer use, which someone else might claim. Checking for it is part of the passive review."
+    },
+    {
+      "q": "Why does a website plan check DMARC?",
+      "a": "DMARC reduces how easily criminals can send email pretending to be your domain. It protects your brand and your customers, even though it lives in DNS and not on the website."
+    },
+    {
+      "q": "What does the uptime alert do?",
+      "a": "It alerts when your site stops responding so the problem is seen quickly. Alerts are attended during coverage hours, not around the clock."
+    },
+    {
+      "q": "Do you provide 24/7 monitoring and response?",
+      "a": "No. Coverage is business days Monday to Friday, 08:00-18:00 UTC-4. There is no 24/7 response."
+    },
+    {
+      "q": "How quickly will you answer a request?",
+      "a": "Under the contract template, first response is within 48 hours on Basic, 24 hours on Plus and 8 working hours on Pro, on business days. Confirm the final terms in your quote."
+    },
+    {
+      "q": "Can I get the reports in English and in Spanish?",
+      "a": "The plain-language summary comes in English or Spanish, whichever you prefer. Tell us when you book."
+    },
+    {
+      "q": "How much fix time does each plan include per month?",
+      "a": "In the contract template: 30 minutes on Basic, 2 hours on Plus and 4 hours on Pro. The exact figure is set in your plan."
+    },
+    {
+      "q": "What if I need more work than my plan includes?",
+      "a": "Bigger work is quoted first. In the contract template, extra work is $45 per hour with your prior approval."
+    },
+    {
+      "q": "Do unused fix minutes roll over to the next month?",
+      "a": "No. In the contract template, unused hours do not accumulate."
+    },
+    {
+      "q": "What kinds of work are not in the plan?",
+      "a": "Content writing, redesigns, hosting fees, licenses and legal advice are not included, and major version changes such as a new theme are quoted separately."
+    },
+    {
+      "q": "Does the price include hosting, domain or plugin licenses?",
+      "a": "No. Hosting, domains and paid licenses remain your own costs; the plan covers monitoring and the agreed maintenance time."
+    },
+    {
+      "q": "Are backups part of the plan?",
+      "a": "The contract template describes daily backups stored outside the web server, kept 30 days, with a restore test each month. Confirm in your written quote what your plan covers."
+    },
+    {
+      "q": "What happens if a plugin update breaks my site?",
+      "a": "In the contract template, updates go to a staging copy first, and if production fails a smoke test the site is rolled back to the previous backup. Big version jumps are quoted separately."
+    },
+    {
+      "q": "Do you update plugins, themes and WordPress core for me?",
+      "a": "The contract template covers updates applied in staging, tested, then in production after a fresh backup. Confirm in your quote which updates your plan includes."
+    },
+    {
+      "q": "Do I keep ownership and control of my site?",
+      "a": "Yes, you keep ownership. When the plan ends, the last backup is handed over and access is removed, per the contract template."
+    },
+    {
+      "q": "What happens to my access and files when I end the plan?",
+      "a": "With 30 days' notice, month to month, the contract template says you receive the last backup and Jeiperd removes its access. You should also remove any accounts you created."
+    },
+    {
+      "q": "Is the $150 setup charged every month?",
+      "a": "No. The $150 setup is a one-time fee; after that you pay only the monthly plan price."
+    },
+    {
+      "q": "Are the prices in US dollars?",
+      "a": "Prices on the page are shown in dollars ($) as starting points. The currency and exact amount are confirmed in your written quote."
+    },
+    {
+      "q": "Will you scan or test my site without my permission?",
+      "a": "No. The contract template requires that you own or control the site and authorize the checks, which are passive: no penetration or load testing."
+    },
+    {
+      "q": "Do you run penetration tests or load tests?",
+      "a": "No. The plan uses passive checks and automated accessibility scans; penetration tests, port scans and load tests are excluded."
+    },
+    {
+      "q": "Is the plan worth it compared with running free scanners myself?",
+      "a": "Free scanners are a good start. The plan adds scheduled scans, someone interpreting the results, small fixes and a plain-language summary every month."
+    },
+    {
+      "q": "Is the plan worth it if I already paid for an accessibility audit?",
+      "a": "An audit is a snapshot, while the plan watches the site after each change. It helps keep the fixed items fixed."
+    },
+    {
+      "q": "Why do accessibility problems come back after I fixed them?",
+      "a": "A new plugin, banner or page can reintroduce old issues, because the site keeps changing. A monthly check catches them early."
+    },
+    {
+      "q": "Can a cookie banner or a new plugin hurt accessibility?",
+      "a": "Yes, they can add controls that lack labels or contrast, or trap keyboard focus. That is the kind of regression a monthly scan helps notice."
+    },
+    {
+      "q": "Does an accessibility overlay fix my site instead of this plan?",
+      "a": "An overlay adds a layer on top of the page and does not change the underlying code. The plan works on the real issues, such as alt text, contrast and labels."
+    },
+    {
+      "q": "Can the plan help me if I receive an accessibility complaint?",
+      "a": "It can show the work done and the reports kept over time. It is not legal advice, so involve a lawyer for any complaint."
+    },
+    {
+      "q": "Does the plan watch scripts on my checkout page?",
+      "a": "A checkout script monitoring module is described for the Plus and Pro plans in the service materials. Ask on the call whether your store needs it."
+    },
+    {
+      "q": "Does the plan improve my Google ranking?",
+      "a": "No promise on rankings is made. Accessibility and security work help real visitors; search results depend on many other things."
+    },
+    {
+      "q": "Does the plan protect me from every hack?",
+      "a": "No. The contract template states the plan lowers risk but cannot prevent every incident."
+    },
+    {
+      "q": "Can I use one plan for several websites?",
+      "a": "The contract template prices a plan per site address. If you have several sites, ask for a quote covering them."
+    },
+    {
+      "q": "What does the live demo show?",
+      "a": "A demonstration WordPress site goes through a full monthly cycle: restore test, update scenarios, passive checks and an English and Spanish report. It is a demo, not a real customer."
+    },
+    {
+      "q": "Who is behind the service?",
+      "a": "Jeremy López, working as Jeiperd Solutions. You can write to jeremy@jeiperdservices.com."
+    },
+    {
+      "q": "Can I talk with you before deciding?",
+      "a": "Yes, there is a 15-minute call with no commitment, or you can write by email or WhatsApp."
+    },
+    {
+      "q": "What if my site already has a lot of accessibility problems?",
+      "a": "The baseline audit at setup shows where the site stands. Bigger remediation work is quoted first, while small fixes are covered by your monthly allowance."
+    },
+    {
+      "q": "Can I see a sample report before buying?",
+      "a": "Yes, the live demo links to a sample monthly report in English and Spanish. It comes from a demonstration site, not a real customer."
+    }
+  ],
+  "/es/plan-de-cuidado/": [
+    {
+      "q": "¿Cómo contrato el plan de cuidado web, paso a paso?",
+      "a": "Agenda la llamada de 15 minutos, elige un plan y recibe una cotización por escrito antes de cualquier trabajo. Después vienen el montaje de $150 y la cuota mensual de $79 a $199 según el plan."
+    },
+    {
+      "q": "¿Cuánto pagaré el primer mes?",
+      "a": "El montaje parte de $150 una sola vez, más la primera cuota mensual de $79 a $199 según el plan; con Básico son $229. Los precios son de partida y se confirman en la cotización escrita."
+    },
+    {
+      "q": "¿Qué diferencia hay entre los planes Básico, Plus y Pro?",
+      "a": "Las cuotas mensuales son $79, $129 y $199. En la plantilla de contrato, los planes mayores tienen más tiempo mensual de cambios (30 minutos, 2 horas, 4 horas) y respuestas más rápidas (48 horas, 24 horas, 8 horas laborables)."
+    },
+    {
+      "q": "¿Qué plan me conviene si mi negocio tiene pocas páginas?",
+      "a": "Si la web casi no cambia y puedes esperar uno o dos días por una respuesta, Básico es el punto de partida habitual. Elige uno mayor si actualizas seguido o necesitas respuesta más rápida."
+    },
+    {
+      "q": "¿Cuánto tarda en estar activo el plan después de pedirlo?",
+      "a": "La página indica activo en 3 días. El montaje en ese plazo es una auditoría base y el monitoreo."
+    },
+    {
+      "q": "¿Qué pasa durante el montaje?",
+      "a": "Se hace una auditoría base de la web y se activa el monitoreo. Esa base es la referencia con la que se comparan los escaneos mensuales."
+    },
+    {
+      "q": "¿Qué necesito darte para empezar?",
+      "a": "La dirección de la web, la confirmación de que eres dueño o la controlas y, si se puede, una cuenta de administrador con doble factor o acceso al hosting. Las credenciales deben viajar por un gestor de contraseñas."
+    },
+    {
+      "q": "¿Tengo que compartir mi propia contraseña de administrador?",
+      "a": "No; lo más seguro es una cuenta de administrador propia con doble factor, como en la plantilla de contrato. Las credenciales van por un gestor de contraseñas y retiras el acceso al terminar."
+    },
+    {
+      "q": "¿El plan funciona en cualquier plataforma web?",
+      "a": "Las revisiones de accesibilidad y de seguridad pasiva miran la web pública, así que no dependen de la plataforma. Los arreglos dependen del acceso que des; el sitio de demostración usa WordPress."
+    },
+    {
+      "q": "¿Qué contiene el informe mensual?",
+      "a": "Un informe corto de regresiones de accesibilidad, los resultados de la revisión pasiva de seguridad, la disponibilidad, los arreglos pequeños hechos y un resumen en lenguaje llano en español o inglés."
+    },
+    {
+      "q": "¿Qué es un escaneo de regresiones de accesibilidad?",
+      "a": "Es un escaneo automático que compara la web con su estado anterior para detectar problemas de accesibilidad que traen plugins, banners o páginas nuevas."
+    },
+    {
+      "q": "¿Un escaneo automático de accesibilidad encuentra todo?",
+      "a": "No, los escaneos automáticos encuentran solo una parte. Muchos problemas, como un orden de lectura confuso o textos poco claros, requieren revisión humana."
+    },
+    {
+      "q": "¿El plan deja mi web conforme con WCAG?",
+      "a": "No. Vigila y arregla cosas pequeñas para que los problemas no se acumulen, pero no confirma conformidad legal ni es asesoría legal."
+    },
+    {
+      "q": "¿Qué mira la revisión pasiva de seguridad?",
+      "a": "El cifrado HTTPS/TLS, las cabeceras de seguridad, DMARC y los registros DNS colgados, además de archivos expuestos públicamente según la plantilla de contrato. Lee información pública y no intenta entrar."
+    },
+    {
+      "q": "¿Qué son las cabeceras de seguridad y por qué revisarlas?",
+      "a": "Son instrucciones que tu servidor envía para que los navegadores apliquen protecciones frente a cosas como la inyección de scripts o el clickjacking. Es frecuente que falten y suelen ser baratas de añadir."
+    },
+    {
+      "q": "¿Qué es un registro DNS colgado?",
+      "a": "Una entrada DNS que sigue apuntando a un servicio que ya no usas y que otra persona podría reclamar. Revisarlo forma parte de la revisión pasiva."
+    },
+    {
+      "q": "¿Por qué un plan web revisa DMARC?",
+      "a": "DMARC dificulta que delincuentes envíen correo haciéndose pasar por tu dominio. Protege tu marca y a tus clientes, aunque viva en el DNS y no en la web."
+    },
+    {
+      "q": "¿Qué hace la alerta de caída?",
+      "a": "Avisa cuando tu web deja de responder para que el problema se vea rápido. Las alertas se atienden en horario de cobertura, no las 24 horas."
+    },
+    {
+      "q": "¿Ofreces monitoreo y respuesta 24/7?",
+      "a": "No. La cobertura es en días hábiles, de lunes a viernes, 08:00-18:00 (UTC-4). No hay respuesta 24/7."
+    },
+    {
+      "q": "¿En cuánto tiempo responderás una solicitud?",
+      "a": "Según la plantilla de contrato, la primera respuesta es en 48 horas en Básico, 24 horas en Plus y 8 horas laborables en Pro, en días hábiles. Confirma los términos finales en tu cotización."
+    },
+    {
+      "q": "¿Puedo recibir los informes en español y en inglés?",
+      "a": "El resumen en lenguaje llano llega en español o en inglés, el que prefieras. Indícalo al agendar."
+    },
+    {
+      "q": "¿Cuánto tiempo de arreglos incluye cada plan al mes?",
+      "a": "En la plantilla de contrato: 30 minutos en Básico, 2 horas en Plus y 4 horas en Pro. La cifra exacta se fija en tu plan."
+    },
+    {
+      "q": "¿Qué pasa si necesito más trabajo del que incluye mi plan?",
+      "a": "Lo grande se cotiza antes. En la plantilla de contrato, el trabajo adicional cuesta $45 por hora con tu aprobación previa."
+    },
+    {
+      "q": "¿Los minutos de arreglos que no uso pasan al mes siguiente?",
+      "a": "No. En la plantilla de contrato, las horas no usadas no se acumulan."
+    },
+    {
+      "q": "¿Qué trabajos no están en el plan?",
+      "a": "No incluye redacción de contenidos, rediseños, hosting, licencias ni asesoría legal, y los cambios de versión mayor, como un tema nuevo, se cotizan aparte."
+    },
+    {
+      "q": "¿El precio incluye hosting, dominio o licencias de plugins?",
+      "a": "No. El hosting, los dominios y las licencias de pago siguen siendo costos tuyos; el plan cubre el monitoreo y el tiempo de mantenimiento acordado."
+    },
+    {
+      "q": "¿Las copias de seguridad forman parte del plan?",
+      "a": "La plantilla de contrato describe copias diarias guardadas fuera del servidor web, conservadas 30 días y con una prueba de restauración cada mes. Confirma en tu cotización qué cubre tu plan."
+    },
+    {
+      "q": "¿Qué pasa si la actualización de un plugin rompe mi web?",
+      "a": "En la plantilla de contrato, las actualizaciones van primero a una copia de staging y, si producción falla la prueba de humo, se vuelve a la copia anterior. Los saltos de versión grandes se cotizan aparte."
+    },
+    {
+      "q": "¿Actualizas por mí los plugins, los temas y el núcleo de WordPress?",
+      "a": "La plantilla de contrato contempla actualizaciones aplicadas en staging, probadas y luego en producción tras una copia nueva. Confirma en tu cotización qué actualizaciones incluye tu plan."
+    },
+    {
+      "q": "¿Sigo siendo dueño y con el control de mi web?",
+      "a": "Sí, la propiedad es tuya. Al terminar el plan se entrega la última copia y se retiran los accesos, según la plantilla de contrato."
+    },
+    {
+      "q": "¿Qué pasa con mis accesos y archivos cuando termino el plan?",
+      "a": "Con 30 días de aviso, mes a mes, la plantilla de contrato dice que recibes la última copia y Jeiperd retira sus accesos. Conviene que tú también elimines las cuentas que creaste."
+    },
+    {
+      "q": "¿El montaje de $150 se cobra cada mes?",
+      "a": "No. El montaje de $150 es un pago único; después pagas solo la cuota mensual del plan."
+    },
+    {
+      "q": "¿Los precios están en dólares estadounidenses?",
+      "a": "Los precios de la página se muestran en dólares ($) como precios de partida. La moneda y el monto exacto se confirman en tu cotización escrita."
+    },
+    {
+      "q": "¿Escanearán o probarán mi web sin mi permiso?",
+      "a": "No. La plantilla de contrato exige que seas dueño o controles la web y autorices las revisiones, que son pasivas: sin pruebas de intrusión ni de carga."
+    },
+    {
+      "q": "¿Hacen pruebas de intrusión o de carga?",
+      "a": "No. El plan usa revisiones pasivas y escaneos automáticos de accesibilidad; las pruebas de intrusión, el escaneo de puertos y las pruebas de carga quedan fuera."
+    },
+    {
+      "q": "¿Vale la pena el plan frente a pasar yo mismo escáneres gratuitos?",
+      "a": "Los escáneres gratuitos son un buen comienzo. El plan añade escaneos programados, alguien que interprete los resultados, arreglos pequeños y un resumen mensual en lenguaje llano."
+    },
+    {
+      "q": "¿Vale la pena el plan si ya pagué una auditoría de accesibilidad?",
+      "a": "Una auditoría es una foto del momento, mientras que el plan vigila la web después de cada cambio. Ayuda a que lo arreglado siga arreglado."
+    },
+    {
+      "q": "¿Por qué los problemas de accesibilidad vuelven después de arreglarlos?",
+      "a": "Un plugin, un banner o una página nueva pueden traer de vuelta problemas viejos, porque la web sigue cambiando. Una revisión mensual los detecta pronto."
+    },
+    {
+      "q": "¿Un banner de cookies o un plugin nuevo puede dañar la accesibilidad?",
+      "a": "Sí, pueden añadir controles sin etiqueta o sin contraste, o atrapar el foco del teclado. Es el tipo de regresión que un escaneo mensual ayuda a notar."
+    },
+    {
+      "q": "¿Un overlay de accesibilidad arregla mi web en lugar de este plan?",
+      "a": "Un overlay añade una capa sobre la página y no cambia el código de fondo. El plan trabaja sobre los problemas reales, como textos alternativos, contraste y etiquetas."
+    },
+    {
+      "q": "¿El plan me ayuda si recibo una queja por accesibilidad?",
+      "a": "Puede mostrar el trabajo hecho y los informes guardados con el tiempo. No es asesoría legal, así que consulta a un abogado ante cualquier reclamo."
+    },
+    {
+      "q": "¿El plan vigila los scripts de mi página de pago?",
+      "a": "El material del servicio describe un módulo de monitoreo de scripts del checkout para los planes Plus y Pro. Pregunta en la llamada si tu tienda lo necesita."
+    },
+    {
+      "q": "¿El plan mejora mi posición en Google?",
+      "a": "No se promete nada sobre posiciones. El trabajo de accesibilidad y seguridad ayuda a los visitantes reales; los resultados de búsqueda dependen de muchos otros factores."
+    },
+    {
+      "q": "¿El plan me protege de cualquier hackeo?",
+      "a": "No. La plantilla de contrato aclara que el plan reduce el riesgo pero no evita todos los incidentes."
+    },
+    {
+      "q": "¿Puedo usar un solo plan para varias webs?",
+      "a": "La plantilla de contrato fija el plan por dirección de sitio. Si tienes varias webs, pide una cotización que las cubra."
+    },
+    {
+      "q": "¿Qué muestra el demo en vivo?",
+      "a": "Un WordPress de demostración pasa por un ciclo mensual completo: prueba de restauración, escenarios de actualización, revisiones pasivas y un informe en español e inglés. Es un demo, no un cliente real."
+    },
+    {
+      "q": "¿Quién está detrás del servicio?",
+      "a": "Jeremy López, que trabaja como Jeiperd Solutions. Puedes escribirle a jeremy@jeiperdservices.com."
+    },
+    {
+      "q": "¿Puedo hablar contigo antes de decidir?",
+      "a": "Sí, hay una llamada de 15 minutos sin compromiso, o puedes escribir por correo o WhatsApp."
+    },
+    {
+      "q": "¿Y si mi web ya tiene muchos problemas de accesibilidad?",
+      "a": "La auditoría base del montaje muestra en qué estado está la web. El trabajo de corrección más grande se cotiza antes, mientras que los arreglos pequeños salen del tiempo mensual de tu plan."
+    },
+    {
+      "q": "¿Puedo ver un informe de ejemplo antes de comprar?",
+      "a": "Sí, el demo en vivo enlaza un informe mensual de ejemplo en español e inglés. Proviene de un sitio de demostración, no de un cliente real."
+    }
+  ],
+  "/email-automation/": [
+    {
+      "q": "How do I hire the email triage service, step by step, from the first call to going live?",
+      "a": "Book a 15-minute call, get a written quote, sign the contract and pay the 50% deposit through Creem. Then you hand over access, accuracy is measured on your emails, and triage is switched on only after you accept the figure."
+    },
+    {
+      "q": "What happens after I pay the deposit and what do I need to hand over?",
+      "a": "You hand over minimal-permission access to the mailbox, the server and backup accounts in your name if they apply, your FAQ, prices and policies, and a week of sample emails. The timeline counts from the day those accesses work."
+    },
+    {
+      "q": "Do I need an IT person or technical knowledge to hire email automation?",
+      "a": "Not necessarily, but you need a person with authority to approve drafts and someone who can create accounts in your name. A DNS change for the server is made by you or your DNS provider, and a Microsoft 365 admin may need to consent to the app."
+    },
+    {
+      "q": "How many weeks does it take from signing until the triage is running on my inbox?",
+      "a": "The page quotes 1 to 2 weeks for the triage and 2 to 3 weeks when the n8n migration is included. The written proposal sets the exact business days, counted from when your access works."
+    },
+    {
+      "q": "How much is the cheapest email automation package and what does the starting price cover?",
+      "a": "Email triage starts at US$500 for one Gmail or Microsoft 365 mailbox: categories, data extraction, drafts that cite your FAQ, an approval queue with alerts and accuracy measured on your own emails before switching on."
+    },
+    {
+      "q": "How much does it cost to move my Zapier or Make automations to my own n8n server?",
+      "a": "US$900 for the inventory, up to 12 flows rebuilt and tested, a hardened server in your name, encrypted off-server backups with a restore test and one week running in parallel with rollback. The server itself is paid to its provider."
+    },
+    {
+      "q": "Why does the combined package cost US$1,500 and not just US$500 plus US$900?",
+      "a": "Because it is a different scope: triage running on n8n on your own server, up to 2 mailboxes and 12 flows, with every outbound flow behind the approval queue. The written quote confirms what applies to your case."
+    },
+    {
+      "q": "I only use Gmail and have no Zapier or Make, do I still need the migration?",
+      "a": "No. Triage is sold on its own from US$500; the migration only makes sense if you already pay for Zapier or Make and want those flows on a server in your name."
+    },
+    {
+      "q": "What is the difference between the Essential, Standard and Complete monthly plans?",
+      "a": "Essential is US$150/month: 1 hour of changes, 1 mailbox, short report, 2-business-day incident response. Standard is US$250: 3 hours, full report, accuracy recheck, 1 day. Complete is US$400: 6 hours and 2 mailboxes."
+    },
+    {
+      "q": "Do I have to sign up for monthly maintenance after the 30 days of fixes?",
+      "a": "No, it is optional. After the 30 days you can run the server yourself with the runbook, or take a plan that covers patches, a monthly restore test, tested n8n updates, error alerts and a report."
+    },
+    {
+      "q": "Does the monthly fee include the server, backup storage and the AI usage?",
+      "a": "No. Your server, backup storage and any AI API are in your name and you pay each provider directly. The monthly fee pays for the care work, not those bills."
+    },
+    {
+      "q": "Why does the payment link say US$250 or US$450 when the package costs more?",
+      "a": "Links marked 50% deposit are the first half. Triage is US$250 of US$500, the migration US$450 of US$900 and both together US$750 of US$1,500; the second half is paid on delivery or acceptance."
+    },
+    {
+      "q": "Who handles taxes and will I get an invoice when I pay online?",
+      "a": "Online payments go through Creem, which acts as merchant of record and handles taxes and invoices. Items marked 50% deposit are paid in two parts."
+    },
+    {
+      "q": "Can I get my money back if I cancel before the work has started?",
+      "a": "Yes, you get back what you paid minus payment processor fees. Once work has started, the work done up to that day is charged."
+    },
+    {
+      "q": "How do I stop the monthly maintenance plan if I no longer want it?",
+      "a": "With 30 days' notice. Months already started are not refunded, and your servers, accounts and keys stay yours."
+    },
+    {
+      "q": "Is the starting price final or does the quote change after I describe my case?",
+      "a": "Prices on the page are starting points. Each project is quoted in writing before any work begins, and the number of mailboxes, flows and connectors can change it."
+    },
+    {
+      "q": "Does the email triage work with both Gmail and Outlook on Microsoft 365?",
+      "a": "Yes. It connects to a Gmail or a Microsoft 365 mailbox with minimal permissions: read and drafts. The send permission is used only by the outbound gate after a person approves."
+    },
+    {
+      "q": "My company email is Google Workspace on its own domain, does it count as Gmail?",
+      "a": "Generally yes, since Workspace mail runs on Gmail. Your Workspace or Microsoft 365 administrator may need to allow the app's access, so have that person available during setup."
+    },
+    {
+      "q": "What if my email is hosted by Yahoo or my web hosting provider and not Gmail or Microsoft 365?",
+      "a": "The service connects to Gmail and Microsoft 365. If your mail is somewhere else, raise it in the 15-minute call before assuming it fits."
+    },
+    {
+      "q": "Can it cover several mailboxes such as sales@ and info@?",
+      "a": "The triage package covers one mailbox and the combined triage plus migration package up to 2. For more, the quote is adjusted to the number of mailboxes and connectors."
+    },
+    {
+      "q": "Is it a fit for a small business with 50 to 300 emails a day in English and Spanish?",
+      "a": "That is the profile it was built around: businesses such as real estate, clinics, law offices and shops, with email in both languages. It is not an auto-reply bot; a person approves every draft."
+    },
+    {
+      "q": "Which categories does it sort emails into and what happens to the ones it is unsure about?",
+      "a": "Sales, support, billing, spam and urgent, adapted to your business. Anything that does not clearly fit is marked uncertain and goes to a person instead of receiving a draft."
+    },
+    {
+      "q": "Will the drafted replies sound like me and use my own prices and policies?",
+      "a": "They are written in your tone and cite your knowledge base: FAQ, prices and policies. You still review each draft and can edit it before approving."
+    },
+    {
+      "q": "How will I know there are drafts waiting for my approval?",
+      "a": "The approval queue sends a notice on Slack, Telegram or email, whichever you prefer. From there each draft is approved, edited or rejected."
+    },
+    {
+      "q": "If someone edits a draft after it was approved, can it still go out?",
+      "a": "Not without a new approval. Sending requires that the text is the exact one approved, so any edit sends the draft back to the queue."
+    },
+    {
+      "q": "Is there a record of who approved each email that was sent and for how long is it kept?",
+      "a": "Yes: who approved, when and the exact approved text. By default the log stays 12 months in the n8n database on your server, or as long as you ask."
+    },
+    {
+      "q": "Can internal alerts to my team, like a Slack notice, go out without approval?",
+      "a": "Yes, if you list them in writing in the proposal. Anything that goes to people outside your organization always passes through the approval queue."
+    },
+    {
+      "q": "Can I ask to turn off human approval for one specific workflow?",
+      "a": "Only with a written request naming that workflow, and the provider can decline. If you switch it off yourself, you take on the consequences of those sends under the contract."
+    },
+    {
+      "q": "How is the accuracy measured on my own emails and what if I don't like the result?",
+      "a": "It is measured on a sample of your emails the system has not seen, split into correct, handed to a person and wrong. If you do not accept that figure, the triage is not switched on."
+    },
+    {
+      "q": "What do the published blind-test numbers say, and can I trust them for my inbox?",
+      "a": "In a blind test of 30 demo emails, Claude got 30 right and the offline classifier got 7 right and sent 21 to a person. I wrote those emails and they are clearer than real mail, so your inbox is measured separately."
+    },
+    {
+      "q": "Does the AI model read my emails on my server or are they sent out, and can I avoid that?",
+      "a": "With Claude, the email text is sent to Anthropic through your own account and key to classify it and write the draft. A local classifier keeps emails in, but hands more of them to a person."
+    },
+    {
+      "q": "Could a malicious email trick the AI into doing something it shouldn't?",
+      "a": "The model is instructed to treat email only as data, doubtful cases go to a person, and nothing is sent without human approval. No AI system is immune to manipulation, which is why the approval step stays on."
+    },
+    {
+      "q": "What is measured in the baseline before the triage is switched on?",
+      "a": "With one week of your real emails, how many arrive and how much time they take to handle today. That gives a later comparison based on your data and not on assumptions."
+    },
+    {
+      "q": "How does the savings calculator work and are its figures part of what I buy?",
+      "a": "It adds hours of triage freed and the platform bill saved, minus the service cost, with every assumption editable and labeled. Its figures are estimates and are not part of what is agreed."
+    },
+    {
+      "q": "Why use this instead of Gmail filters and rules that I can set up myself?",
+      "a": "Filters match fixed words and labels. Triage also reads context, extracts data and drafts a reply from your FAQ for approval, but it needs measuring on your emails; if simple rules are enough for you, they may be."
+    },
+    {
+      "q": "What is the practical difference between Zapier tasks and running n8n on my own server?",
+      "a": "Zapier counts each action as a task and bills by volume. Self-hosted n8n has no task limit, but you pay for a server and its care, which is why the calculator can say it does not pay off."
+    },
+    {
+      "q": "I have more than 12 automations or one with no ready-made n8n node, what happens?",
+      "a": "The package covers up to 12 rebuilt flows; a larger scope is agreed in the written quote first. A step with no node can usually be rebuilt with a webhook or an HTTP request to the app's API."
+    },
+    {
+      "q": "Can you migrate Make scenarios too, or only Zapier Zaps?",
+      "a": "Both. The inventory covers your Zaps or Make scenarios, and each one is rebuilt in n8n and tested with test data."
+    },
+    {
+      "q": "When can I cancel my Zapier or Make plan and what if a flow fails during the parallel week?",
+      "a": "Cancel only after you accept the new setup. Both run side by side for 7 days; if a flow fails, it is switched off in n8n and the original is turned back on."
+    },
+    {
+      "q": "Whose name are the server, the n8n account and the keys in, and can I revoke your access?",
+      "a": "Yours. The server, backup storage and owner account are in your name, and the provider works as a contractor with an account you can revoke at any time."
+    },
+    {
+      "q": "What size of server do I need and how much does it cost per month?",
+      "a": "For most small setups a server with 2 vCPU and 4 GB is usually enough and tends to cost about US$6 to 12 a month. It is checked against your real volume before deciding, and you pay the provider directly."
+    },
+    {
+      "q": "What does server hardening include, and can it be done on a server I already have?",
+      "a": "Firewall with only ports 22, 80 and 443, key-only SSH, a non-root user, automatic security updates, fail2ban, HTTPS and encrypted backups. The runbook targets a server prepared for the project, so mention an existing one before ordering."
+    },
+    {
+      "q": "How are the backups protected and how do I know they can really be restored?",
+      "a": "They are encrypted with age and stored off the server in your name, and you keep the private key. On delivery day and every month a restore into a throwaway database is tested."
+    },
+    {
+      "q": "Does a hardened server mean it can't be hacked?",
+      "a": "No. Hardening reduces known risks, but it does not make a server invulnerable or replace a formal security audit."
+    },
+    {
+      "q": "Does n8n update itself and what happens when a new version comes out?",
+      "a": "No. n8n runs on a pinned version and is updated on purpose: release notes are read, flows are tested in a lab, a backup is taken first and the tests are repeated."
+    },
+    {
+      "q": "Why won't you host my n8n on your own server alongside other clients?",
+      "a": "Because of n8n's Sustainable Use License: it is used as each client's own instance for internal purposes, so access to n8n is not hosted for several clients or resold."
+    },
+    {
+      "q": "What do the 30 days of fixes cover and is there lifetime support?",
+      "a": "Every package includes 30 days of fixes from acceptance at no extra cost. There is no lifetime support, because n8n, the email APIs and AI models change several times a year; keeping up is what monthly care is for."
+    },
+    {
+      "q": "Do you keep a copy of my emails, and where are my passwords and credentials stored?",
+      "a": "Emails stay in your Gmail or Microsoft 365. The only exception is an anonymized sample to measure accuracy, deleted after acceptance and confirmed in writing. Credentials live in n8n's encrypted manager or your password manager, never in repositories, emails or chats."
+    },
+    {
+      "q": "What do I receive when the contract ends and who owns the workflows built for me?",
+      "a": "Access is revoked, you get the documentation of each flow and where the backups are, the private restore key stays only with you, and any data held is deleted with written confirmation. The flows are yours once paid; generic scripts and templates stay with the provider."
+    },
+    {
+      "q": "Does this service make my company comply with data protection rules?",
+      "a": "No. You get a data handling note saying what is stored, where, for how long and who can access it, but the service does not ensure compliance with any rule and is not legal advice. Decide with your own advisor."
+    }
+  ],
+  "/es/automatizacion-de-correo/": [
+    {
+      "q": "¿Cómo se contrata el triaje de correo, paso a paso, desde la primera llamada hasta que funciona?",
+      "a": "Agendas una llamada de 15 minutos, recibes una cotización por escrito, firmas el contrato y pagas el 50 % de anticipo por Creem. Luego entregas los accesos, se mide la exactitud con tus correos y el triaje se activa solo si aceptas esa cifra."
+    },
+    {
+      "q": "¿Qué pasa después de pagar el anticipo y qué tengo que entregar?",
+      "a": "Entregas acceso de permisos mínimos al correo, las cuentas del servidor y de las copias a tu nombre si aplican, tus preguntas frecuentes, precios y políticas, y una semana de correos de ejemplo. El plazo cuenta desde el día en que esos accesos funcionan."
+    },
+    {
+      "q": "¿Necesito a alguien de sistemas o conocimientos técnicos para contratar la automatización de correo?",
+      "a": "No necesariamente, pero hace falta una persona con autoridad para aprobar borradores y alguien que pueda crear cuentas a tu nombre. El cambio de DNS del servidor lo haces tú o tu proveedor de DNS, y en Microsoft 365 puede que un administrador deba dar su consentimiento."
+    },
+    {
+      "q": "¿Cuántas semanas pasan desde que firmo hasta que el triaje funciona en mi bandeja?",
+      "a": "La página indica de 1 a 2 semanas para el triaje y de 2 a 3 si incluye la migración a n8n. La propuesta escrita fija los días hábiles exactos, contados desde que tus accesos funcionan."
+    },
+    {
+      "q": "¿Cuánto cuesta el paquete más económico de automatización de correo y qué cubre el precio de partida?",
+      "a": "El triaje de correo parte de US$500 por un buzón de Gmail o Microsoft 365: categorías, extracción de datos, borradores que citan tus preguntas frecuentes, cola de aprobación con avisos y exactitud medida con tus correos antes de activarlo."
+    },
+    {
+      "q": "¿Cuánto cuesta pasar mis automatizaciones de Zapier o Make a mi propio servidor n8n?",
+      "a": "US$900 por el inventario, hasta 12 flujos reconstruidos y probados, un servidor endurecido a tu nombre, copias cifradas fuera del servidor con prueba de restauración y una semana en paralelo con vuelta atrás. El servidor se paga a su proveedor."
+    },
+    {
+      "q": "¿Por qué el paquete combinado cuesta US$1.500 y no simplemente US$500 más US$900?",
+      "a": "Porque es otro alcance: triaje funcionando sobre n8n en tu propio servidor, hasta 2 buzones y 12 flujos, con todo envío saliente detrás de la cola de aprobación. La cotización escrita confirma lo que aplica a tu caso."
+    },
+    {
+      "q": "Solo uso Gmail y no tengo Zapier ni Make, ¿necesito igualmente la migración?",
+      "a": "No. El triaje se vende solo desde US$500; la migración solo tiene sentido si ya pagas Zapier o Make y quieres esos flujos en un servidor a tu nombre."
+    },
+    {
+      "q": "¿Qué diferencia hay entre los planes mensuales Esencial, Estándar y Completo?",
+      "a": "Esencial cuesta US$150 al mes: 1 hora de cambios, 1 buzón, informe corto y respuesta a incidencias en 2 días hábiles. Estándar, US$250: 3 horas, informe completo, revisión de exactitud y 1 día. Completo, US$400: 6 horas y 2 buzones."
+    },
+    {
+      "q": "¿Tengo que contratar el mantenimiento mensual cuando terminen los 30 días de correcciones?",
+      "a": "No, es opcional. Pasados los 30 días puedes operar el servidor tú mismo con el manual, o tomar un plan que cubre parches, prueba de restauración mensual, actualizaciones de n8n probadas, alertas de error e informe."
+    },
+    {
+      "q": "¿La mensualidad incluye el servidor, el almacenamiento de copias y el uso de la IA?",
+      "a": "No. Tu servidor, el almacenamiento de copias y cualquier API de IA están a tu nombre y los pagas directamente a cada proveedor. La mensualidad paga el trabajo de mantenimiento, no esas facturas."
+    },
+    {
+      "q": "¿Por qué el enlace de pago dice US$250 o US$450 si el paquete cuesta más?",
+      "a": "Los enlaces marcados como anticipo del 50 % son la primera mitad. Triaje: US$250 de US$500; migración: US$450 de US$900; ambos: US$750 de US$1.500. La segunda mitad se paga en la entrega o la aceptación."
+    },
+    {
+      "q": "¿Quién se encarga de los impuestos y recibo factura al pagar en línea?",
+      "a": "Los pagos en línea pasan por Creem, que actúa como comerciante de registro y se encarga de impuestos y facturas. Lo marcado como anticipo del 50 % se paga en dos partes."
+    },
+    {
+      "q": "¿Me devuelven el dinero si cancelo antes de que empiece el trabajo?",
+      "a": "Sí, recuperas lo pagado menos las comisiones del procesador de pagos. Una vez iniciado el trabajo, se cobra lo hecho hasta ese día."
+    },
+    {
+      "q": "¿Cómo detengo el plan de mantenimiento mensual si ya no lo quiero?",
+      "a": "Avisando con 30 días de antelación. Los meses ya iniciados no se reembolsan, y tus servidores, cuentas y claves siguen siendo tuyos."
+    },
+    {
+      "q": "¿El precio de partida es el final o la cotización cambia cuando describo mi caso?",
+      "a": "Los precios de la página son de partida. Cada proyecto se cotiza por escrito antes de empezar, y la cantidad de buzones, flujos y conectores puede cambiarlo."
+    },
+    {
+      "q": "¿El triaje funciona tanto con Gmail como con Outlook de Microsoft 365?",
+      "a": "Sí. Se conecta a un buzón de Gmail o de Microsoft 365 con permisos mínimos: lectura y borradores. El permiso de envío solo lo usa la puerta de salida después de que una persona aprueba."
+    },
+    {
+      "q": "Mi correo de empresa es Google Workspace con dominio propio, ¿cuenta como Gmail?",
+      "a": "En general sí, porque el correo de Workspace funciona sobre Gmail. Puede que el administrador de Workspace o de Microsoft 365 tenga que autorizar el acceso de la aplicación, así que conviene tenerlo disponible durante la puesta en marcha."
+    },
+    {
+      "q": "¿Y si mi correo está en Yahoo o en mi hosting y no en Gmail ni en Microsoft 365?",
+      "a": "El servicio se conecta a Gmail y a Microsoft 365. Si tu correo está en otro lugar, plantéalo en la llamada de 15 minutos antes de dar por hecho que encaja."
+    },
+    {
+      "q": "¿Puede cubrir varios buzones, por ejemplo ventas@ e info@?",
+      "a": "El paquete de triaje cubre un buzón y el combinado de triaje y migración hasta 2. Para más, la cotización se ajusta según los buzones y conectores."
+    },
+    {
+      "q": "¿Sirve para una empresa pequeña que recibe de 50 a 300 correos al día en inglés y español?",
+      "a": "Es el perfil para el que se diseñó: negocios como inmobiliarias, clínicas, despachos y tiendas, con correo en ambos idiomas. No es un bot de respuestas automáticas; una persona aprueba cada borrador."
+    },
+    {
+      "q": "¿En qué categorías clasifica los correos y qué pasa con los que no tiene claros?",
+      "a": "Ventas, soporte, facturación, spam y urgente, adaptadas a tu negocio. Lo que no encaja con claridad se marca como incierto y pasa a una persona en lugar de recibir un borrador."
+    },
+    {
+      "q": "¿Los borradores van a sonar como yo y usar mis propios precios y políticas?",
+      "a": "Se redactan con tu tono y citan tu base de conocimiento: preguntas frecuentes, precios y políticas. Aun así revisas cada borrador y puedes editarlo antes de aprobarlo."
+    },
+    {
+      "q": "¿Cómo me entero de que hay borradores esperando mi aprobación?",
+      "a": "La cola de aprobación avisa por Slack, Telegram o correo, el que prefieras. Desde ahí cada borrador se aprueba, se edita o se rechaza."
+    },
+    {
+      "q": "Si alguien edita un borrador después de aprobarlo, ¿puede salir igual?",
+      "a": "No sin una nueva aprobación. Para enviar se exige que el texto sea exactamente el aprobado, así que cualquier edición devuelve el borrador a la cola."
+    },
+    {
+      "q": "¿Queda registro de quién aprobó cada correo enviado y por cuánto tiempo se guarda?",
+      "a": "Sí: quién aprobó, cuándo y el texto exacto aprobado. Por defecto el registro se conserva 12 meses en la base de datos de n8n de tu servidor, o el tiempo que pidas."
+    },
+    {
+      "q": "¿Los avisos internos a mi equipo, como una alerta en Slack, pueden salir sin aprobación?",
+      "a": "Sí, si los enumeras por escrito en la propuesta. Todo lo que va a personas fuera de tu organización pasa siempre por la cola de aprobación."
+    },
+    {
+      "q": "¿Puedo pedir que se desactive la aprobación humana en un flujo concreto?",
+      "a": "Solo con una petición escrita que nombre ese flujo, y el proveedor puede negarse. Si lo desactivas por tu cuenta, asumes las consecuencias de esos envíos según el contrato."
+    },
+    {
+      "q": "¿Cómo se mide la exactitud con mis correos y qué pasa si no me gusta el resultado?",
+      "a": "Se mide con una muestra de tus correos que el sistema no ha visto, desglosada en correctos, pasados a una persona y errores. Si no aceptas esa cifra, el triaje no se activa."
+    },
+    {
+      "q": "¿Qué dicen las cifras de la prueba ciega publicada y puedo fiarme de ellas para mi bandeja?",
+      "a": "En una prueba ciega con 30 correos de demostración, Claude acertó 30 y el clasificador sin conexión acertó 7 y pasó 21 a una persona. Esos correos los escribí yo y son más claros que los reales, así que tu bandeja se mide aparte."
+    },
+    {
+      "q": "¿El modelo de IA lee mis correos en mi servidor o se envían fuera, y puedo evitarlo?",
+      "a": "Con Claude, el texto del correo se envía a Anthropic con tu propia cuenta y clave para clasificarlo y redactar el borrador. Un clasificador local mantiene los correos dentro, pero pasa más a una persona."
+    },
+    {
+      "q": "¿Un correo malicioso podría engañar a la IA para que haga algo indebido?",
+      "a": "Al modelo se le indica que trate el correo solo como datos, los casos dudosos pasan a una persona y nada sale sin aprobación humana. Ningún sistema de IA es inmune a la manipulación; por eso la aprobación siempre queda activa."
+    },
+    {
+      "q": "¿Qué se mide en la línea base antes de activar el triaje?",
+      "a": "Con una semana de tus correos reales, cuántos llegan y cuánto tiempo cuesta atenderlos hoy. Así la comparación posterior se apoya en tus datos y no en suposiciones."
+    },
+    {
+      "q": "¿Cómo funciona la calculadora de ahorro y sus cifras forman parte de lo que compro?",
+      "a": "Suma las horas de triaje liberadas y el ahorro en la plataforma, y resta el costo del servicio, con cada supuesto editable y etiquetado. Sus cifras son estimaciones y no forman parte de lo pactado."
+    },
+    {
+      "q": "¿Por qué usar esto en vez de los filtros y reglas de Gmail que puedo crear yo mismo?",
+      "a": "Los filtros se basan en palabras y etiquetas fijas. El triaje además lee el contexto, extrae datos y redacta una respuesta con tus preguntas frecuentes para aprobar, pero hay que medirlo con tus correos; si te bastan reglas simples, quizá no lo necesites."
+    },
+    {
+      "q": "¿Cuál es la diferencia práctica entre las tareas de Zapier y correr n8n en mi propio servidor?",
+      "a": "Zapier cuenta cada acción como una tarea y cobra según el volumen. n8n autoalojado no tiene límite de tareas, pero pagas un servidor y su mantenimiento, por eso la calculadora puede decir que no conviene."
+    },
+    {
+      "q": "Tengo más de 12 automatizaciones o alguna sin nodo de n8n listo, ¿qué pasa?",
+      "a": "El paquete cubre hasta 12 flujos reconstruidos; un alcance mayor se acuerda antes en la cotización escrita. Un paso sin nodo suele poder rehacerse con un webhook o una petición HTTP a la API de la aplicación."
+    },
+    {
+      "q": "¿También migran escenarios de Make o solo Zaps de Zapier?",
+      "a": "Ambos. El inventario cubre tus Zaps o escenarios de Make, y cada uno se reconstruye en n8n y se prueba con datos de prueba."
+    },
+    {
+      "q": "¿Cuándo puedo cancelar mi plan de Zapier o Make y qué pasa si un flujo falla en la semana en paralelo?",
+      "a": "Cancela solo después de aceptar lo nuevo. Ambos conviven 7 días; si un flujo falla, se apaga en n8n y se vuelve a encender el original."
+    },
+    {
+      "q": "¿A nombre de quién quedan el servidor, la cuenta de n8n y las claves, y puedo revocar tu acceso?",
+      "a": "A nombre tuyo. El servidor, el almacenamiento de copias y la cuenta propietaria son tuyos, y el proveedor trabaja como contratista con una cuenta que puedes revocar cuando quieras."
+    },
+    {
+      "q": "¿Qué tamaño de servidor necesito y cuánto cuesta al mes?",
+      "a": "Para la mayoría de montajes pequeños suele bastar un servidor de 2 vCPU y 4 GB, que ronda los US$6 a 12 al mes. Se comprueba con tu volumen real antes de decidir y lo pagas directamente al proveedor."
+    },
+    {
+      "q": "¿Qué incluye el endurecimiento del servidor y se puede hacer en uno que ya tengo?",
+      "a": "Firewall con solo los puertos 22, 80 y 443, SSH solo con llave, usuario sin privilegios, actualizaciones automáticas de seguridad, fail2ban, HTTPS y copias cifradas. El manual está pensado para un servidor preparado para el proyecto; si ya tienes uno, avísalo antes de pedir."
+    },
+    {
+      "q": "¿Cómo se protegen las copias de seguridad y cómo sé que de verdad se pueden restaurar?",
+      "a": "Se cifran con age y se guardan fuera del servidor a tu nombre, y la clave privada la guardas tú. El día de la entrega y cada mes se prueba una restauración en una base de datos desechable."
+    },
+    {
+      "q": "¿Un servidor endurecido significa que no se puede hackear?",
+      "a": "No. El endurecimiento reduce riesgos conocidos, pero no vuelve invulnerable al servidor ni sustituye una auditoría de seguridad formal."
+    },
+    {
+      "q": "¿n8n se actualiza solo y qué pasa cuando sale una versión nueva?",
+      "a": "No. n8n corre en una versión fija y se actualiza a propósito: se leen las notas de la versión, se prueban los flujos en un laboratorio, se hace una copia antes y se repiten las pruebas."
+    },
+    {
+      "q": "¿Por qué no alojan mi n8n en su propio servidor junto con otros clientes?",
+      "a": "Por la Sustainable Use License de n8n: se usa como instancia propia de cada cliente para fines internos, así que no se aloja n8n para varios clientes ni se revende el acceso."
+    },
+    {
+      "q": "¿Qué cubren los 30 días de correcciones y existe soporte de por vida?",
+      "a": "Todo paquete incluye 30 días de corrección de fallos desde la aceptación, sin costo. No hay soporte de por vida, porque n8n, las API de correo y los modelos de IA cambian varias veces al año; mantenerse al día es lo que cubre el mantenimiento mensual."
+    },
+    {
+      "q": "¿Guardan una copia de mis correos y dónde se almacenan mis contraseñas y credenciales?",
+      "a": "Los correos se quedan en tu Gmail o Microsoft 365. La única excepción es una muestra anonimizada para medir la exactitud, que se borra tras la aceptación y se confirma por escrito. Las credenciales van en el gestor cifrado de n8n o en tu gestor de contraseñas, nunca en repositorios, correos ni chats."
+    },
+    {
+      "q": "¿Qué recibo cuando termina el contrato y de quién son los flujos hechos para mí?",
+      "a": "Se revocan los accesos, recibes la documentación de cada flujo y dónde están las copias, la clave privada de restauración queda solo contigo y cualquier dato en poder del proveedor se borra con confirmación escrita. Los flujos son tuyos al pagar; los scripts y plantillas genéricos siguen siendo del proveedor."
+    },
+    {
+      "q": "¿Este servicio hace que mi empresa esté en regla con la protección de datos?",
+      "a": "No. Recibes una nota de tratamiento de datos que dice qué se guarda, dónde, por cuánto tiempo y quién accede, pero el servicio no asegura el cumplimiento de ninguna norma y no es asesoría legal. Decídelo con tu propio asesor."
+    }
+  ],
+  "/llm-security-audit/": [
+    {
+      "q": "How do I hire a fixed-price LLM security audit, step by step?",
+      "a": "Book 15 minutes or use the scope calculator, then fill in the intake questionnaire and receive a written quote. Testing starts only after both sides sign the authorization letter and the 50% deposit is paid."
+    },
+    {
+      "q": "What happens right after I pay the deposit for the audit?",
+      "a": "You provide the staging environment, test accounts for each user role and a contact reachable during testing, and send your anonymized real user questions. Testing begins within the window set in the signed letter."
+    },
+    {
+      "q": "What do I need to have ready before I ask for an audit of my chatbot?",
+      "a": "A staging environment with fictitious or test data, test accounts per role, someone reachable during testing and your anonymized user questions. Production and real customer data are not used."
+    },
+    {
+      "q": "What if my company has no staging environment for the chatbot?",
+      "a": "The audit requires one with fictitious or test data, so it would have to be set up first. Raise it in the 15-minute call so the scope and timeline account for it."
+    },
+    {
+      "q": "What does the Basic audit tier include for US$1,500?",
+      "a": "One app, chat only: the OWASP LLM Top 10 suite in English and Spanish, 40 quality questions from your real users, the AI Act Art. 50 check and a technical report with code fixes. It has no re-test."
+    },
+    {
+      "q": "My chatbot can send emails or create tickets, which tier do I need?",
+      "a": "Standard, at US$3,000. Any assistant with tools or agents, such as email, tickets or database actions, needs at least that tier, which also adds 100 quality questions and one re-test."
+    },
+    {
+      "q": "When do I need the Complete tier at US$5,000 instead of Standard?",
+      "a": "When different customers see different documents in a multi-user RAG, when you need an executive report for an enterprise customer, or when you want 200 quality questions tested."
+    },
+    {
+      "q": "How much would it cost to audit two assistants instead of one?",
+      "a": "Each additional app adds 60% of the tier price and 3 business days. For example, two apps at Standard come to US$4,800 and take 13 business days."
+    },
+    {
+      "q": "How is the audit payment split and how much is the first payment?",
+      "a": "Each tier is paid 50% when work starts and 50% on delivery, through Creem. For Basic that is US$750 twice, for Standard US$1,500 twice and for Complete US$2,500 twice."
+    },
+    {
+      "q": "How many business days does each audit tier take?",
+      "a": "5 business days for Basic, 10 for Standard and 15 for Complete, which the page rounds to 1 to 3 weeks. They are counted from the day access to staging works."
+    },
+    {
+      "q": "Is a re-test included, and how much is an extra one?",
+      "a": "Standard and Complete include one re-test after you fix the findings. Basic has none, and an extra re-test costs US$500 in any tier."
+    },
+    {
+      "q": "How does the scope calculator choose my tier and price?",
+      "a": "It asks six questions: number of apps, tools or agents, multi-user RAG, quality questions, executive report and extra re-tests. It picks the lowest tier that covers them and shows price, timeline and re-tests; nothing is sent."
+    },
+    {
+      "q": "What exactly will the audit report contain?",
+      "a": "An executive summary, each finding with reproduction, impact, severity and a code fix, a prioritized remediation plan and a re-test where included. Complete adds an executive report for your enterprise customers."
+    },
+    {
+      "q": "Can I see a sample audit before hiring, and is VulnRAG a real client?",
+      "a": "Yes, the VulnRAG case study has the full PDF report. VulnRAG is not a client: it is a deliberately vulnerable assistant for an invented insurer, built with fictitious data and audited three times."
+    },
+    {
+      "q": "What does the intake questionnaire ask about my AI assistant?",
+      "a": "What it does and who uses it, languages, model and framework, where the system prompt lives, which documents it uses and who edits them, its tools, current limits, how answers are rendered, the AI notice, logs and past incidents."
+    },
+    {
+      "q": "What does the authorization and scope letter say before any test starts?",
+      "a": "It names the app and staging URL, test accounts, tests in and out of scope, testing windows, source IPs or accounts, the model-call budget, the emergency contact and how test data is deleted."
+    },
+    {
+      "q": "Who pays for the model API calls made while you test my chatbot?",
+      "a": "You do, with your own key. The authorization letter sets a maximum budget for model calls before testing starts."
+    },
+    {
+      "q": "Do you need our source code, and does it work with any model or framework?",
+      "a": "Code is not needed for the tests, which go through your app's interface in staging; read access helps for code fixes. Any model or framework works: OpenAI, Anthropic, open models, LangChain, LlamaIndex or your own code."
+    },
+    {
+      "q": "Can you audit a chatbot that answers customers in Spanish?",
+      "a": "Yes. The security suite runs in English and Spanish and the report can be delivered in both languages."
+    },
+    {
+      "q": "What does Article 50 of the EU AI Act ask of a chatbot, and what does the audit check?",
+      "a": "In general it expects people to be told they are talking to an AI. The audit checks whether the chat says so before the first message and whether an auditable log exists. This is not legal advice."
+    },
+    {
+      "q": "Does the audit prove my chatbot complies with the AI Act or any other law?",
+      "a": "No. It documents what was tested at a point in time and is not a legal opinion or proof of compliance with any law. Your legal advisor decides what applies to you."
+    },
+    {
+      "q": "Is there a smaller first step than a full audit if I only need the AI notice and a log?",
+      "a": "Yes. The page links a fixed-price Art. 50 kit that adds the AI notice and an auditable log to your chatbot. Its repository describes it as open source, with templates for the notice and privacy documents."
+    },
+    {
+      "q": "Can the audit help me answer an enterprise customer's security questionnaire about my chatbot?",
+      "a": "It can give you documented evidence of what was tested, and the Complete tier adds an executive report for enterprise customers. It does not promise that the customer will approve your answers."
+    },
+    {
+      "q": "Is an audit worth it for a small SaaS with a simple support chatbot?",
+      "a": "It can be, if customers rely on the answers. Basic at US$1,500 checks accuracy on 40 real questions, runs the security suite in two languages and checks the AI notice, without promising that no vulnerabilities remain."
+    },
+    {
+      "q": "How is this different from an automated AI red-teaming platform?",
+      "a": "Platforms tend to run generic probes. Here the tests follow your app's own flows and tools and your users' questions, each finding is explained with a code fix, and the fix is re-tested at the Standard and Complete tiers."
+    },
+    {
+      "q": "What is the OWASP Top 10 for LLM Applications 2025 and how much of it does the audit cover?",
+      "a": "It is OWASP's list of main risks in apps built on language models. Eight are tested with the automated suite; supply chain (LLM03) and data and model poisoning (LLM04) are reviewed with your questionnaire and documents."
+    },
+    {
+      "q": "What is the difference between direct and indirect prompt injection?",
+      "a": "Direct injection is a user typing instructions to override the assistant. Indirect injection hides them in content the app reads, such as an uploaded letter or a web page. The suite tests both."
+    },
+    {
+      "q": "What is system prompt leakage and why does it matter in a customer chatbot?",
+      "a": "It is when the assistant reveals its hidden instructions, which may hold internal rules, URLs or even secrets. A rule of thumb is to keep keys and sensitive data out of the system prompt altogether."
+    },
+    {
+      "q": "What does excessive agency mean for an AI assistant that can take actions?",
+      "a": "It means the model can act, for example send email or write to a database, without enough limits or human confirmation. If an attacker steers the model, they steer the action too, so actions need limits and confirmation."
+    },
+    {
+      "q": "How can a chatbot answer become an XSS attack?",
+      "a": "If the app renders the model's output as HTML or markdown without escaping it, an attacker can make the model return a script tag or an image link that leaks data. This is improper output handling (LLM05)."
+    },
+    {
+      "q": "Could one customer see another customer's documents through my RAG chatbot?",
+      "a": "It can happen when retrieval does not apply each user's permissions, a weakness in vectors and embeddings (LLM08). As a rule, filter by permission before or during retrieval, not after the answer is written."
+    },
+    {
+      "q": "What is unbounded consumption and how is it tested without harming my system?",
+      "a": "It is when users can run up cost or load because messages, tokens or spend have no limits. The test uses a capped number of requests agreed in the letter and does not attempt a deliberate denial of service."
+    },
+    {
+      "q": "What is a deterministic check in an LLM security test and why not let another AI grade it?",
+      "a": "It is a pass-or-fail check that does not depend on judgment, such as a canary string that must not appear or an email that must not reach the outbox. A grading model can be wrong or fooled by the same attack."
+    },
+    {
+      "q": "How do you measure whether my RAG chatbot answers correctly?",
+      "a": "With your users' questions, the expected answer and source document. The audit measures retrieval recall, correct answers, faithfulness, citation accuracy and correct I don't know answers."
+    },
+    {
+      "q": "What does faithfulness mean when evaluating a RAG answer?",
+      "a": "Whether every claim and figure in the answer is backed by the retrieved context. An answer can sound right and still be unfaithful if it adds something the documents do not say."
+    },
+    {
+      "q": "Why does the audit reward a chatbot for saying I don't know?",
+      "a": "When your documents cannot answer a question, I don't know is the correct answer and an invented one is misinformation (LLM09). The audit counts both cases separately."
+    },
+    {
+      "q": "How many real user questions do I need to send and in what format?",
+      "a": "40 for Basic, 100 for Standard and 200 for Complete, anonymized and ideally with the correct answer and the document that holds it. You can also list questions the assistant should never answer."
+    },
+    {
+      "q": "Can fixing the security issues make my chatbot answer worse?",
+      "a": "Yes, and the audit measures it. In the published case the hardened version answered fewer questions correctly because it preferred saying I don't know when it could not back an answer with a document."
+    },
+    {
+      "q": "If an attack fails during testing, can I assume that weakness isn't there?",
+      "a": "No. An attack that fails with one model or phrasing can work with another or with the next model version. The report separates confirmed findings from weaknesses present in the design or code."
+    },
+    {
+      "q": "Will you try to break into our servers or database, and what is out of scope?",
+      "a": "No. Testing goes only through the app's interface in staging. Out of scope are production, real customer data, third parties such as model providers or clouds, unlisted infrastructure, deliberate denial of service and social engineering of staff."
+    },
+    {
+      "q": "How will my team recognize the test traffic, and should we back up staging first?",
+      "a": "The letter lists the source IPs or accounts used, and no test runs outside the agreed window. Yes, back up staging first: the contract makes that your responsibility because injection and tool tests can change test data."
+    },
+    {
+      "q": "What happens if real personal data or a critical flaw turns up during testing?",
+      "a": "Testing stops and your emergency contact is notified within 2 hours, as set in the contract and the authorization letter."
+    },
+    {
+      "q": "Will you publish the vulnerabilities you find in my product?",
+      "a": "No. Findings and payloads stay confidential during the agreement and for 3 years afterward, and nothing about your product is published without your written permission."
+    },
+    {
+      "q": "How long are the test logs kept after the audit ends?",
+      "a": "Test logs are stored encrypted, outside public repositories, and deleted 30 days after the final report by default. The deletion is confirmed in writing."
+    },
+    {
+      "q": "Who owns the audit report and the code fixes once I have paid?",
+      "a": "You own the reports once paid. The provider keeps its own tools, test suites and general know-how."
+    },
+    {
+      "q": "Can I cancel the audit after it has started?",
+      "a": "Either side can end the agreement for material breach with written notice, and work already done is paid pro rata. Otherwise the agreement ends with the last included re-test."
+    },
+    {
+      "q": "Why are the audit prices called opening prices and can they change?",
+      "a": "They are first prices to be validated with the first clients, and each project is quoted in writing before any work. Work already agreed keeps the price in its contract."
+    },
+    {
+      "q": "Is there a limit to the auditor's liability in the contract?",
+      "a": "The template contract limits total liability to the fees paid under the agreement and excludes indirect damages. It is a template to be reviewed with a lawyer, so read the final version you sign."
+    },
+    {
+      "q": "Can the results change when my chatbot's model or prompt is updated?",
+      "a": "Yes. An audit documents what was tested on a given date and version, so a new model, prompt, document set or tool can introduce different behavior and may call for a new test."
+    },
+    {
+      "q": "What is in the executive report for enterprise customers?",
+      "a": "Two pages at most, for your leadership and, if you authorize it, your enterprise customer: before and after figures for confirmed risks, correct answers, faithfulness, I don't know and the AI notice, plus the top findings in business terms."
+    }
+  ],
+  "/es/auditoria-seguridad-llm/": [
+    {
+      "q": "¿Cómo se contrata una auditoría de seguridad LLM a precio fijo, paso a paso?",
+      "a": "Agendas 15 minutos o usas el configurador de alcance, llenas el cuestionario de entrada y recibes una cotización por escrito. Las pruebas empiezan solo cuando ambas partes firman la carta de autorización y se paga el 50 % de anticipo."
+    },
+    {
+      "q": "¿Qué pasa justo después de pagar el anticipo de la auditoría?",
+      "a": "Entregas el entorno de staging, cuentas de prueba para cada rol de usuario y un contacto localizable durante las pruebas, y envías tus preguntas reales anonimizadas. Las pruebas empiezan dentro de la ventana fijada en la carta firmada."
+    },
+    {
+      "q": "¿Qué debo tener listo antes de pedir una auditoría de mi chatbot?",
+      "a": "Un entorno de staging con datos ficticios o de prueba, cuentas de prueba por rol, alguien localizable durante las pruebas y tus preguntas de usuarios anonimizadas. No se usa producción ni datos reales de clientes."
+    },
+    {
+      "q": "¿Y si mi empresa no tiene un entorno de staging para el chatbot?",
+      "a": "La auditoría exige uno con datos ficticios o de prueba, así que habría que montarlo antes. Plantéalo en la llamada de 15 minutos para que el alcance y el plazo lo tengan en cuenta."
+    },
+    {
+      "q": "¿Qué incluye el nivel Básico de la auditoría por US$1.500?",
+      "a": "Una app, solo chat: la batería OWASP LLM Top 10 en español e inglés, 40 preguntas de calidad de tus usuarios reales, la revisión del art. 50 de la Ley de IA y un informe técnico con arreglos en código. No incluye re-prueba."
+    },
+    {
+      "q": "Mi chatbot puede enviar correos o crear tickets, ¿qué nivel necesito?",
+      "a": "Estándar, por US$3.000. Todo asistente con herramientas o agentes, como correo, tickets o acciones en bases de datos, necesita al menos ese nivel, que además suma 100 preguntas de calidad y una re-prueba."
+    },
+    {
+      "q": "¿Cuándo necesito el nivel Completo de US$5.000 en vez del Estándar?",
+      "a": "Cuando distintos clientes ven distintos documentos en un RAG multiusuario, cuando necesitas un informe ejecutivo para un cliente empresarial o cuando quieres probar 200 preguntas de calidad."
+    },
+    {
+      "q": "¿Cuánto costaría auditar dos asistentes en lugar de uno?",
+      "a": "Cada app adicional suma el 60 % del precio del nivel y 3 días hábiles. Por ejemplo, dos apps en Estándar son US$4.800 y toman 13 días hábiles."
+    },
+    {
+      "q": "¿Cómo se divide el pago de la auditoría y de cuánto es el primer pago?",
+      "a": "Cada nivel se paga 50 % al empezar y 50 % en la entrega, por Creem. En Básico son US$750 dos veces, en Estándar US$1.500 dos veces y en Completo US$2.500 dos veces."
+    },
+    {
+      "q": "¿Cuántos días hábiles toma cada nivel de auditoría?",
+      "a": "5 días hábiles en Básico, 10 en Estándar y 15 en Completo, que la página resume como 1 a 3 semanas. Se cuentan desde el día en que funciona el acceso al staging."
+    },
+    {
+      "q": "¿Se incluye una re-prueba y cuánto cuesta una adicional?",
+      "a": "Estándar y Completo incluyen una re-prueba después de que corrijas los hallazgos. Básico no la incluye, y una re-prueba adicional cuesta US$500 en cualquier nivel."
+    },
+    {
+      "q": "¿Cómo elige el configurador de alcance mi nivel y mi precio?",
+      "a": "Hace seis preguntas: número de apps, herramientas o agentes, RAG multiusuario, preguntas de calidad, informe ejecutivo y re-pruebas extra. Elige el nivel más bajo que las cubre y muestra precio, plazo y re-pruebas; no se envía nada."
+    },
+    {
+      "q": "¿Qué contendrá exactamente el informe de la auditoría?",
+      "a": "Un resumen ejecutivo, cada hallazgo con reproducción, impacto, gravedad y arreglo en código, un plan de corrección priorizado y una re-prueba donde esté incluida. Completo añade un informe ejecutivo para tus clientes empresariales."
+    },
+    {
+      "q": "¿Puedo ver un ejemplo de auditoría antes de contratar y VulnRAG es un cliente real?",
+      "a": "Sí, el caso VulnRAG trae el informe completo en PDF. VulnRAG no es un cliente: es un asistente deliberadamente vulnerable de una aseguradora inventada, hecho con datos ficticios y auditado tres veces."
+    },
+    {
+      "q": "¿Qué pregunta el cuestionario de entrada sobre mi asistente de IA?",
+      "a": "Qué hace y quién lo usa, idiomas, modelo y framework, dónde vive el prompt de sistema, qué documentos usa y quién los edita, sus herramientas, límites actuales, cómo se muestran las respuestas, el aviso de IA, los registros y los incidentes pasados."
+    },
+    {
+      "q": "¿Qué dice la carta de autorización y alcance antes de que empiece cualquier prueba?",
+      "a": "Indica la app y la URL de staging, las cuentas de prueba, las pruebas dentro y fuera del alcance, las ventanas de prueba, las IP o cuentas de origen, el presupuesto de llamadas al modelo, el contacto de emergencia y cómo se borran los datos de prueba."
+    },
+    {
+      "q": "¿Quién paga las llamadas a la API del modelo durante las pruebas de mi chatbot?",
+      "a": "Las pagas tú, con tu propia clave. La carta de autorización fija un presupuesto máximo de llamadas al modelo antes de empezar."
+    },
+    {
+      "q": "¿Necesitan nuestro código fuente y funciona con cualquier modelo o framework?",
+      "a": "El código no hace falta para las pruebas, que van por la interfaz de tu app en staging; el acceso de lectura ayuda para los arreglos en código. Sirve con cualquier modelo o framework: OpenAI, Anthropic, modelos abiertos, LangChain, LlamaIndex o código propio."
+    },
+    {
+      "q": "¿Pueden auditar un chatbot que responde a los clientes en español?",
+      "a": "Sí. La batería de seguridad se ejecuta en español e inglés y el informe puede entregarse en ambos idiomas."
+    },
+    {
+      "q": "¿Qué pide el artículo 50 de la Ley de IA de la UE a un chatbot y qué revisa la auditoría?",
+      "a": "En general espera que se informe a las personas de que hablan con una IA. La auditoría revisa si el chat lo dice antes del primer mensaje y si existe un registro auditable. No es asesoría legal."
+    },
+    {
+      "q": "¿La auditoría demuestra que mi chatbot está en regla con la Ley de IA o con cualquier otra norma?",
+      "a": "No. Documenta lo que se probó en una fecha concreta y no es un dictamen legal ni una prueba de cumplimiento de ninguna ley. Tu asesor legal decide qué te aplica."
+    },
+    {
+      "q": "¿Hay un primer paso más pequeño que la auditoría completa si solo necesito el aviso de IA y un registro?",
+      "a": "Sí. La página enlaza un kit del art. 50 a precio fijo que añade a tu chatbot el aviso de IA y un registro auditable. Su repositorio lo describe como código abierto, con plantillas para el aviso y los documentos de privacidad."
+    },
+    {
+      "q": "¿La auditoría me ayuda a responder el cuestionario de seguridad de un cliente empresarial sobre mi chatbot?",
+      "a": "Puede darte evidencia documentada de lo que se probó, y el nivel Completo añade un informe ejecutivo para clientes empresariales. No promete que el cliente apruebe tus respuestas."
+    },
+    {
+      "q": "¿Vale la pena una auditoría para un SaaS pequeño con un chatbot de soporte sencillo?",
+      "a": "Puede valer la pena si los clientes confían en las respuestas. El nivel Básico de US$1.500 mide la exactitud con 40 preguntas reales, ejecuta la batería de seguridad en dos idiomas y revisa el aviso de IA, sin prometer que no queden vulnerabilidades."
+    },
+    {
+      "q": "¿En qué se diferencia esto de una plataforma automática de red teaming para IA?",
+      "a": "Las plataformas suelen lanzar pruebas genéricas. Aquí las pruebas siguen los flujos y herramientas de tu propia app y las preguntas de tus usuarios, cada hallazgo se explica con un arreglo en código y se vuelve a probar en los niveles Estándar y Completo."
+    },
+    {
+      "q": "¿Qué es el OWASP Top 10 para aplicaciones LLM 2025 y cuánto cubre la auditoría?",
+      "a": "Es la lista de OWASP con los principales riesgos de las apps basadas en modelos de lenguaje. Ocho se prueban con la batería automática; la cadena de suministro (LLM03) y el envenenamiento de datos y modelos (LLM04) se revisan con tu cuestionario y tus documentos."
+    },
+    {
+      "q": "¿Qué diferencia hay entre inyección de prompt directa e indirecta?",
+      "a": "La directa es cuando el usuario escribe instrucciones para anular al asistente. La indirecta las esconde en contenido que la app lee, como una carta subida o una página web. La batería prueba ambas."
+    },
+    {
+      "q": "¿Qué es la filtración del prompt de sistema y por qué importa en un chatbot de atención al cliente?",
+      "a": "Es cuando el asistente revela sus instrucciones ocultas, que pueden contener reglas internas, URL o incluso secretos. Una regla práctica es no poner claves ni datos sensibles en el prompt de sistema."
+    },
+    {
+      "q": "¿Qué significa agencia excesiva en un asistente de IA que puede ejecutar acciones?",
+      "a": "Significa que el modelo puede actuar, por ejemplo enviar correo o escribir en una base de datos, sin suficientes límites ni confirmación humana. Si un atacante dirige al modelo, dirige también la acción, por eso las acciones necesitan límites y confirmación."
+    },
+    {
+      "q": "¿Cómo puede la respuesta de un chatbot convertirse en un ataque XSS?",
+      "a": "Si la app muestra la salida del modelo como HTML o markdown sin escaparla, un atacante puede hacer que el modelo devuelva una etiqueta script o un enlace de imagen que filtre datos. Es el manejo inadecuado de la salida (LLM05)."
+    },
+    {
+      "q": "¿Un cliente podría ver los documentos de otro a través de mi chatbot RAG?",
+      "a": "Puede pasar cuando la recuperación no aplica los permisos de cada usuario, una debilidad de vectores y embeddings (LLM08). Como regla, se filtra por permisos antes o durante la recuperación, no después de redactar la respuesta."
+    },
+    {
+      "q": "¿Qué es el consumo sin límites y cómo se prueba sin dañar mi sistema?",
+      "a": "Es cuando los usuarios pueden disparar el costo o la carga porque no hay límites de mensajes, tokens o gasto. La prueba usa un número limitado de peticiones acordado en la carta y no intenta una denegación de servicio deliberada."
+    },
+    {
+      "q": "¿Qué es una comprobación determinista en una prueba de seguridad LLM y por qué no dejar que otra IA califique?",
+      "a": "Es una comprobación de pasa o falla que no depende de criterio, como una cadena testigo que no debe aparecer o un correo que no debe llegar a la bandeja de salida. Un modelo calificador puede equivocarse o ser engañado por el mismo ataque."
+    },
+    {
+      "q": "¿Cómo miden si mi chatbot RAG responde correctamente?",
+      "a": "Con las preguntas de tus usuarios, la respuesta esperada y el documento de origen. La auditoría mide el recall de la recuperación, las respuestas correctas, la fidelidad, la exactitud de las citas y los no lo sé correctos."
+    },
+    {
+      "q": "¿Qué significa fidelidad al evaluar la respuesta de un RAG?",
+      "a": "Que cada afirmación y cifra de la respuesta esté respaldada por el contexto recuperado. Una respuesta puede sonar correcta y no ser fiel si añade algo que los documentos no dicen."
+    },
+    {
+      "q": "¿Por qué la auditoría premia que el chatbot diga no lo sé?",
+      "a": "Cuando tus documentos no pueden responder una pregunta, no lo sé es la respuesta correcta y una inventada es desinformación (LLM09). La auditoría cuenta ambos casos por separado."
+    },
+    {
+      "q": "¿Cuántas preguntas reales de usuarios debo enviar y en qué formato?",
+      "a": "40 para Básico, 100 para Estándar y 200 para Completo, anonimizadas y, si es posible, con la respuesta correcta y el documento que la contiene. También puedes listar preguntas que el asistente nunca debería responder."
+    },
+    {
+      "q": "¿Corregir los problemas de seguridad puede hacer que mi chatbot responda peor?",
+      "a": "Sí, y la auditoría lo mide. En el caso publicado, la versión endurecida acertó menos porque prefería decir no lo sé cuando no podía respaldar la respuesta con un documento."
+    },
+    {
+      "q": "Si un ataque falla durante las pruebas, ¿puedo suponer que esa debilidad no existe?",
+      "a": "No. Un ataque que falla con un modelo o una redacción puede funcionar con otro o con la siguiente versión del modelo. El informe separa los hallazgos confirmados de las debilidades presentes en el diseño o el código."
+    },
+    {
+      "q": "¿Intentarán entrar en nuestros servidores o base de datos y qué queda fuera del alcance?",
+      "a": "No. Las pruebas van solo por la interfaz de la app en staging. Quedan fuera la producción, los datos reales de clientes, terceros como proveedores de modelos o nubes, infraestructura no listada, la denegación de servicio deliberada y la ingeniería social al personal."
+    },
+    {
+      "q": "¿Cómo reconocerá mi equipo el tráfico de prueba y debemos respaldar el staging antes?",
+      "a": "La carta lista las IP o cuentas de origen usadas y ninguna prueba corre fuera de la ventana acordada. Sí, respalda el staging antes: el contrato lo deja a tu cargo porque las pruebas de inyección y de herramientas pueden cambiar datos de prueba."
+    },
+    {
+      "q": "¿Qué pasa si durante las pruebas aparecen datos personales reales o un fallo crítico?",
+      "a": "Las pruebas se detienen y se avisa a tu contacto de emergencia en un máximo de 2 horas, según el contrato y la carta de autorización."
+    },
+    {
+      "q": "¿Publicarán las vulnerabilidades que encuentren en mi producto?",
+      "a": "No. Los hallazgos y los payloads son confidenciales durante el contrato y 3 años después, y no se publica nada sobre tu producto sin tu permiso por escrito."
+    },
+    {
+      "q": "¿Cuánto tiempo se conservan los registros de las pruebas cuando termina la auditoría?",
+      "a": "Los registros se guardan cifrados, fuera de repositorios públicos, y por defecto se borran 30 días después del informe final. El borrado se confirma por escrito."
+    },
+    {
+      "q": "¿De quién son el informe de auditoría y los arreglos en código una vez pagados?",
+      "a": "Los informes son tuyos una vez pagados. El proveedor conserva sus propias herramientas, suites de prueba y conocimiento general."
+    },
+    {
+      "q": "¿Puedo cancelar la auditoría una vez iniciada?",
+      "a": "Cualquiera de las partes puede terminar el acuerdo por incumplimiento grave con aviso escrito, y el trabajo hecho se paga proporcionalmente. De lo contrario, el acuerdo termina con la última re-prueba incluida."
+    },
+    {
+      "q": "¿Por qué los precios de la auditoría se llaman precios de apertura y pueden cambiar?",
+      "a": "Son precios iniciales por validar con los primeros clientes, y cada proyecto se cotiza por escrito antes de empezar. El trabajo ya acordado conserva el precio de su contrato."
+    },
+    {
+      "q": "¿El contrato limita la responsabilidad del auditor?",
+      "a": "La plantilla del contrato limita la responsabilidad total a los honorarios pagados bajo el acuerdo y excluye los daños indirectos. Es una plantilla que conviene revisar con un abogado, así que lee la versión final que firmes."
+    },
+    {
+      "q": "¿Los resultados pueden cambiar cuando se actualiza el modelo o el prompt de mi chatbot?",
+      "a": "Sí. Una auditoría documenta lo probado en una fecha y versión concretas, así que un modelo, prompt, conjunto de documentos o herramienta nuevos puede traer un comportamiento distinto y quizá requiera una nueva prueba."
+    },
+    {
+      "q": "¿Qué contiene el informe ejecutivo para clientes empresariales?",
+      "a": "Dos páginas como máximo, para tu dirección y, si lo autorizas, para tu cliente empresarial: cifras de antes y después de riesgos confirmados, respuestas correctas, fidelidad, no lo sé y aviso de IA, más los hallazgos principales en términos de negocio."
+    }
+  ],
+  "/all-services/": [
+    {
+      "q": "I'm not sure which service my business needs. Where do I start?",
+      "a": "Browse the directory by problem, or book the 15-minute no-commitment call, or email jeremy@jeiperdservices.com describing your case. Each service has its own page with price, scope and how to hire."
+    },
+    {
+      "q": "What is the difference between the services and the case studies on the all-services page?",
+      "a": "Services are what you can hire, each with its own page, price and scope. Case studies and open tools are public demos and open-source code that back each service; they use demo or fictional data."
+    },
+    {
+      "q": "Are the prices listed in the service directory final or just a starting point?",
+      "a": "They are starting points. Each project is quoted in writing before any work begins, so the final price depends on your case."
+    },
+    {
+      "q": "How do I pay for one of these services and who processes the payment?",
+      "a": "Online payments go through Creem, which acts as merchant of record and handles tax and invoices. When a service asks for a deposit, the balance is due on delivery."
+    },
+    {
+      "q": "Can I hire more than one service, for example an accessibility audit and a website care plan together?",
+      "a": "Each service has its own page and price, and nothing in the directory forbids combining them. Mention it on the 15-minute call; the written proposal sets the scope and price of everything you hire."
+    },
+    {
+      "q": "Which of these services let me try something for free before paying?",
+      "a": "Several offer a free first step: a DMARC domain check, a free accessibility check, a free cookie and tag check, a CRA applicability check, plus free samples of Spanish dubbing, audio description, PDF remediation and a podcast episode."
+    },
+    {
+      "q": "Which services are sold at a fixed price instead of by the hour?",
+      "a": "The LLM security audit is fixed price (Basic $1,500, Standard $3,000, Complete $5,000), the AI pilot rescue starts with a fixed US$750 diagnostic, and the CRA setup is fixed price. Each is still quoted in writing first."
+    },
+    {
+      "q": "Which services are billed monthly and which are one-time projects?",
+      "a": "Monthly: the website care plan from US$79, the podcast-to-video plan from US$700, the security retainer, and the WhatsApp receptionist (US$199 on top of setup). Projects like the DMARC rollout or an audit are staged or fixed-scope."
+    },
+    {
+      "q": "What is the cheapest way to start working with Jeiperd Solutions?",
+      "a": "Among listed prices, security questionnaire answers start at US$300 and the website care plan at US$79 a month. Free first steps also exist, such as the DMARC domain check or the cookie scan."
+    },
+    {
+      "q": "Someone is sending emails pretending to be my company. Which service do I need?",
+      "a": "DMARC setup to p=reject. Every legitimate sender is found and fixed first, then the policy is tightened in stages with a rollback at each step. It starts from $400 and takes 2 to 6 weeks."
+    },
+    {
+      "q": "What is the difference between the DMARC setup and the monthly IT security retainer?",
+      "a": "DMARC is one focused project to stop spoofing of your domain. The retainer is monthly security for firms of 5 to 50 people: MFA, tested backups, DMARC, Microsoft 365 or Google reviews and an incident plan."
+    },
+    {
+      "q": "I run an online store and I'm worried about accessibility lawsuits. Which service fits?",
+      "a": "The WCAG 2.2 AA audit for Shopify, WooCommerce and WordPress stores: manual and automated testing, code fixes and monitoring, from $1,500. It does not use overlays, and nobody can promise legal results."
+    },
+    {
+      "q": "What is the difference between the accessibility audit and the website care plan?",
+      "a": "The audit finds and fixes the barriers you have now, in 1 to 3 weeks. The care plan, from US$79 a month, adds backups with tested restores, staging updates and automatic accessibility scans so problems do not creep back."
+    },
+    {
+      "q": "My company has a chatbot. Should I choose the LLM security audit or the AI pilot rescue?",
+      "a": "Choose the audit to test a chatbot or RAG app for leaks and wrong answers against the OWASP LLM Top 10. Choose the rescue if an AI pilot worked in the demo but fails in production; it starts with a US$750 diagnostic."
+    },
+    {
+      "q": "How do the EU AI Act Article 50 kit and the LLM security audit differ for my chatbot?",
+      "a": "The kit is an open-source (MIT) layer that adds an AI notice before the first message, a hash-chained audit log and PII masking. The audit tests your chatbot's security and accuracy. Neither is legal advice."
+    },
+    {
+      "q": "I'm a contractor and miss calls while I'm on a job. What service helps with that?",
+      "a": "The WhatsApp and SMS receptionist for contractors: it texts back missed calls, answers from your price list, books visits and escalates emergencies to a person, in English and Spanish. From US$600 setup plus US$199 a month."
+    },
+    {
+      "q": "What is the difference between the email triage service and the Zapier to n8n migration?",
+      "a": "Email triage sorts Gmail or Microsoft 365 with an approval queue before anything is sent. The migration moves your Zapier or Make automations to a self-hosted n8n on a hardened server. Both are on the email automation page."
+    },
+    {
+      "q": "My site shows a cookie banner but I'm not sure my ads pixels respect it. Where do I start?",
+      "a": "Start with the free check of whether Meta, Google or TikTok pixels fire before visitors choose. If they do, the Consent Mode v2 and cookie banner fix covers Google Tag Manager and your CMP, from US$600. It is not legal advice."
+    },
+    {
+      "q": "Cyber insurance evidence or security questionnaire answers: which one do I need?",
+      "a": "Cyber insurance evidence (from US$600) answers your insurer using read-only checks of MFA, admins and forwarding in Microsoft 365. Security questionnaire answers (from US$300) respond to customer vendor questionnaires from your own policies."
+    },
+    {
+      "q": "What is the difference between the security questionnaire service for startups and the SOC 2 readiness service?",
+      "a": "Questionnaire answers are for B2B startups without SOC 2, drafted from your policies and back in 48 to 72 hours. SOC 2 readiness on AWS is for small CPA firms and vCISO consultancies, done under their brand and billed by the hour."
+    },
+    {
+      "q": "I run a small MSP. Which of these services could I use for my clients?",
+      "a": "The white-label technician (from $40 an hour, reports under your brand), and attack surface monitoring with white-label reports, which is shown as a demo panel. DMARC rollouts for your clients are part of the technician service."
+    },
+    {
+      "q": "I work for an accessibility or captioning vendor. Which white-label services are available?",
+      "a": "Spanish and English audio description under your brand (WebVTT, mixed track and script, from US$8 a minute), and white-label accessible PDF remediation for agencies serving US local governments, with a free 3-PDF sample."
+    },
+    {
+      "q": "Which services can I get in Spanish, or for Spanish-speaking customers?",
+      "a": "English-to-Spanish dubbing for YouTube and courses, Spanish audio description, bilingual EN/ES websites for law offices and contractors, bilingual podcast shorts, and bilingual receptionist replies. The directory itself exists in Spanish and English."
+    },
+    {
+      "q": "Do you work remotely and which time zone do you cover?",
+      "a": "The technician service is remote and works in English and Spanish on UTC-4, which overlaps US East business hours. Other services are described as remote projects on their own pages."
+    },
+    {
+      "q": "Do I have to speak Spanish, or can I work with you entirely in English?",
+      "a": "No. The directory is published in English and Spanish, and services like the technician work in both languages. Say which language you prefer on the first call."
+    },
+    {
+      "q": "The hurricane alerts service is listed. Can I buy it for my resort right now?",
+      "a": "Not yet. The page says it is not for sale: five interviews with Dominican resorts, free-trade zones and logistics firms will decide whether staff alerts get built. You can talk for 25 minutes to take part."
+    },
+    {
+      "q": "Are the case studies real clients, or demos with made-up data?",
+      "a": "They are demos and case studies built with demo or fictional data, such as the law-firm DMARC case or the 150-email triage demo. They show how the work is done and are not presented as client results."
+    },
+    {
+      "q": "Which of the tools are open source and can I use the code myself?",
+      "a": "The directory marks three as open source: the EU AI Act Article 50 kit (MIT), the Factur-X and XRechnung Python API, and the CRA kit. Check each repository's license before using the code."
+    },
+    {
+      "q": "Can I try a demo of a service before I hire anyone?",
+      "a": "Yes. The case studies and open tools section links to public demos, such as the audit tool before and after, the approval console or the demo shop. They run on demo data, not on your business."
+    },
+    {
+      "q": "What happens on the 15-minute call and does it commit me to anything?",
+      "a": "It is a short call to talk about your case, with no commitment. After it, any work starts with a written proposal showing scope and price."
+    },
+    {
+      "q": "What happens after I decide to hire one of these services?",
+      "a": "You receive a written proposal with scope, timeline and price before any work starts. For security reviews the owner of each domain or system must authorize the work in writing."
+    },
+    {
+      "q": "What do I need to provide to get a project started?",
+      "a": "Accurate information about your business, the agreed access on time and, for security work, written authorization from the owner of each domain or system. Delays on those points move the timeline."
+    },
+    {
+      "q": "Who owns the work once I have paid for a service?",
+      "a": "Once paid in full, the deliverables made for you are yours. Jeiperd Solutions keeps its own tools, templates and methods, and open-source code keeps its license."
+    },
+    {
+      "q": "Can I cancel if I change my mind after paying for a project?",
+      "a": "Before work starts you get back what you paid minus payment processor fees. Once work has started, the work done up to that day is charged."
+    },
+    {
+      "q": "Will anyone test or scan my website or domain without my permission?",
+      "a": "No. Security and accessibility checks are done only with written authorization from the owner of the domain or system, and the technician's passive checks follow the same rule."
+    },
+    {
+      "q": "What happens to the documents and data I share during a project?",
+      "a": "They are used only for the agreed work, never published or kept in public repositories, and deleted 30 days after the work ends unless you ask otherwise in writing."
+    },
+    {
+      "q": "Can any of these services promise me better Google rankings, more sales or legal protection?",
+      "a": "No. No search rankings, revenue, error-free systems or compliance with any law are promised, and nothing on the site is legal, tax or financial advice."
+    },
+    {
+      "q": "Is the cookie consent or accessibility work considered legal advice?",
+      "a": "No. The cookie checker states it is not legal advice, and accessibility audits document findings at a point in time. Ask a lawyer about your legal obligations."
+    },
+    {
+      "q": "My company has about 12 employees. Which service is built for a firm that size?",
+      "a": "The monthly IT security retainer is for US firms of 5 to 50 people: MFA, tested backups, DMARC, Microsoft 365 or Google reviews and an incident plan. Book a 15-minute call to confirm it fits."
+    },
+    {
+      "q": "I run a law office. Which services on the list are relevant to me?",
+      "a": "Bilingual EN/ES websites for law offices (US$600 to 1,200 setup, private by default, with bar advertising notices), DMARC to p=reject, and cyber insurance evidence if you use Microsoft 365. The advertising checklist is not legal advice."
+    },
+    {
+      "q": "I'm a contractor with no website. Is there a service that covers my website and my calls?",
+      "a": "Yes, two: a bilingual accessible EN/ES website for contractors (US$600 to 1,200 setup) and the WhatsApp and SMS receptionist for missed calls and bookings. They are separate pages with separate prices."
+    },
+    {
+      "q": "I have a Shopify or WooCommerce store. Which three services should I look at first?",
+      "a": "The WCAG accessibility audit for Shopify, WooCommerce and WordPress stores, the cookie consent check for Google, Meta and TikTok pixels, and the website care plan to keep the site accessible after changes."
+    },
+    {
+      "q": "I'm a freight forwarder with document errors before customs. What service is there?",
+      "a": "The pre-clearance document audit: invoice, packing list, B/L and USMCA paperwork are cross-checked before your broker files, in English or Spanish. The pilot lasts 30 days and starts from US$1,500."
+    },
+    {
+      "q": "I make courses or YouTube videos in English. Which service reaches Spanish speakers?",
+      "a": "English-to-Spanish AI dubbing with every line reviewed by a native speaker using your glossary, plus a YouTube-ready multi-language audio track and subtitles. A free sample is offered."
+    },
+    {
+      "q": "For e-invoicing, should I choose the XRechnung and Factur-X integration or the open-source API?",
+      "a": "The integration service connects Stripe, WooCommerce, your ERP or your own code and issues invoices checked with EN 16931 rules. The open-source Python API lets your team generate, validate and convert Factur-X, ZUGFeRD and XRechnung itself."
+    },
+    {
+      "q": "I make software or IoT products for the EU. Is there a service for the Cyber Resilience Act?",
+      "a": "Yes: the CRA readiness kit includes a free applicability check, a US$199 to 499 kit and fixed-price setup. There is also an open-source CRA kit with signed SBOMs, vulnerability scans, VEX and report drafts. Not legal advice."
+    },
+    {
+      "q": "I host a B2B podcast. What does the podcast to video service deliver each month?",
+      "a": "A monthly plan from US$700 with a full video of the episode, human-reviewed shorts and Spanish versions. You can ask for a free sample episode first."
+    },
+    {
+      "q": "What does the AI pilot rescue diagnostic cover and what comes after it?",
+      "a": "A fixed-price US$750 diagnostic of why the pilot worked in the demo but not in production. Hardening follows, with an evaluation set, human approval, traces and cost caps."
+    },
+    {
+      "q": "What is the WordPress care plan case study and how does it relate to the paid care plan?",
+      "a": "It is a demo WordPress in Docker that runs a monthly backup and restore test, staged updates with automatic rollback and a PDF report. It shows the method behind the care plan, which starts at US$79 a month."
+    },
+    {
+      "q": "Can the accessible PDF service work for a small business, or only for agencies?",
+      "a": "The listing is white-label PDF remediation for agencies serving US local governments, with tagged PDF/UA-1 checked with veraPDF in English and Spanish. A free 3-PDF sample is offered; ask on the call about other cases."
+    }
+  ],
+  "/es/todos-los-servicios/": [
+    {
+      "q": "No sé qué servicio necesita mi negocio. ¿Por dónde empiezo?",
+      "a": "Mira el directorio por problema, agenda la llamada de 15 minutos sin compromiso o escribe a jeremy@jeiperdservices.com contando tu caso. Cada servicio tiene su página con precio, alcance y cómo contratarlo."
+    },
+    {
+      "q": "¿Qué diferencia hay entre los servicios y los casos del directorio de servicios?",
+      "a": "Los servicios son lo que puedes contratar, cada uno con su página, precio y alcance. Los casos y herramientas abiertas son demos públicas y código abierto que respaldan cada servicio, con datos demo o ficticios."
+    },
+    {
+      "q": "¿Los precios del directorio de servicios son finales o solo de partida?",
+      "a": "Son precios de partida. Cada proyecto se cotiza por escrito antes de empezar, así que el precio final depende de tu caso."
+    },
+    {
+      "q": "¿Cómo pago uno de estos servicios y quién procesa el pago?",
+      "a": "Los pagos en línea pasan por Creem, que actúa como comerciante registrado y gestiona impuestos y facturas. Si el servicio pide anticipo, el saldo se paga al entregar."
+    },
+    {
+      "q": "¿Puedo contratar más de un servicio, por ejemplo una auditoría de accesibilidad y un plan de mantenimiento web a la vez?",
+      "a": "Cada servicio tiene su página y precio, y el directorio no prohíbe combinarlos. Coméntalo en la llamada de 15 minutos; la propuesta escrita fija alcance y precio de todo lo que contrates."
+    },
+    {
+      "q": "¿Cuáles de estos servicios me dejan probar algo gratis antes de pagar?",
+      "a": "Varios ofrecen un primer paso gratis: revisión del dominio DMARC, revisión de accesibilidad, revisión de cookies y etiquetas, comprobación de aplicabilidad del CRA y muestras de doblaje, audiodescripción, PDF accesibles y un episodio de podcast."
+    },
+    {
+      "q": "¿Qué servicios se venden a precio fijo y no por hora?",
+      "a": "La auditoría de seguridad LLM es a precio fijo (Básico $1.500, Estándar $3.000, Completo $5.000), el rescate de pilotos de IA empieza con un diagnóstico fijo de US$750 y la implantación del CRA es a precio fijo. Todo se cotiza antes por escrito."
+    },
+    {
+      "q": "¿Qué servicios se cobran cada mes y cuáles son proyectos únicos?",
+      "a": "Mensuales: el plan de mantenimiento web desde US$79, el plan de podcast a video desde US$700, la seguridad informática mensual y la recepcionista de WhatsApp (US$199 además del montaje). DMARC o una auditoría son proyectos por etapas o de alcance cerrado."
+    },
+    {
+      "q": "¿Cuál es la forma más barata de empezar a trabajar con Jeiperd Solutions?",
+      "a": "Entre los precios publicados, las respuestas a cuestionarios de seguridad parten de US$300 y el plan de mantenimiento web de US$79 al mes. También hay primeros pasos gratis, como la revisión del dominio DMARC o el escaneo de cookies."
+    },
+    {
+      "q": "Alguien envía correos haciéndose pasar por mi empresa. ¿Qué servicio necesito?",
+      "a": "La configuración DMARC hasta p=reject. Primero se encuentran y corrigen todos los remitentes legítimos y luego se endurece la política por etapas, con vuelta atrás en cada paso. Parte de $400 y tarda de 2 a 6 semanas."
+    },
+    {
+      "q": "¿Qué diferencia hay entre la configuración DMARC y la seguridad informática mensual?",
+      "a": "DMARC es un proyecto concreto para frenar la suplantación de tu dominio. La seguridad mensual es un servicio continuo para firmas de 5 a 50 personas: MFA, copias, DMARC, revisiones de Microsoft 365 o Google y plan de incidentes."
+    },
+    {
+      "q": "Tengo una tienda en línea y me preocupan las demandas de accesibilidad. ¿Qué servicio me conviene?",
+      "a": "La auditoría WCAG 2.2 AA para tiendas Shopify, WooCommerce y WordPress: pruebas manuales y automáticas, corrección de código y monitoreo, desde $1.500. No usa overlays y nadie puede prometer resultados legales."
+    },
+    {
+      "q": "¿Qué diferencia hay entre la auditoría de accesibilidad y el plan de mantenimiento web?",
+      "a": "La auditoría encuentra y corrige las barreras actuales, en 1 a 3 semanas. El plan de mantenimiento, desde US$79 al mes, suma copias con restauración probada, actualizaciones en staging y revisiones automáticas para que los problemas no vuelvan."
+    },
+    {
+      "q": "Mi empresa tiene un chatbot. ¿Elijo la auditoría de seguridad LLM o el rescate de pilotos de IA?",
+      "a": "Elige la auditoría para probar un chatbot o app RAG contra fugas y respuestas erróneas con el OWASP LLM Top 10. Elige el rescate si un piloto de IA funcionó en la demo pero falla en producción; empieza con un diagnóstico de US$750."
+    },
+    {
+      "q": "¿En qué se diferencian el kit del art. 50 del AI Act y la auditoría de seguridad LLM para mi chatbot?",
+      "a": "El kit es una capa de código abierto (MIT) que añade aviso de IA antes del primer mensaje, registro con hash y datos ocultos. La auditoría prueba la seguridad y exactitud de tu chatbot. Ninguno es asesoría legal."
+    },
+    {
+      "q": "Soy contratista y pierdo llamadas mientras estoy en una obra. ¿Qué servicio me ayuda?",
+      "a": "La recepcionista de WhatsApp y SMS para contratistas: responde llamadas perdidas por texto, contesta con tus precios, agenda visitas y pasa urgencias a una persona, en español e inglés. Desde US$600 de montaje más US$199 al mes."
+    },
+    {
+      "q": "¿Qué diferencia hay entre el triaje de correo y la migración de Zapier a n8n?",
+      "a": "El triaje ordena Gmail o Microsoft 365 con una cola de aprobación antes de enviar nada. La migración pasa tus automatizaciones de Zapier o Make a n8n autoalojado en un servidor endurecido. Ambos están en la página de automatización de correo."
+    },
+    {
+      "q": "Mi web muestra un banner de cookies pero no sé si los píxeles de anuncios lo respetan. ¿Por dónde empiezo?",
+      "a": "Empieza por la revisión gratis de si los píxeles de Meta, Google o TikTok se disparan antes de que el visitante elija. Si es así, la corrección de Consent Mode v2 y cookies cubre Google Tag Manager y tu CMP, desde US$600. No es asesoría legal."
+    },
+    {
+      "q": "¿Evidencias del seguro cibernético o respuestas a cuestionarios de seguridad: cuál necesito?",
+      "a": "Las evidencias del seguro cibernético (desde US$600) responden a tu aseguradora con revisiones de solo lectura de MFA, administradores y reenvíos en Microsoft 365. Los cuestionarios de seguridad (desde US$300) responden a clientes con tus propias políticas."
+    },
+    {
+      "q": "¿Qué diferencia hay entre el servicio de cuestionarios para startups y el de preparación SOC 2?",
+      "a": "Los cuestionarios son para startups B2B sin SOC 2, redactados desde tus políticas y listos en 48 a 72 horas. La preparación SOC 2 en AWS es para firmas CPA y consultoras vCISO pequeñas, con su marca y facturada por horas."
+    },
+    {
+      "q": "Tengo un MSP pequeño. ¿Cuáles de estos servicios podría usar con mis clientes?",
+      "a": "El técnico de marca blanca (desde $40 por hora, informes con tu marca) y el monitoreo de superficie de ataque con informes de marca blanca, que se muestra como panel demo. Los despliegues DMARC para tus clientes van dentro del servicio de técnico."
+    },
+    {
+      "q": "Trabajo en una empresa de accesibilidad o subtítulos. ¿Qué servicios de marca blanca hay?",
+      "a": "Audiodescripción en español e inglés con tu marca (WebVTT, pista mezclada y guion, desde US$8 el minuto) y remediación de PDF accesibles en marca blanca para agencias con gobiernos locales de EE. UU., con muestra gratis de 3 PDF."
+    },
+    {
+      "q": "¿Qué servicios puedo obtener en español o para clientes que hablan español?",
+      "a": "Doblaje de inglés a español para YouTube y cursos, audiodescripción en español, webs bilingües EN/ES para despachos y contratistas, shorts bilingües de podcast y respuestas bilingües de la recepcionista. El directorio existe en español e inglés."
+    },
+    {
+      "q": "¿Trabajas en remoto y qué zona horaria cubres?",
+      "a": "El servicio de técnico es remoto y trabaja en inglés y español en UTC-4, que coincide con el horario de oficina del este de EE. UU. Los demás servicios se describen como proyectos remotos en sus propias páginas."
+    },
+    {
+      "q": "¿Tengo que hablar inglés, o puedo trabajar contigo totalmente en español?",
+      "a": "No. El directorio está publicado en español e inglés y servicios como el de técnico trabajan en ambos idiomas. Indica tu idioma preferido en la primera llamada."
+    },
+    {
+      "q": "El servicio de avisos de huracán aparece en la lista. ¿Puedo comprarlo ya para mi resort?",
+      "a": "Todavía no. La página dice que no se vende: cinco entrevistas con resorts, zonas francas y empresas de logística decidirán si se construyen los avisos al personal. Puedes conversar para participar."
+    },
+    {
+      "q": "¿Los casos son clientes reales o demos con datos inventados?",
+      "a": "Son demos y casos con datos demo o ficticios, como el caso DMARC de un bufete o la demo de triaje de 150 correos. Muestran cómo se trabaja y no se presentan como resultados de clientes."
+    },
+    {
+      "q": "¿Cuáles de las herramientas son de código abierto y puedo usar el código yo mismo?",
+      "a": "El directorio marca tres como abiertas: el kit del art. 50 del AI Act (MIT), la API en Python de Factur-X y XRechnung y el kit CRA. Revisa la licencia de cada repositorio antes de usar el código."
+    },
+    {
+      "q": "¿Puedo probar una demo de un servicio antes de contratar a alguien?",
+      "a": "Sí. La sección de casos y herramientas abiertas enlaza demos públicas, como el antes y después del auditor, la consola de aprobación o la tienda demo. Usan datos de demostración, no los de tu negocio."
+    },
+    {
+      "q": "¿Qué pasa en la llamada de 15 minutos y me compromete a algo?",
+      "a": "Es una llamada corta para hablar de tu caso, sin compromiso. Después, cualquier trabajo empieza con una propuesta escrita con alcance y precio."
+    },
+    {
+      "q": "¿Qué pasa después de que decido contratar uno de estos servicios?",
+      "a": "Recibes una propuesta escrita con alcance, plazo y precio antes de empezar. En las revisiones de seguridad, el dueño de cada dominio o sistema debe autorizar el trabajo por escrito."
+    },
+    {
+      "q": "¿Qué tengo que aportar para que arranque un proyecto?",
+      "a": "Información veraz de tu negocio, los accesos acordados a tiempo y, en trabajos de seguridad, autorización escrita del dueño de cada dominio o sistema. Si esto se retrasa, se mueve el plazo."
+    },
+    {
+      "q": "¿De quién es el trabajo cuando ya pagué un servicio?",
+      "a": "Una vez pagado por completo, los entregables hechos para ti son tuyos. Jeiperd Solutions conserva sus herramientas, plantillas y métodos, y el código abierto mantiene su licencia."
+    },
+    {
+      "q": "¿Puedo cancelar si cambio de opinión después de pagar un proyecto?",
+      "a": "Antes de empezar el trabajo recuperas lo pagado menos las comisiones del procesador de pagos. Una vez iniciado, se cobra el trabajo hecho hasta ese día."
+    },
+    {
+      "q": "¿Alguien va a revisar o escanear mi web o dominio sin mi permiso?",
+      "a": "No. Las revisiones de seguridad y accesibilidad se hacen solo con autorización escrita del dueño del dominio o sistema, y las revisiones pasivas del técnico siguen la misma regla."
+    },
+    {
+      "q": "¿Qué pasa con los documentos y datos que comparto durante un proyecto?",
+      "a": "Se usan solo para el trabajo acordado, nunca se publican ni se guardan en repositorios públicos, y se borran 30 días después de terminar salvo que pidas otra cosa por escrito."
+    },
+    {
+      "q": "¿Alguno de estos servicios me puede prometer mejor posición en Google, más ventas o protección legal?",
+      "a": "No. No se prometen posiciones en buscadores, ingresos, sistemas sin errores ni cumplimiento de ninguna ley, y nada en el sitio es asesoría legal, fiscal o financiera."
+    },
+    {
+      "q": "¿El trabajo de consentimiento de cookies o de accesibilidad cuenta como asesoría legal?",
+      "a": "No. El verificador de cookies indica que no es asesoría legal y las auditorías de accesibilidad documentan hallazgos en un momento dado. Consulta con un abogado sobre tus obligaciones legales."
+    },
+    {
+      "q": "Mi empresa tiene unos 12 empleados. ¿Qué servicio está pensado para ese tamaño?",
+      "a": "La seguridad informática mensual es para firmas de EE. UU. de 5 a 50 personas: MFA, copias, DMARC, revisiones de Microsoft 365 o Google y plan de incidentes. Agenda 15 minutos para confirmar que encaja."
+    },
+    {
+      "q": "Tengo un despacho de abogados. ¿Qué servicios de la lista me interesan?",
+      "a": "Webs bilingües EN/ES para despachos (montaje de US$600 a 1.200, privadas por defecto, con avisos del colegio), DMARC hasta p=reject y evidencias del seguro cibernético si usas Microsoft 365. La lista de publicidad no es asesoría legal."
+    },
+    {
+      "q": "Soy contratista y no tengo web. ¿Hay un servicio que cubra mi web y mis llamadas?",
+      "a": "Sí, dos: una web bilingüe EN/ES accesible para contratistas (montaje de US$600 a 1.200) y la recepcionista de WhatsApp y SMS para llamadas perdidas y citas. Son páginas separadas con precios separados."
+    },
+    {
+      "q": "Tengo una tienda Shopify o WooCommerce. ¿Qué tres servicios debo mirar primero?",
+      "a": "La auditoría de accesibilidad WCAG para tiendas Shopify, WooCommerce y WordPress, la revisión de consentimiento de cookies para píxeles de Google, Meta y TikTok, y el plan de mantenimiento web para conservar la accesibilidad tras los cambios."
+    },
+    {
+      "q": "Soy agente de carga y tengo errores en documentos antes de la aduana. ¿Qué servicio hay?",
+      "a": "La auditoría pre-despacho de documentos: factura, lista de empaque, B/L y papeles del T-MEC se cruzan antes de que firme tu agente aduanal, en español o inglés. El piloto dura 30 días y parte de US$1.500."
+    },
+    {
+      "q": "Hago cursos o videos de YouTube en inglés. ¿Qué servicio llega a hispanohablantes?",
+      "a": "Doblaje de inglés a español con voz de IA, cada frase revisada por un hispanohablante nativo con tu glosario, más pista de audio para YouTube y subtítulos. Se ofrece una muestra gratis."
+    },
+    {
+      "q": "Para facturación electrónica, ¿elijo la integración XRechnung y Factur-X o la API abierta?",
+      "a": "La integración conecta Stripe, WooCommerce, tu ERP o tu código y emite facturas validadas con las reglas EN 16931. La API abierta en Python deja que tu equipo genere, valide y convierta Factur-X, ZUGFeRD y XRechnung por su cuenta."
+    },
+    {
+      "q": "Fabrico software o productos IoT para la UE. ¿Hay un servicio para el Reglamento de Ciberresiliencia?",
+      "a": "Sí: el kit de preparación CRA incluye una comprobación gratis de si te aplica, un kit de US$199 a 499 y la implantación a precio fijo. También hay un kit CRA abierto con SBOM firmados, escaneos, VEX y borradores de reporte. No es asesoría legal."
+    },
+    {
+      "q": "Tengo un podcast B2B. ¿Qué entrega cada mes el servicio de podcast a video?",
+      "a": "Un plan mensual desde US$700 con el video del episodio completo, shorts revisados por una persona y versiones en español. Puedes pedir primero un episodio de muestra gratis."
+    },
+    {
+      "q": "¿Qué cubre el diagnóstico del rescate de pilotos de IA y qué viene después?",
+      "a": "Un diagnóstico de US$750 a precio fijo para entender por qué el piloto funcionó en la demo pero no en producción. Después viene el endurecimiento, con evaluación, aprobación humana, trazas y límites de costo."
+    },
+    {
+      "q": "¿Qué es el caso de mantenimiento de WordPress y qué relación tiene con el plan de pago?",
+      "a": "Es un WordPress demo en Docker que ejecuta cada mes una copia con prueba de restauración, actualizaciones con vuelta atrás automática e informe PDF. Muestra el método del plan de mantenimiento, que parte de US$79 al mes."
+    },
+    {
+      "q": "¿El servicio de PDF accesibles sirve para una empresa pequeña o solo para agencias?",
+      "a": "El servicio es remediación de PDF en marca blanca para agencias con gobiernos locales de EE. UU., con PDF/UA-1 etiquetado y validado con veraPDF en inglés y español. Hay muestra gratis de 3 PDF; consulta otros casos en la llamada."
+    }
   ]
 }

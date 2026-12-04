@@ -9,6 +9,7 @@
 - [Website care plan: accessibility and security, every month](https://jeiperd-servicios.vercel.app/care-plan/): Your site keeps changing; this keeps it accessible and safe after every change. From $150.
 - [Bilingual websites for law offices and contractors](https://jeiperd-servicios.vercel.app/shielded-website/): For immigration and injury attorneys and contractors serving Spanish-speaking clients in the US. From $600.
 - [Email triage with human approval, and Zapier → n8n migration](https://jeiperd-servicios.vercel.app/email-automation/): Your inbox sorted every morning with drafts ready; nothing is sent without you. Or move your Zaps to your own server. From $500.
+- [LLM security audit at a fixed price, for chatbots and RAG apps](https://jeiperd-servicios.vercel.app/llm-security-audit/): Can someone talk your AI assistant into leaking data, and does it answer customers correctly? Tested in staging, in English and Spanish, with code fixes. From $1500.
 
 ## Servicios (español)
 - [Configurar DMARC a p=reject sin perder correo legítimo](https://jeiperd-servicios.vercel.app/es/dmarc/): Que nadie más pueda enviar correo en tu nombre. Primero se encuentra y corrige a cada remitente legítimo.
@@ -17,6 +18,7 @@
 - [Plan de cuidado web: accesibilidad y seguridad cada mes](https://jeiperd-servicios.vercel.app/es/plan-de-cuidado/): Tu web cambia todo el tiempo; esto la mantiene accesible y segura después de cada cambio.
 - [Web bilingüe para despachos de abogados y contratistas](https://jeiperd-servicios.vercel.app/es/web-blindada/): Para abogados de inmigración y lesiones y contratistas que atienden a clientes en español en EE. UU.
 - [Triaje de correo con aprobación humana y migración de Zapier a n8n](https://jeiperd-servicios.vercel.app/es/automatizacion-de-correo/): Tu bandeja ordenada cada mañana con borradores listos; nada sale sin ti. O pasa tus Zaps a tu propio servidor.
+- [Auditoría de seguridad LLM a precio fijo para chatbots y apps RAG](https://jeiperd-servicios.vercel.app/es/auditoria-seguridad-llm/): ¿Se puede convencer a tu asistente de IA de filtrar datos? ¿Responde bien a tus clientes? Pruebas en staging, en español e inglés, con arreglos en código.
 
 ## Public demos
 - https://pp02-dmarc-lab.vercel.app
@@ -25,3 +27,4 @@
 - https://pp01-wcag-auditor.vercel.app/informe/despues/en.html
 - https://pp20-web-blindada.vercel.app/demo/ceiba/
 - https://pp16-triaje-correo.vercel.app/demo/
+- https://pp03-auditoria-llm.vercel.app

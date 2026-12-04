@@ -62,5 +62,13 @@
   "/es/todos-los-servicios/": {
     "title": "Todos los servicios y casos para pymes | Jeiperd",
     "description": "Todos los servicios y casos públicos de Jeiperd Solutions: seguridad, accesibilidad, automatización e IA, cada uno con su propia página. Agenda 15 min."
+  },
+  "/llm-security-audit/": {
+    "title": "Fixed-price LLM security audit for chatbots | Jeiperd",
+    "description": "OWASP Top 10 for LLM Applications 2025 tests in staging, in English and Spanish, with code fixes. Fixed price from $1,500. Book 15 minutes."
+  },
+  "/es/auditoria-seguridad-llm/": {
+    "title": "Auditoría de seguridad LLM a precio fijo | Jeiperd",
+    "description": "Pruebas del OWASP Top 10 para LLM 2025 en staging, en español e inglés, con arreglos en código. Precio fijo desde $1.500. Agenda 15 minutos."
   }
 }

@@ -10,7 +10,7 @@ updated: "2026-12-04"
 
 For immigration and injury attorneys and contractors serving Spanish-speaking clients in the US.
 
-[See the live demo](https://pp20-web-blindada.vercel.app/demo/ceiba/)[Source code](https://github.com/lopezyjeremy321-gif/pp20-web-blindada)
+[See the live demo](https://pp20-web-blindada.vercel.app/demo/ceiba/)[Source code](https://github.com/lopezyjeremy321-gif/pp20-web-blindada)[Full service page, with case studies and FAQ](https://n18-web-blindada-abogados.vercel.app/)
 
 $600
 
