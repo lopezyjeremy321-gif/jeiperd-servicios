@@ -1,34 +1,810 @@
 {
   "/": [
-    {"q": "How much does it cost to stop people from sending spoofed email in my company's name?", "a": "DMARC to p=reject starts at $400 plus $49 per month, and every legitimate sender is found and fixed first so your real email keeps arriving. Each project is quoted in writing before any work."},
-    {"q": "What does an accessibility audit and fix for a small online store start at?", "a": "From $1,500 plus $150 per month, to find the barriers that lock customers out, fix them in code and keep them from coming back. You get documented findings, fixes and retests."},
-    {"q": "Can a small IT provider hire you as a white-label technician, and at what hourly rate?", "a": "Yes, from $40 per hour, under your brand, for L1/L2 support, DMARC and monthly external-risk reports for your client base."},
-    {"q": "How much is a monthly care plan to keep my website accessible and secure after changes?", "a": "The website care plan starts at $150 plus $79 per month and keeps your site accessible and safe after every change."},
-    {"q": "Will an AI email triage service reply to my clients without my approval?", "a": "No. Your inbox is sorted every morning with drafts ready, and nothing is sent without you. Email triage and Zapier to n8n migration start at $500 plus $150 per month."},
-    {"q": "Can a US business on Eastern time work with you in English?", "a": "Yes. I work in native Spanish and working English from UTC-4, which overlaps US East business hours."}
+    {
+      "q": "How much does it cost to stop people from sending spoofed email in my company's name?",
+      "a": "DMARC to p=reject starts at $400 plus $49 per month, and every legitimate sender is found and fixed first so your real email keeps arriving. Each project is quoted in writing before any work."
+    },
+    {
+      "q": "What does an accessibility audit and fix for a small online store start at?",
+      "a": "From $1,500 plus $150 per month, to find the barriers that lock customers out, fix them in code and keep them from coming back. You get documented findings, fixes and retests."
+    },
+    {
+      "q": "Can a small IT provider hire you as a white-label technician, and at what hourly rate?",
+      "a": "Yes, from $40 per hour, under your brand, for L1/L2 support, DMARC and monthly external-risk reports for your client base."
+    },
+    {
+      "q": "How much is a monthly care plan to keep my website accessible and secure after changes?",
+      "a": "The website care plan starts at $150 plus $79 per month and keeps your site accessible and safe after every change."
+    },
+    {
+      "q": "Will an AI email triage service reply to my clients without my approval?",
+      "a": "No. Your inbox is sorted every morning with drafts ready, and nothing is sent without you. Email triage and Zapier to n8n migration start at $500 plus $150 per month."
+    },
+    {
+      "q": "Can a US business on Eastern time work with you in English?",
+      "a": "Yes. I work in native Spanish and working English from UTC-4, which overlaps US East business hours."
+    },
+    {
+      "q": "What kinds of businesses does Jeiperd Solutions work with?",
+      "a": "Small businesses: online stores, law offices, contractors and small IT providers (MSPs), in English and Spanish. The work covers email security, web accessibility, website care and AI automation with human approval."
+    },
+    {
+      "q": "Who is behind Jeiperd Solutions and where is the business based?",
+      "a": "Jeremy López, an independent technician in Santo Domingo, Dominican Republic, working on his own since 2023. Before that he was a technical specialist at Jetragua from 2022 to 2023."
+    },
+    {
+      "q": "What technologies do you work with on client projects?",
+      "a": "Python, Node.js, Linux, Docker and AWS. Every project on the site has a public demo and its source code, so you can see the work before hiring."
+    },
+    {
+      "q": "How long does it take to move a company domain to DMARC p=reject?",
+      "a": "Usually 2 to 6 weeks, staged on purpose. The first 1 to 2 weeks are spent reading reports, then senders are fixed, and the policy only tightens when the data says it is safe."
+    },
+    {
+      "q": "Who actually applies the DNS changes during a DMARC project?",
+      "a": "You or your IT provider apply the records I give you, or you grant a limited DNS role that you can revoke at any time. No DNS password is needed."
+    },
+    {
+      "q": "What is the difference between DMARC p=none, p=quarantine and p=reject?",
+      "a": "p=none only collects reports, p=quarantine asks receivers to send failing mail to spam, and p=reject asks them to refuse it. Only quarantine and reject actually stop spoofed mail from reaching inboxes."
+    },
+    {
+      "q": "Why are Google and Yahoo asking businesses for SPF, DKIM and DMARC now?",
+      "a": "Since 2024 they require all three from bulk senders. A domain left at p=none still passes that bar for reports but can be spoofed for fake invoices."
+    },
+    {
+      "q": "Is DMARC enough to stop every phishing email that mentions my company?",
+      "a": "No. DMARC blocks mail that forges your exact domain, but it cannot stop lookalike domains or display-name tricks, so staff awareness still matters."
+    },
+    {
+      "q": "What happens after my domain reaches p=reject?",
+      "a": "Optional monthly monitoring reports new senders, spoofing attempts and the alignment rate, so a new tool that starts sending as you is caught before its mail is rejected."
+    },
+    {
+      "q": "How long does an accessibility audit and fix take for a small online store?",
+      "a": "1 to 3 weeks. Templates are scoped, audited with tools, keyboard and screen readers, then fixed and retested with a dated report."
+    },
+    {
+      "q": "Which parts of my online store are tested in an accessibility audit?",
+      "a": "The templates that matter most, such as home, product, cart and checkout, plus their states like open menus, the cart drawer and form errors."
+    },
+    {
+      "q": "Can anyone honestly promise my store is fully ADA compliant after an audit?",
+      "a": "No. An honest audit documents conformance findings at a point in time, then fixes and a retest, which is real evidence of good faith. This is not legal advice."
+    },
+    {
+      "q": "Does an accessibility widget or overlay fix my website's code?",
+      "a": "No. Overlays do not fix the underlying code, and the FTC fined one overlay provider $1M in 2025 over claims about what it did. The barriers have to be fixed in the site itself."
+    },
+    {
+      "q": "Is the accessibility audit report available in Spanish?",
+      "a": "Yes. The report comes in English and Spanish, and each issue has a screenshot, its WCAG criterion and the code fix."
+    },
+    {
+      "q": "Do you apply the accessibility fixes or only report them?",
+      "a": "Both options work: fixes are applied directly or handed to your developer, and then everything is retested with a dated report."
+    },
+    {
+      "q": "How fast can a small MSP start using you as an extra technician?",
+      "a": "Within a week. It starts with a 15-minute call about your stack and ticket flow, followed by a trial of 5 hours or 3 client reports."
+    },
+    {
+      "q": "Is there a block of hours or a monthly retainer for IT providers?",
+      "a": "Yes. Hourly work starts at $40, a 20-hour block is $750, and a monthly retainer starts at $1,500."
+    },
+    {
+      "q": "Will my MSP clients see your name on reports or emails?",
+      "a": "No. Reports and emails go out under your brand, with your logo on the monthly external-risk reports."
+    },
+    {
+      "q": "What does a passive external-risk report check without scanning aggressively?",
+      "a": "Public certificate logs, DNS and one visit per site, and only with the domain owner's written authorization. The demo flags forgotten subdomains, known exploited flaws, expiring TLS and weak DMARC."
+    },
+    {
+      "q": "What is included in the monthly website care plan?",
+      "a": "A monthly accessibility regression scan with a short report, a passive security check of certificates, security headers, DMARC and dangling DNS, an uptime alert, small fixes and a plain-language summary in English or Spanish."
+    },
+    {
+      "q": "How quickly does the website care plan start working?",
+      "a": "It is live in about 3 days. Setup is a baseline audit plus monitoring, and after that you get a monthly report and fixes."
+    },
+    {
+      "q": "Is the website care plan a long-term contract?",
+      "a": "No. It runs month to month with 30 days' notice to cancel, and months already started are not refunded."
+    },
+    {
+      "q": "Why does my website become inaccessible again after it was fixed?",
+      "a": "Sites drift: a new plugin, banner or page can bring old problems back. A monthly check catches them before a customer or an attacker does."
+    },
+    {
+      "q": "What does a bilingual website for a Hispanic law office or contractor include?",
+      "a": "A native Spanish and English site meeting WCAG 2.2 AA, a consent banner that honors Global Privacy Control, an intake form with human-approved replies, and an attorney advertising checklist. Setup starts at $600 plus $149 per month."
+    },
+    {
+      "q": "Does AI email triage work with Gmail and Microsoft 365?",
+      "a": "Yes. It connects to Gmail or Microsoft 365 with minimal permissions, sorts messages into categories, extracts details and drafts replies that cite your own answers."
+    },
+    {
+      "q": "How do you know the AI email triage is accurate before it goes live?",
+      "a": "Accuracy is measured on your own emails before go-live, and then it runs one week in parallel with your current process."
+    },
+    {
+      "q": "Is moving from Zapier to self-hosted n8n always cheaper?",
+      "a": "No. With a small Zapier bill it may not pay off, and the calculator in the demo shows the break-even honestly before you decide."
+    },
+    {
+      "q": "How much does a Zapier to n8n migration cost?",
+      "a": "Migrations range from $500 to $2,000 depending on the Zaps, and the maintenance plan runs $150 to $400 per month. Each project is quoted in writing."
+    },
+    {
+      "q": "How long does it take to set up email triage or an n8n migration?",
+      "a": "Email triage takes 1 to 2 weeks, and an n8n migration takes 2 to 3 weeks, including a week running in parallel."
+    },
+    {
+      "q": "Where does n8n run after a migration, and is it backed up?",
+      "a": "On your own hardened server with encrypted backups, so your automations stop depending on a third-party plan."
+    },
+    {
+      "q": "Can I try a demo of each service before I hire you?",
+      "a": "Yes. Each service links to a public demo and its source code. Demos use fictitious data and are not client work."
+    },
+    {
+      "q": "What do the numbers on the homepage, like 40 of 40 barriers, actually measure?",
+      "a": "They come from public demos with seeded problems: 40 of 40 barriers found by the audit tool, 0 emails sent without approval in the triage demo and 15 of 15 risks found by the passive monitor."
+    },
+    {
+      "q": "How do I start a project with Jeiperd Solutions?",
+      "a": "Book a 15-minute call with no commitment, or write to jeremy@jeiperdservices.com describing your case."
+    },
+    {
+      "q": "Are the prices on the site fixed or just a starting point?",
+      "a": "They are starting prices in US dollars. Before any work you get a written proposal with scope, timeline and price, and if the page and the proposal differ, the proposal wins."
+    },
+    {
+      "q": "How do I pay for a service, and who processes the payment?",
+      "a": "Online payments are processed by Creem as merchant of record, which handles tax and invoices. When a service asks for a deposit, the balance is due on delivery."
+    },
+    {
+      "q": "What happens if I cancel a project before or after work starts?",
+      "a": "Before work starts you get back what you paid minus payment processor fees. Once work has started, the work done up to that day is charged."
+    },
+    {
+      "q": "Who owns the deliverables once the project is paid?",
+      "a": "Once paid in full, the deliverables made for you are yours. Jeiperd Solutions keeps its own tools, templates and methods, and open-source code keeps its license."
+    },
+    {
+      "q": "What do you do with my company's documents and data after the project?",
+      "a": "They are used only for the agreed work, never published or kept in public repositories, and deleted 30 days after the work ends unless you ask otherwise in writing."
+    },
+    {
+      "q": "Do you promise Google rankings, more revenue or legal compliance?",
+      "a": "No. No search rankings, revenue, error-free systems or compliance with any law are promised, and nothing on the site is legal, tax or financial advice."
+    },
+    {
+      "q": "What do you need from my business to start working?",
+      "a": "Accurate information, the agreed access on time and, for security reviews, written authorization from the owner of each domain or system. Delays on those points move the timeline."
+    },
+    {
+      "q": "Do you ever test or scan a website without the owner's permission?",
+      "a": "No. Security and accessibility checks are done only with written authorization from the owner of the domain or system."
+    },
+    {
+      "q": "Do you offer more services than the six on the homepage?",
+      "a": "Yes. The all-services page lists more, such as an IT security retainer from $500 per month, an LLM app security audit from $1,500 and a Consent Mode v2 fix from $600."
+    },
+    {
+      "q": "Can you help me fix a cookie banner that fires Google or Meta pixels before consent?",
+      "a": "Yes. There is a free check of whether tags fire before visitors choose, and the Google Tag Manager, Consent Mode v2 and CMP fix starts at $600, fixed price. It is not legal advice."
+    },
+    {
+      "q": "Can you help answer a cyber insurance questionnaire for Microsoft 365 or Google?",
+      "a": "Yes. The evidence pack uses read-only checks of MFA, admins and forwarding, plus a restore test and an incident plan, from $600."
+    }
   ],
   "/es/": [
-    {"q": "¿Cuánto cuesta evitar que alguien envíe correos falsos en nombre de mi empresa?", "a": "DMARC a p=reject empieza en $400 más $49 al mes, y primero se encuentra y corrige a cada remitente legítimo para que tu correo real siga llegando. Cada proyecto se cotiza por escrito antes de empezar."},
-    {"q": "¿Desde cuánto cuesta auditar y corregir la accesibilidad de una tienda en línea pequeña?", "a": "Desde $1.500 más $150 al mes, para encontrar las barreras que dejan fuera a tus clientes, corregirlas en el código y evitar que vuelvan. Recibes hallazgos documentados, correcciones y re-pruebas."},
-    {"q": "¿Puede un proveedor de TI pequeño contratarte como técnico de marca blanca, y a qué precio por hora?", "a": "Sí, desde $40 la hora, con tu marca, para soporte N1/N2, DMARC e informes mensuales de riesgo externo para tu cartera de clientes."},
-    {"q": "¿Cuánto cuesta un plan de cuidado mensual para que mi web siga accesible y segura después de cada cambio?", "a": "El plan de cuidado web empieza en $150 más $79 al mes y mantiene tu web accesible y segura después de cada cambio."},
-    {"q": "¿Un servicio de triaje de correo con IA responde a mis clientes sin mi aprobación?", "a": "No. Tu bandeja queda ordenada cada mañana con borradores listos, y nada sale sin ti. El triaje de correo y la migración de Zapier a n8n empiezan en $500 más $150 al mes."},
-    {"q": "¿En qué idioma y horario trabajas si mi negocio está en EE. UU.?", "a": "Trabajo en español nativo e inglés de trabajo, desde UTC-4, que coincide con el horario del este de EE. UU."}
+    {
+      "q": "¿Cuánto cuesta evitar que alguien envíe correos falsos en nombre de mi empresa?",
+      "a": "DMARC a p=reject empieza en $400 más $49 al mes, y primero se encuentra y corrige a cada remitente legítimo para que tu correo real siga llegando. Cada proyecto se cotiza por escrito antes de empezar."
+    },
+    {
+      "q": "¿Desde cuánto cuesta auditar y corregir la accesibilidad de una tienda en línea pequeña?",
+      "a": "Desde $1.500 más $150 al mes, para encontrar las barreras que dejan fuera a tus clientes, corregirlas en el código y evitar que vuelvan. Recibes hallazgos documentados, correcciones y re-pruebas."
+    },
+    {
+      "q": "¿Puede un proveedor de TI pequeño contratarte como técnico de marca blanca, y a qué precio por hora?",
+      "a": "Sí, desde $40 la hora, con tu marca, para soporte N1/N2, DMARC e informes mensuales de riesgo externo para tu cartera de clientes."
+    },
+    {
+      "q": "¿Cuánto cuesta un plan de cuidado mensual para que mi web siga accesible y segura después de cada cambio?",
+      "a": "El plan de cuidado web empieza en $150 más $79 al mes y mantiene tu web accesible y segura después de cada cambio."
+    },
+    {
+      "q": "¿Un servicio de triaje de correo con IA responde a mis clientes sin mi aprobación?",
+      "a": "No. Tu bandeja queda ordenada cada mañana con borradores listos, y nada sale sin ti. El triaje de correo y la migración de Zapier a n8n empiezan en $500 más $150 al mes."
+    },
+    {
+      "q": "¿En qué idioma y horario trabajas si mi negocio está en EE. UU.?",
+      "a": "Trabajo en español nativo e inglés de trabajo, desde UTC-4, que coincide con el horario del este de EE. UU."
+    },
+    {
+      "q": "¿Con qué tipo de negocios trabaja Jeiperd Solutions?",
+      "a": "Con pequeños negocios: tiendas en línea, despachos de abogados, contratistas y proveedores de TI pequeños (MSP), en español e inglés. El trabajo cubre seguridad del correo, accesibilidad web, cuidado de sitios y automatización con IA con aprobación humana."
+    },
+    {
+      "q": "¿Quién está detrás de Jeiperd Solutions y desde dónde trabaja?",
+      "a": "Jeremy López, técnico independiente en Santo Domingo, República Dominicana, por su cuenta desde 2023. Antes fue especialista técnico en Jetragua de 2022 a 2023."
+    },
+    {
+      "q": "¿Con qué tecnologías trabajas en los proyectos?",
+      "a": "Python, Node.js, Linux, Docker y AWS. Cada proyecto del sitio tiene un demo público y su código fuente, así que puedes ver el trabajo antes de contratar."
+    },
+    {
+      "q": "¿Cuánto se tarda en llevar el dominio de una empresa a DMARC p=reject?",
+      "a": "Normalmente de 2 a 6 semanas, por etapas a propósito. Las primeras 1 o 2 semanas se leen informes, luego se corrigen los remitentes, y la política solo se endurece cuando los datos dicen que es seguro."
+    },
+    {
+      "q": "¿Quién aplica de verdad los cambios de DNS en un proyecto de DMARC?",
+      "a": "Tú o tu proveedor de TI aplican los registros que te doy, o me das un rol limitado en el DNS que puedes revocar cuando quieras. No hace falta tu contraseña del DNS."
+    },
+    {
+      "q": "¿Qué diferencia hay entre DMARC p=none, p=quarantine y p=reject?",
+      "a": "p=none solo recoge informes, p=quarantine pide a los receptores mandar a spam el correo que falla, y p=reject les pide rechazarlo. Solo cuarentena y rechazo frenan de verdad el correo falso."
+    },
+    {
+      "q": "¿Por qué Google y Yahoo piden ahora SPF, DKIM y DMARC a las empresas?",
+      "a": "Desde 2024 exigen los tres a los remitentes masivos. Un dominio que se queda en p=none sigue pudiendo suplantarse para mandar facturas falsas."
+    },
+    {
+      "q": "¿DMARC basta para frenar todo el phishing que usa el nombre de mi empresa?",
+      "a": "No. DMARC bloquea el correo que falsifica tu dominio exacto, pero no frena dominios parecidos ni trucos con el nombre visible, así que la formación del equipo sigue importando."
+    },
+    {
+      "q": "¿Qué pasa cuando mi dominio ya llegó a p=reject?",
+      "a": "El monitoreo mensual opcional informa de remitentes nuevos, intentos de suplantación y tasa de alineación, para detectar una herramienta nueva que envía en tu nombre antes de que le rechacen el correo."
+    },
+    {
+      "q": "¿Cuánto tarda una auditoría y corrección de accesibilidad para una tienda pequeña?",
+      "a": "De 1 a 3 semanas. Se acotan las plantillas, se auditan con herramientas, teclado y lectores de pantalla, y luego se corrigen y se vuelven a probar con un informe fechado."
+    },
+    {
+      "q": "¿Qué partes de mi tienda en línea se revisan en una auditoría de accesibilidad?",
+      "a": "Las plantillas que más importan, como inicio, producto, carrito y pago, más sus estados: menús abiertos, el carrito desplegable y los errores de formulario."
+    },
+    {
+      "q": "¿Alguien puede prometer con honestidad que mi tienda cumple la ADA tras una auditoría?",
+      "a": "No. Una auditoría honesta documenta hallazgos de conformidad en una fecha, luego arreglos y una nueva prueba, que es evidencia real de buena fe. Esto no es asesoría legal."
+    },
+    {
+      "q": "¿Un widget u overlay de accesibilidad corrige el código de mi web?",
+      "a": "No. Los overlays no corrigen el código de fondo, y la FTC multó en 2025 a un proveedor con 1 millón de dólares por lo que afirmaba. Las barreras hay que corregirlas en el propio sitio."
+    },
+    {
+      "q": "¿El informe de la auditoría de accesibilidad viene en español?",
+      "a": "Sí. El informe viene en español e inglés, y cada problema lleva una captura, su criterio WCAG y el código del arreglo."
+    },
+    {
+      "q": "¿Aplicas tú las correcciones de accesibilidad o solo las informas?",
+      "a": "Las dos opciones valen: los arreglos se aplican directamente o se entregan a tu desarrollador, y después todo se vuelve a probar con un informe fechado."
+    },
+    {
+      "q": "¿Qué tan rápido puede un MSP pequeño empezar a usarte como técnico extra?",
+      "a": "En menos de una semana. Empieza con una llamada de 15 minutos sobre tu stack y tu flujo de tickets, seguida de una prueba de 5 horas o 3 informes de clientes."
+    },
+    {
+      "q": "¿Hay bolsa de horas o cuota mensual para proveedores de TI?",
+      "a": "Sí. La hora empieza en $40, la bolsa de 20 horas cuesta $750 y la cuota mensual empieza en $1.500."
+    },
+    {
+      "q": "¿Mis clientes del MSP verán tu nombre en los informes o correos?",
+      "a": "No. Los informes y correos salen con tu marca, y tu logo va en los informes mensuales de riesgo externo."
+    },
+    {
+      "q": "¿Qué revisa un informe pasivo de riesgo externo sin escanear de forma agresiva?",
+      "a": "Registros públicos de transparencia TLS, DNS y una visita por sitio, y solo con autorización escrita del dueño del dominio. El demo señala subdominios olvidados, fallos explotados conocidos, TLS por vencer y DMARC débil."
+    },
+    {
+      "q": "¿Qué incluye el plan mensual de cuidado web?",
+      "a": "Un escaneo mensual de regresiones de accesibilidad con informe corto, una revisión pasiva de TLS, cabeceras de seguridad, DMARC y DNS colgantes, aviso de caída, arreglos pequeños y un resumen en lenguaje llano en español o inglés."
+    },
+    {
+      "q": "¿Qué tan rápido empieza a funcionar el plan de cuidado web?",
+      "a": "Queda activo en unos 3 días. El montaje es una auditoría de base más el monitoreo, y después recibes un informe mensual y arreglos."
+    },
+    {
+      "q": "¿El plan de cuidado web es un contrato a largo plazo?",
+      "a": "No. Va mes a mes con 30 días de aviso para cancelar, y los meses ya empezados no se reembolsan."
+    },
+    {
+      "q": "¿Por qué mi web vuelve a tener problemas de accesibilidad después de corregirla?",
+      "a": "Los sitios cambian: un plugin, un banner o una página nueva pueden traer de vuelta problemas viejos. Una revisión mensual los detecta antes que un cliente o un atacante."
+    },
+    {
+      "q": "¿Qué incluye una web bilingüe para un despacho hispano o un contratista?",
+      "a": "Un sitio en español nativo e inglés que cumple WCAG 2.2 AA, un banner de consentimiento que respeta Global Privacy Control, un formulario con respuestas aprobadas por una persona y una lista de publicidad de abogados. Desde $600 más $149 al mes."
+    },
+    {
+      "q": "¿El triaje de correo con IA funciona con Gmail y Microsoft 365?",
+      "a": "Sí. Se conecta a Gmail o Microsoft 365 con permisos mínimos, clasifica los mensajes, extrae datos y redacta borradores que citan tus propias respuestas."
+    },
+    {
+      "q": "¿Cómo sé que el triaje de correo con IA acierta antes de ponerlo en marcha?",
+      "a": "La precisión se mide con tus propios correos antes de arrancar, y después funciona una semana en paralelo con tu proceso actual."
+    },
+    {
+      "q": "¿Pasar de Zapier a n8n en servidor propio siempre sale más barato?",
+      "a": "No. Con una factura pequeña de Zapier puede que no compense, y la calculadora del demo muestra con honestidad el punto de equilibrio antes de decidir."
+    },
+    {
+      "q": "¿Cuánto cuesta migrar de Zapier a n8n?",
+      "a": "Las migraciones van de $500 a $2.000 según los Zaps, y el plan de mantenimiento cuesta de $150 a $400 al mes. Cada proyecto se cotiza por escrito."
+    },
+    {
+      "q": "¿Cuánto se tarda en montar el triaje de correo o una migración a n8n?",
+      "a": "El triaje de correo lleva de 1 a 2 semanas y la migración a n8n de 2 a 3 semanas, incluida una semana en paralelo."
+    },
+    {
+      "q": "¿Dónde corre n8n después de la migración y tiene copias de seguridad?",
+      "a": "En tu propio servidor endurecido, con copias de seguridad cifradas, para que tus automatizaciones dejen de depender del plan de un tercero."
+    },
+    {
+      "q": "¿Puedo probar un demo de cada servicio antes de contratarte?",
+      "a": "Sí. Cada servicio enlaza a un demo público y a su código fuente. Los demos usan datos ficticios y no son trabajos de clientes."
+    },
+    {
+      "q": "¿Qué miden las cifras de la portada, como 40 de 40 barreras?",
+      "a": "Salen de demos públicos con problemas sembrados: 40 de 40 barreras encontradas por la herramienta de auditoría, 0 correos enviados sin aprobación en el demo de triaje y 15 de 15 riesgos hallados por el monitor pasivo."
+    },
+    {
+      "q": "¿Cómo empiezo un proyecto con Jeiperd Solutions?",
+      "a": "Agenda una llamada de 15 minutos sin compromiso, o escribe a jeremy@jeiperdservices.com contando tu caso."
+    },
+    {
+      "q": "¿Los precios del sitio son fijos o solo de partida?",
+      "a": "Son precios de partida en dólares. Antes de empezar recibes una propuesta escrita con alcance, plazo y precio, y si la página y la propuesta no coinciden, vale la propuesta."
+    },
+    {
+      "q": "¿Cómo pago un servicio y quién procesa el pago?",
+      "a": "Los pagos en línea los procesa Creem como comerciante registrado, que se encarga de impuestos y facturas. Cuando un servicio pide depósito, el resto se paga a la entrega."
+    },
+    {
+      "q": "¿Qué pasa si cancelo un proyecto antes o después de empezar?",
+      "a": "Si cancelas antes de empezar se devuelve lo pagado menos las comisiones del procesador de pago. Una vez empezado, se cobra el trabajo hecho hasta ese día."
+    },
+    {
+      "q": "¿De quién son los entregables cuando el proyecto está pagado?",
+      "a": "Al pagar por completo, los entregables hechos para ti son tuyos. Jeiperd Solutions conserva sus herramientas, plantillas y métodos, y el código abierto mantiene su licencia."
+    },
+    {
+      "q": "¿Qué haces con los documentos y datos de mi empresa al terminar?",
+      "a": "Se usan solo para el trabajo acordado, no se publican ni se guardan en repositorios públicos, y se borran a los 30 días de terminar salvo que pidas otra cosa por escrito."
+    },
+    {
+      "q": "¿Prometes posiciones en Google, más ventas o cumplimiento legal?",
+      "a": "No. No se prometen posiciones en buscadores, ingresos, sistemas sin fallos ni cumplimiento de ninguna ley, y nada del sitio es asesoría legal, fiscal ni financiera."
+    },
+    {
+      "q": "¿Qué necesitas de mi negocio para empezar a trabajar?",
+      "a": "Información correcta, los accesos acordados a tiempo y, para revisiones de seguridad, la autorización escrita del dueño de cada dominio o sistema. Los retrasos en esos puntos mueven los plazos."
+    },
+    {
+      "q": "¿Alguna vez revisas o escaneas una web sin permiso del dueño?",
+      "a": "No. Las revisiones de seguridad y de accesibilidad se hacen solo con autorización escrita del dueño del dominio o del sistema."
+    },
+    {
+      "q": "¿Ofreces más servicios que los seis de la portada?",
+      "a": "Sí. La página de todos los servicios lista más, como un plan de seguridad de TI desde US$500 al mes, una auditoría de seguridad de apps con LLM desde US$1.500 y el arreglo de Consent Mode v2 desde US$600."
+    },
+    {
+      "q": "¿Puedes arreglar un banner de cookies que dispara píxeles de Google o Meta antes del consentimiento?",
+      "a": "Sí. Hay una revisión gratuita de si las etiquetas se disparan antes de que el visitante elija, y el arreglo de Google Tag Manager, Consent Mode v2 y la CMP empieza en US$600, precio fijo. No es asesoría legal."
+    },
+    {
+      "q": "¿Puedes ayudarme a responder el cuestionario de un seguro cibernético para Microsoft 365 o Google?",
+      "a": "Sí. El paquete de evidencias usa revisiones de solo lectura de MFA, administradores y reenvíos, más una prueba de restauración y un plan de incidentes, desde US$600."
+    }
   ],
   "/shielded-website/": [
-    {"q": "How much does a bilingual website for an immigration or injury law office cost, and is there a monthly fee?", "a": "It starts at $600 for setup, then $149 per month for the care plan. Prices are starting points, and each project is quoted in writing before any work."},
-    {"q": "How long does it take to launch a bilingual English and Spanish law firm website?", "a": "2 to 3 weeks. It goes from a content and checklist call to building and reviewing in both languages, then launch with measured checks for accessibility, consent and the form."},
-    {"q": "What is included in the bilingual website package for attorneys and contractors?", "a": "A native Spanish and English site meeting WCAG 2.2 AA, a Consent Mode v2 banner that honors Global Privacy Control, an intake form with server-side validation, an attorney advertising checklist, structured data and a Google Business Profile guide."},
-    {"q": "Does the cookie banner on the law firm website honor Global Privacy Control?", "a": "Yes. The site ships with a Consent Mode v2 banner that honors Global Privacy Control, and consent is one of the measured checks at launch."},
-    {"q": "Are replies to the website intake form sent automatically to potential clients?", "a": "No. Replies to the intake form are approved by a person, and the form validates entries on the server."},
-    {"q": "Can I see a working bilingual attorney website before I hire you?", "a": "Yes. There is a live demo, and its source code is public."}
+    {
+      "q": "How much does a bilingual website for an immigration or injury law office cost, and is there a monthly fee?",
+      "a": "It starts at $600 for setup, then $149 per month for the care plan. Prices are starting points, and each project is quoted in writing before any work."
+    },
+    {
+      "q": "How long does it take to launch a bilingual English and Spanish law firm website?",
+      "a": "2 to 3 weeks. It goes from a content and checklist call to building and reviewing in both languages, then launch with measured checks for accessibility, consent and the form."
+    },
+    {
+      "q": "What is included in the bilingual website package for attorneys and contractors?",
+      "a": "A native Spanish and English site meeting WCAG 2.2 AA, a Consent Mode v2 banner that honors Global Privacy Control, an intake form with server-side validation, an attorney advertising checklist, structured data and a Google Business Profile guide."
+    },
+    {
+      "q": "Does the cookie banner on the law firm website honor Global Privacy Control?",
+      "a": "Yes. The site ships with a Consent Mode v2 banner that honors Global Privacy Control, and consent is one of the measured checks at launch."
+    },
+    {
+      "q": "Are replies to the website intake form sent automatically to potential clients?",
+      "a": "No. Replies to the intake form are approved by a person, and the form validates entries on the server."
+    },
+    {
+      "q": "Can I see a working bilingual attorney website before I hire you?",
+      "a": "Yes. There is a live demo, and its source code is public."
+    },
+    {
+      "q": "Who is the bilingual shielded website built for?",
+      "a": "Immigration and injury attorneys and contractors in the US who serve Spanish-speaking clients and need one site that works equally well in both languages."
+    },
+    {
+      "q": "Can the setup price of a bilingual law firm website go above $600?",
+      "a": "Yes. $600 is the starting point; the services directory lists setup at $600 to $1,200 depending on scope, and each project is quoted in writing before any work."
+    },
+    {
+      "q": "What does the $149 monthly care plan after launch cover?",
+      "a": "It keeps the site checked after launch: the care plan includes accessibility regression scans, passive security checks, an uptime alert and small fixes. Your exact scope is set in the written quote."
+    },
+    {
+      "q": "Why not just add a translate button instead of building a Spanish version?",
+      "a": "Automatic translation can misstate important details, and Spanish-speaking clients deserve the same information as English speakers. Here the Spanish is written natively and approved by your team."
+    },
+    {
+      "q": "What does WCAG 2.2 AA mean for a law office website?",
+      "a": "It is the W3C accessibility standard at level AA: readable contrast, full keyboard use, labeled form fields, text alternatives and more, so people with disabilities can read your site and contact you."
+    },
+    {
+      "q": "Why should a small law firm care about website accessibility?",
+      "a": "Potential clients with disabilities need to read your pages and send the intake form, and web accessibility lawsuits are common in the US. This is not legal advice."
+    },
+    {
+      "q": "What is Global Privacy Control and why does the site honor it?",
+      "a": "Global Privacy Control is a browser signal a visitor turns on to say they opt out of the sale or sharing of their data. The site treats it as a refusal of tracking."
+    },
+    {
+      "q": "What is Google Consent Mode v2 on a law firm website?",
+      "a": "It is how the banner tells Google tags whether the visitor accepted analytics and ads cookies, so those tags adjust their behavior to that choice."
+    },
+    {
+      "q": "What does private by default mean for my firm's website?",
+      "a": "Tracking tags do not run until the visitor agrees, and a Global Privacy Control signal is respected. Consent is one of the checks measured at launch."
+    },
+    {
+      "q": "Why does the intake form validate entries on the server and not only in the browser?",
+      "a": "Browser checks can be skipped by turning off JavaScript or sending data directly, so server-side validation makes sure every submission is checked before it reaches your team."
+    },
+    {
+      "q": "What is the attorney advertising checklist in the website package?",
+      "a": "It is a list of advertising-rule items for your site, reviewed with your responsible attorney before launch. Rules vary by state bar, and the attorney makes the final call."
+    },
+    {
+      "q": "Does the website include the advertising notices state bars expect?",
+      "a": "Bar-advertising notices are part of the build, and their wording is reviewed with your responsible attorney before the site goes live."
+    },
+    {
+      "q": "Can you promise my site meets every state bar advertising rule?",
+      "a": "No. The checklist helps you cover the usual points, but your responsible attorney reviews it and decides, because the rules depend on each state bar."
+    },
+    {
+      "q": "What structured data does the bilingual website include?",
+      "a": "Structured data describes your business, services and contact details in a format search engines read, which helps them understand the site. It does not promise any ranking."
+    },
+    {
+      "q": "Does the package help with my Google Business Profile?",
+      "a": "Yes. It includes a Google Business Profile guide so your listing matches the information on the new site."
+    },
+    {
+      "q": "Will a new bilingual website put my firm at the top of Google?",
+      "a": "No one can honestly promise that, and no search rankings are promised. The site is built with structured data and a profile guide so search engines understand it."
+    },
+    {
+      "q": "What happens in the first call for a bilingual law firm website?",
+      "a": "It is the content and checklist call: you share the practice areas, contact details and messages, and the advertising checklist is started with your responsible attorney."
+    },
+    {
+      "q": "What is measured before the bilingual site goes live?",
+      "a": "Accessibility, consent and the intake form are measured at launch, so you know the banner, the form and WCAG 2.2 AA checks work in both languages."
+    },
+    {
+      "q": "Can a contractor, not a law firm, use the bilingual website service?",
+      "a": "Yes. It is built for contractors serving Spanish-speaking clients in the US as well as attorneys; the attorney advertising checklist only applies to law offices."
+    },
+    {
+      "q": "Do you also offer a bilingual WhatsApp or SMS receptionist for contractors?",
+      "a": "Yes, as a separate service: a missed-call text-back that answers from your price list, books visits and escalates to a person, from $600 setup plus $199 per month."
+    },
+    {
+      "q": "Is the live demo website a real law firm client?",
+      "a": "No. The demo shows a fictional firm with fictitious data, so you can see the bilingual design, the banner and the form without exposing anyone."
+    },
+    {
+      "q": "Who owns the law firm website once it is paid?",
+      "a": "Once paid in full, the deliverables made for you are yours. Jeiperd Solutions keeps its own tools, templates and methods, and open-source code keeps its license."
+    },
+    {
+      "q": "Can I cancel the website care plan after launch?",
+      "a": "Yes. Monthly plans cancel with 30 days' notice, and months already started are not refunded."
+    },
+    {
+      "q": "What if I cancel the website project before work begins?",
+      "a": "You get back what you paid minus payment processor fees. Once work has started, the work done up to that day is charged."
+    },
+    {
+      "q": "How do I pay for the bilingual website, and in which currency?",
+      "a": "Prices are in US dollars, and online payments are processed by Creem as merchant of record. When a deposit is required, the balance is due on delivery."
+    },
+    {
+      "q": "What happens to my firm's documents and content during the project?",
+      "a": "They are used only for the agreed work, never published or kept in public repositories, and deleted 30 days after the work ends unless you ask otherwise in writing."
+    },
+    {
+      "q": "Can we hold the project meetings in Spanish?",
+      "a": "Yes. The work is done in native Spanish and working English from UTC-4, which overlaps US East business hours."
+    },
+    {
+      "q": "How do I start a bilingual website project for my firm?",
+      "a": "Book a 15-minute call with no commitment, or write to jeremy@jeiperdservices.com with your practice area and current site."
+    },
+    {
+      "q": "Can you fix the cookie banner on my current site instead of building a new one?",
+      "a": "Yes, as a separate service. A free check shows whether Google, Meta or TikTok tags fire before consent, and the Consent Mode v2 fix starts at $600, fixed price. It is not legal advice."
+    },
+    {
+      "q": "Will an accessibility overlay make my law firm website accessible?",
+      "a": "No. Overlays do not fix the underlying code, so this site is built to meet WCAG 2.2 AA in its own markup instead of relying on a widget."
+    },
+    {
+      "q": "Do US law firm websites need a cookie consent banner?",
+      "a": "It depends on the state and on what tracking you use; several state privacy laws expect an opt-out or consent before tracking. This is not legal advice, and the site asks before tracking either way."
+    },
+    {
+      "q": "Does the bilingual site work well on phones?",
+      "a": "WCAG 2.2 AA includes requirements such as reflow, text resizing and touch target size that matter on small screens, and accessibility is checked at launch."
+    },
+    {
+      "q": "Are the small fixes after launch included in the monthly fee?",
+      "a": "In the care plan, small fixes are included up to an agreed number of minutes per month, such as alt text, contrast or labels; bigger work is quoted first."
+    },
+    {
+      "q": "Do you build websites for practice areas other than immigration and injury law?",
+      "a": "The service is designed for immigration and injury attorneys and contractors. For another practice area, describe your case in a 15-minute call."
+    },
+    {
+      "q": "Why is a Google Business Profile important for a local law office?",
+      "a": "It is the listing that can appear in Google Maps and local results, so its name, address, hours and services should match your website exactly."
+    },
+    {
+      "q": "What is the difference between the demo and the work for my firm?",
+      "a": "The demo uses fictitious data to show the approach. Your site is built with your content, your checklist reviewed by your attorney and the measured checks at launch."
+    },
+    {
+      "q": "How do I know the site stays accessible after future changes?",
+      "a": "The care plan runs regular accessibility regression scans, because new pages, plugins or banners can bring old problems back."
+    },
+    {
+      "q": "What do you need from my firm to build the bilingual website?",
+      "a": "Accurate information, your content and approvals, and the agreed access on time. Delays on those points move the 2 to 3 week timeline."
+    },
+    {
+      "q": "Is there a limit on liability for the website project?",
+      "a": "Yes. To the extent the law allows, total liability is limited to what you paid for the service in the 3 months before a claim, excluding indirect damages."
+    },
+    {
+      "q": "Where is the web designer based and in which time zone?",
+      "a": "Jeremy López works from Santo Domingo, Dominican Republic, at UTC-4, which overlaps US East business hours."
+    },
+    {
+      "q": "What happens if the written proposal and the website page say different things?",
+      "a": "The written proposal wins. Before work starts you agree on scope, timeline and price in writing."
+    },
+    {
+      "q": "Does the bilingual site use alt text in both languages?",
+      "a": "Text alternatives for images are part of WCAG 2.2 AA, so each language version gets its own descriptions rather than a copy of the English ones."
+    },
+    {
+      "q": "Can intake form messages from potential clients be answered automatically by AI?",
+      "a": "Not without a person: any reply to the intake form is approved by a human before it is sent, which keeps your firm in control of what clients receive."
+    },
+    {
+      "q": "Are the website prices on the page final quotes?",
+      "a": "No. They are starting points in US dollars, and every project is quoted in writing before any work begins."
+    }
   ],
   "/es/web-blindada/": [
-    {"q": "¿Cuánto cuesta una web bilingüe para un despacho de inmigración o lesiones, y tiene cuota mensual?", "a": "Empieza en $600 de montaje y después $149 al mes de plan de cuidado. Los precios son de partida y cada proyecto se cotiza por escrito antes de empezar."},
-    {"q": "¿Cuánto se tarda en lanzar la web bilingüe en español e inglés de un despacho de abogados?", "a": "De 2 a 3 semanas. Va de una llamada de contenido y lista de control a la construcción y revisión en ambos idiomas, y al lanzamiento con pruebas medidas de accesibilidad, consentimiento y formulario."},
-    {"q": "¿Qué incluye el paquete de web bilingüe para abogados y contratistas?", "a": "Un sitio en español nativo e inglés que cumple WCAG 2.2 AA, un banner con Consent Mode v2 que respeta Global Privacy Control, un formulario con validación en el servidor, una lista de publicidad de abogados, datos estructurados y una guía del perfil de Google."},
-    {"q": "¿El banner de cookies de la web del despacho respeta Global Privacy Control?", "a": "Sí. El sitio lleva un banner con Consent Mode v2 que respeta Global Privacy Control, y el consentimiento es una de las pruebas medidas en el lanzamiento."},
-    {"q": "¿Las respuestas al formulario de contacto de la web se envían solas a los posibles clientes?", "a": "No. Las respuestas al formulario las aprueba una persona, y el formulario valida los datos en el servidor."},
-    {"q": "¿Puedo ver una web bilingüe de abogados funcionando antes de contratarte?", "a": "Sí. Hay un demo en vivo y su código fuente es público."}
+    {
+      "q": "¿Cuánto cuesta una web bilingüe para un despacho de inmigración o lesiones, y tiene cuota mensual?",
+      "a": "Empieza en $600 de montaje y después $149 al mes de plan de cuidado. Los precios son de partida y cada proyecto se cotiza por escrito antes de empezar."
+    },
+    {
+      "q": "¿Cuánto se tarda en lanzar la web bilingüe en español e inglés de un despacho de abogados?",
+      "a": "De 2 a 3 semanas. Va de una llamada de contenido y lista de control a la construcción y revisión en ambos idiomas, y al lanzamiento con pruebas medidas de accesibilidad, consentimiento y formulario."
+    },
+    {
+      "q": "¿Qué incluye el paquete de web bilingüe para abogados y contratistas?",
+      "a": "Un sitio en español nativo e inglés que cumple WCAG 2.2 AA, un banner con Consent Mode v2 que respeta Global Privacy Control, un formulario con validación en el servidor, una lista de publicidad de abogados, datos estructurados y una guía del perfil de Google."
+    },
+    {
+      "q": "¿El banner de cookies de la web del despacho respeta Global Privacy Control?",
+      "a": "Sí. El sitio lleva un banner con Consent Mode v2 que respeta Global Privacy Control, y el consentimiento es una de las pruebas medidas en el lanzamiento."
+    },
+    {
+      "q": "¿Las respuestas al formulario de contacto de la web se envían solas a los posibles clientes?",
+      "a": "No. Las respuestas al formulario las aprueba una persona, y el formulario valida los datos en el servidor."
+    },
+    {
+      "q": "¿Puedo ver una web bilingüe de abogados funcionando antes de contratarte?",
+      "a": "Sí. Hay un demo en vivo y su código fuente es público."
+    },
+    {
+      "q": "¿Para quién está pensada la web bilingüe blindada?",
+      "a": "Para abogados de inmigración y lesiones y contratistas en EE. UU. que atienden a clientes en español y necesitan un sitio que funcione igual de bien en los dos idiomas."
+    },
+    {
+      "q": "¿El montaje de una web bilingüe para un despacho puede costar más de $600?",
+      "a": "Sí. $600 es el punto de partida; el directorio de servicios indica un montaje de $600 a $1.200 según el alcance, y cada proyecto se cotiza por escrito antes de empezar."
+    },
+    {
+      "q": "¿Qué cubre el plan de cuidado de $149 al mes después del lanzamiento?",
+      "a": "Mantiene el sitio revisado después de publicar: el plan de cuidado incluye escaneos de regresión de accesibilidad, revisión pasiva de seguridad, aviso de caída y arreglos pequeños. El alcance exacto va en la cotización escrita."
+    },
+    {
+      "q": "¿Por qué no poner un botón de traducir en vez de hacer una versión en español?",
+      "a": "La traducción automática puede cambiar detalles importantes, y los clientes en español merecen la misma información que los de habla inglesa. Aquí el español se escribe de forma nativa y lo aprueba tu equipo."
+    },
+    {
+      "q": "¿Qué significa WCAG 2.2 AA para la web de un despacho de abogados?",
+      "a": "Es el estándar de accesibilidad del W3C en nivel AA: contraste legible, uso completo con teclado, campos con etiqueta, textos alternativos y más, para que personas con discapacidad puedan leer tu web y contactarte."
+    },
+    {
+      "q": "¿Por qué debería importarle la accesibilidad web a un despacho pequeño?",
+      "a": "Los posibles clientes con discapacidad necesitan leer tus páginas y enviar el formulario, y las demandas por accesibilidad web son frecuentes en EE. UU. Esto no es asesoría legal."
+    },
+    {
+      "q": "¿Qué es Global Privacy Control y por qué la web lo respeta?",
+      "a": "Global Privacy Control es una señal del navegador que el visitante activa para decir que no quiere que se vendan ni compartan sus datos. El sitio la trata como un rechazo al rastreo."
+    },
+    {
+      "q": "¿Qué es Google Consent Mode v2 en la web de un despacho?",
+      "a": "Es la forma en que el banner avisa a las etiquetas de Google si el visitante aceptó cookies de analítica y anuncios, para que esas etiquetas se ajusten a su elección."
+    },
+    {
+      "q": "¿Qué quiere decir que la web de mi despacho sea privada por defecto?",
+      "a": "Las etiquetas de rastreo no se activan hasta que el visitante acepta, y se respeta la señal de Global Privacy Control. El consentimiento es una de las pruebas medidas en el lanzamiento."
+    },
+    {
+      "q": "¿Por qué el formulario valida los datos en el servidor y no solo en el navegador?",
+      "a": "Las revisiones del navegador se pueden saltar desactivando JavaScript o enviando datos directamente, así que la validación en el servidor revisa cada envío antes de que llegue a tu equipo."
+    },
+    {
+      "q": "¿Qué es la lista de publicidad de abogados del paquete web?",
+      "a": "Es una lista de puntos de las reglas de publicidad para tu sitio, revisada con tu abogado responsable antes de publicar. Las reglas cambian según el colegio de cada estado y la decisión final es del abogado."
+    },
+    {
+      "q": "¿La web incluye los avisos de publicidad que piden los colegios de abogados?",
+      "a": "Los avisos de publicidad de abogados forman parte de la construcción, y su redacción se revisa con tu abogado responsable antes de publicar el sitio."
+    },
+    {
+      "q": "¿Puedes prometer que mi web cumple todas las reglas de publicidad de mi estado?",
+      "a": "No. La lista ayuda a cubrir los puntos habituales, pero la revisa y decide tu abogado responsable, porque las reglas dependen del colegio de cada estado."
+    },
+    {
+      "q": "¿Qué datos estructurados incluye la web bilingüe?",
+      "a": "Los datos estructurados describen tu negocio, servicios y contacto en un formato que leen los buscadores, lo que les ayuda a entender el sitio. No prometen ninguna posición."
+    },
+    {
+      "q": "¿El paquete ayuda con mi perfil de empresa en Google?",
+      "a": "Sí. Incluye una guía del perfil de Google para que tu ficha coincida con la información de la web nueva."
+    },
+    {
+      "q": "¿Una web bilingüe nueva pondrá a mi despacho primero en Google?",
+      "a": "Nadie puede prometerlo con honestidad, y no se prometen posiciones en buscadores. El sitio lleva datos estructurados y una guía del perfil para que los buscadores lo entiendan."
+    },
+    {
+      "q": "¿Qué pasa en la primera llamada para la web bilingüe del despacho?",
+      "a": "Es la llamada de contenido y lista de control: compartes áreas de práctica, datos de contacto y mensajes, y se empieza la lista de publicidad con tu abogado responsable."
+    },
+    {
+      "q": "¿Qué se mide antes de publicar la web bilingüe?",
+      "a": "Se miden la accesibilidad, el consentimiento y el formulario en el lanzamiento, para saber que el banner, el formulario y las pruebas WCAG 2.2 AA funcionan en ambos idiomas."
+    },
+    {
+      "q": "¿Un contratista, y no un despacho, puede usar el servicio de web bilingüe?",
+      "a": "Sí. Está pensado tanto para contratistas que atienden a clientes en español en EE. UU. como para abogados; la lista de publicidad solo aplica a despachos."
+    },
+    {
+      "q": "¿También ofreces una recepcionista bilingüe por WhatsApp o SMS para contratistas?",
+      "a": "Sí, como servicio aparte: responde por mensaje a las llamadas perdidas con tu lista de precios, agenda visitas y pasa a una persona, desde $600 de montaje más $199 al mes."
+    },
+    {
+      "q": "¿La web del demo en vivo es un despacho cliente real?",
+      "a": "No. El demo muestra un despacho ficticio con datos ficticios, para que veas el diseño bilingüe, el banner y el formulario sin exponer a nadie."
+    },
+    {
+      "q": "¿De quién es la web del despacho cuando ya está pagada?",
+      "a": "Al pagar por completo, los entregables hechos para ti son tuyos. Jeiperd Solutions conserva sus herramientas, plantillas y métodos, y el código abierto mantiene su licencia."
+    },
+    {
+      "q": "¿Puedo cancelar el plan de cuidado después del lanzamiento?",
+      "a": "Sí. Los planes mensuales se cancelan con 30 días de aviso, y los meses ya empezados no se reembolsan."
+    },
+    {
+      "q": "¿Qué pasa si cancelo el proyecto web antes de que empiece el trabajo?",
+      "a": "Se devuelve lo pagado menos las comisiones del procesador de pago. Una vez empezado, se cobra el trabajo hecho hasta ese día."
+    },
+    {
+      "q": "¿Cómo pago la web bilingüe y en qué moneda?",
+      "a": "Los precios están en dólares estadounidenses y los pagos en línea los procesa Creem como comerciante registrado. Cuando hay depósito, el resto se paga a la entrega."
+    },
+    {
+      "q": "¿Qué pasa con los documentos y contenidos de mi despacho durante el proyecto?",
+      "a": "Se usan solo para el trabajo acordado, no se publican ni se guardan en repositorios públicos, y se borran a los 30 días de terminar salvo que pidas otra cosa por escrito."
+    },
+    {
+      "q": "¿Podemos hacer las reuniones del proyecto en español?",
+      "a": "Sí. El trabajo se hace en español nativo e inglés de trabajo desde UTC-4, que coincide con el horario del este de EE. UU."
+    },
+    {
+      "q": "¿Cómo empiezo un proyecto de web bilingüe para mi despacho?",
+      "a": "Agenda una llamada de 15 minutos sin compromiso, o escribe a jeremy@jeiperdservices.com con tu área de práctica y tu web actual."
+    },
+    {
+      "q": "¿Puedes arreglar el banner de cookies de mi web actual en vez de hacer una nueva?",
+      "a": "Sí, como servicio aparte. Una revisión gratuita muestra si las etiquetas de Google, Meta o TikTok se disparan antes del consentimiento, y el arreglo de Consent Mode v2 empieza en $600, precio fijo. No es asesoría legal."
+    },
+    {
+      "q": "¿Un overlay de accesibilidad hace accesible la web de mi despacho?",
+      "a": "No. Los overlays no corrigen el código de fondo, así que este sitio se construye para cumplir WCAG 2.2 AA en su propio código en lugar de depender de un widget."
+    },
+    {
+      "q": "¿Las webs de despachos en EE. UU. necesitan un banner de cookies?",
+      "a": "Depende del estado y del rastreo que uses; varias leyes estatales de privacidad esperan una opción de exclusión o consentimiento antes de rastrear. Esto no es asesoría legal, y el sitio pregunta antes de rastrear igualmente."
+    },
+    {
+      "q": "¿La web bilingüe funciona bien en el celular?",
+      "a": "WCAG 2.2 AA incluye requisitos como el reflujo, el cambio de tamaño del texto y el tamaño de los objetivos táctiles, que importan en pantallas pequeñas, y la accesibilidad se prueba en el lanzamiento."
+    },
+    {
+      "q": "¿Los arreglos pequeños después del lanzamiento entran en la cuota mensual?",
+      "a": "En el plan de cuidado, los arreglos pequeños entran hasta un número acordado de minutos al mes, como textos alternativos, contraste o etiquetas; el trabajo mayor se cotiza antes."
+    },
+    {
+      "q": "¿Haces webs para áreas de práctica distintas de inmigración y lesiones?",
+      "a": "El servicio está pensado para abogados de inmigración y lesiones y para contratistas. Si tu área es otra, cuéntame tu caso en una llamada de 15 minutos."
+    },
+    {
+      "q": "¿Por qué importa el perfil de empresa en Google para un despacho local?",
+      "a": "Es la ficha que puede salir en Google Maps y en resultados locales, así que su nombre, dirección, horario y servicios deben coincidir exactamente con tu web."
+    },
+    {
+      "q": "¿Qué diferencia hay entre el demo y el trabajo para mi despacho?",
+      "a": "El demo usa datos ficticios para mostrar el enfoque. Tu sitio se construye con tu contenido, tu lista revisada por tu abogado y las pruebas medidas en el lanzamiento."
+    },
+    {
+      "q": "¿Cómo sé que la web sigue accesible después de futuros cambios?",
+      "a": "El plan de cuidado hace escaneos periódicos de regresión de accesibilidad, porque páginas, plugins o banners nuevos pueden traer de vuelta problemas viejos."
+    },
+    {
+      "q": "¿Qué necesitas de mi despacho para construir la web bilingüe?",
+      "a": "Información correcta, tu contenido y aprobaciones, y los accesos acordados a tiempo. Los retrasos en esos puntos mueven el plazo de 2 a 3 semanas."
+    },
+    {
+      "q": "¿Hay un límite de responsabilidad en el proyecto web?",
+      "a": "Sí. En la medida que lo permita la ley, la responsabilidad total se limita a lo que pagaste por el servicio en los 3 meses anteriores al reclamo, sin daños indirectos."
+    },
+    {
+      "q": "¿Desde dónde trabaja el diseñador web y en qué zona horaria?",
+      "a": "Jeremy López trabaja desde Santo Domingo, República Dominicana, en UTC-4, que coincide con el horario del este de EE. UU."
+    },
+    {
+      "q": "¿Qué pasa si la propuesta escrita y la página de la web dicen cosas distintas?",
+      "a": "Vale la propuesta escrita. Antes de empezar se acuerdan por escrito el alcance, el plazo y el precio."
+    },
+    {
+      "q": "¿La web bilingüe lleva textos alternativos en los dos idiomas?",
+      "a": "Los textos alternativos de las imágenes son parte de WCAG 2.2 AA, así que cada versión de idioma lleva sus propias descripciones y no una copia de las inglesas."
+    },
+    {
+      "q": "¿Una IA puede responder sola los mensajes del formulario de posibles clientes?",
+      "a": "No sin una persona: cualquier respuesta al formulario la aprueba alguien antes de enviarse, y así tu despacho controla lo que reciben los clientes."
+    },
+    {
+      "q": "¿Los precios de la página son cotizaciones finales?",
+      "a": "No. Son precios de partida en dólares, y cada proyecto se cotiza por escrito antes de empezar."
+    }
   ]
 }
