@@ -3,7 +3,7 @@ title: "Triaje de correo con IA y aprobación humana | Jeiperd"
 description: "Tu bandeja ordenada cada mañana con borradores listos; nada sale sin tu aprobación. Opcional: de Zapier a n8n. Desde $500 de montaje. Agenda 15 minutos."
 url: "https://jeiperd-servicios.vercel.app/es/automatizacion-de-correo/"
 lang: "es"
-updated: "2026-12-04"
+updated: "2026-12-08"
 ---
 
 # Triaje de correo con aprobación humana y migración de Zapier a n8n

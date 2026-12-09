@@ -3,7 +3,7 @@ title: "Configurar DMARC a p=reject para pymes | Jeiperd"
 description: "Se corrige cada remitente legítimo y luego se pasa a p=reject por etapas, con vuelta atrás en cada paso. Desde $400 más monitoreo. Agenda 15 minutos."
 url: "https://jeiperd-servicios.vercel.app/es/dmarc/"
 lang: "es"
-updated: "2026-12-04"
+updated: "2026-12-08"
 ---
 
 # Configurar DMARC a p=reject sin perder correo legítimo

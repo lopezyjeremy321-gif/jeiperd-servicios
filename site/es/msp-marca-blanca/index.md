@@ -3,7 +3,7 @@ title: "Técnico de marca blanca para MSP | Jeiperd"
 description: "Tickets N1/N2 en español e inglés, DMARC para tus clientes e informes mensuales de superficie de ataque con tu marca. Desde $40/hora. Agenda 15 minutos."
 url: "https://jeiperd-servicios.vercel.app/es/msp-marca-blanca/"
 lang: "es"
-updated: "2026-12-04"
+updated: "2026-12-08"
 ---
 
 # Técnico de marca blanca e informes de seguridad pasiva

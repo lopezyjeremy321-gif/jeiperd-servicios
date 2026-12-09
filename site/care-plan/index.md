@@ -3,7 +3,7 @@ title: "Website care plan for small businesses | Jeiperd"
 description: "Daily backups with a monthly tested restore, staged updates with rollback and weekly accessibility and security checks. From $79/month. Book 15 minutes."
 url: "https://jeiperd-servicios.vercel.app/care-plan/"
 lang: "en"
-updated: "2026-12-04"
+updated: "2026-12-08"
 ---
 
 # Website care plan: tested backups, safe updates and weekly checks

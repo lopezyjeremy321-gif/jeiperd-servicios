@@ -3,7 +3,7 @@ title: "Todos los servicios y casos para pymes | Jeiperd"
 description: "Todos los servicios y casos públicos de Jeiperd Solutions: seguridad, accesibilidad, automatización e IA, cada uno con su propia página. Agenda 15 min."
 url: "https://jeiperd-servicios.vercel.app/es/todos-los-servicios/"
 lang: "es"
-updated: "2026-12-04"
+updated: "2026-12-08"
 ---
 
 # Todos los servicios y casos para pequeñas empresas

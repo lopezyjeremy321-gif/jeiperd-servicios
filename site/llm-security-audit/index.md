@@ -3,7 +3,7 @@ title: "Fixed-price LLM security audit for chatbots | Jeiperd"
 description: "OWASP Top 10 for LLM Applications 2025 tests in staging, in English and Spanish, with code fixes. Fixed price from $1,500. Book 15 minutes."
 url: "https://jeiperd-servicios.vercel.app/llm-security-audit/"
 lang: "en"
-updated: "2026-12-04"
+updated: "2026-12-08"
 ---
 
 # LLM security audit at a fixed price, for chatbots and RAG apps

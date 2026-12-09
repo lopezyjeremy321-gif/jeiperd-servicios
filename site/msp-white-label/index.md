@@ -3,7 +3,7 @@ title: "White-label technician for MSPs | Jeiperd"
 description: "Remote L1/L2 tickets in English and Spanish, DMARC rollouts and monthly passive attack-surface reports under your brand. From $40/hour. Book 15 minutes."
 url: "https://jeiperd-servicios.vercel.app/msp-white-label/"
 lang: "en"
-updated: "2026-12-04"
+updated: "2026-12-08"
 ---
 
 # White-label technician and passive security reports

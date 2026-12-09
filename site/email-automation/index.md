@@ -3,7 +3,7 @@ title: "AI email triage with human approval | Jeiperd"
 description: "Your inbox sorted each morning with drafts ready; nothing is sent without your approval. Optional Zapier to n8n move. From $500 setup. Book 15 minutes."
 url: "https://jeiperd-servicios.vercel.app/email-automation/"
 lang: "en"
-updated: "2026-12-04"
+updated: "2026-12-08"
 ---
 
 # Email triage with human approval, and Zapier → n8n migration

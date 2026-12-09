@@ -3,7 +3,7 @@ title: "DMARC setup to p=reject for small businesses | Jeiperd"
 description: "Every legitimate sender found and fixed, then a staged move to p=reject with a rollback at each step. From $400 setup plus monitoring. Book 15 minutes."
 url: "https://jeiperd-servicios.vercel.app/dmarc/"
 lang: "en"
-updated: "2026-12-04"
+updated: "2026-12-08"
 ---
 
 # DMARC setup to p=reject without losing legitimate email

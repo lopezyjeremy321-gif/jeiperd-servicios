@@ -3,7 +3,7 @@ title: "Small business email security and accessibility | Jeiperd"
 description: "DMARC setup, WCAG 2.2 audits, website care plans and AI email triage for small businesses, in English and Spanish. Every demo is public. Book 15 minutes."
 url: "https://jeiperd-servicios.vercel.app/"
 lang: "en"
-updated: "2026-12-04"
+updated: "2026-12-08"
 ---
 
 # Email security, web accessibility and AI automation for small businesses

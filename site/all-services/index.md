@@ -3,7 +3,7 @@ title: "All services and case studies for small businesses | Jeiperd"
 description: "Every Jeiperd Solutions service and public case study in one place: security, accessibility, automation and AI, each with its own page. Book 15 minutes."
 url: "https://jeiperd-servicios.vercel.app/all-services/"
 lang: "en"
-updated: "2026-12-04"
+updated: "2026-12-08"
 ---
 
 # All services and case studies for small businesses

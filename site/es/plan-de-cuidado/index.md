@@ -3,7 +3,7 @@ title: "Plan de cuidado web para pequeñas empresas | Jeiperd"
 description: "Copias diarias con restauración probada cada mes, actualizaciones con vuelta atrás y revisiones semanales de accesibilidad y seguridad. Desde $79/mes."
 url: "https://jeiperd-servicios.vercel.app/es/plan-de-cuidado/"
 lang: "es"
-updated: "2026-12-04"
+updated: "2026-12-08"
 ---
 
 # Plan de cuidado web: copias probadas, actualizaciones seguras y revisiones semanales

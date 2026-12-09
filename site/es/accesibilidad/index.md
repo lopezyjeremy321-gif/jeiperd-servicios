@@ -3,7 +3,7 @@ title: "Auditoría WCAG 2.2 AA para tiendas en línea | Jeiperd"
 description: "Auditoría automática y manual de tu tienda, correcciones en el código, re-prueba con informe fechado y escaneo mensual. Desde $1.500. Agenda 15 minutos."
 url: "https://jeiperd-servicios.vercel.app/es/accesibilidad/"
 lang: "es"
-updated: "2026-12-04"
+updated: "2026-12-08"
 ---
 
 # Auditoría y corrección WCAG 2.2 AA para tiendas en línea

@@ -3,7 +3,7 @@ title: "Bilingual websites for law firms and contractors | Jeiperd"
 description: "Native Spanish and English site for immigration and injury attorneys and contractors: WCAG 2.2 AA, Consent Mode v2, intake form. From $600. Book a call."
 url: "https://jeiperd-servicios.vercel.app/shielded-website/"
 lang: "en"
-updated: "2026-12-04"
+updated: "2026-12-08"
 ---
 
 # Bilingual websites for law offices and contractors

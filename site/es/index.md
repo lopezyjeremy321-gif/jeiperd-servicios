@@ -3,7 +3,7 @@ title: "Seguridad de correo y accesibilidad para pymes | Jeiperd"
 description: "DMARC, auditorías WCAG 2.2, plan de cuidado web y triaje de correo con IA para pequeñas empresas, en español e inglés. Cada demo es pública. Agenda 15 min."
 url: "https://jeiperd-servicios.vercel.app/es/"
 lang: "es"
-updated: "2026-12-04"
+updated: "2026-12-08"
 ---
 
 # Seguridad de correo, accesibilidad web y automatización con IA para pymes

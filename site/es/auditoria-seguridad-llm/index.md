@@ -3,7 +3,7 @@ title: "Auditoría de seguridad LLM a precio fijo | Jeiperd"
 description: "Pruebas del OWASP Top 10 para LLM 2025 en staging, en español e inglés, con arreglos en código. Precio fijo desde $1.500. Agenda 15 minutos."
 url: "https://jeiperd-servicios.vercel.app/es/auditoria-seguridad-llm/"
 lang: "es"
-updated: "2026-12-04"
+updated: "2026-12-08"
 ---
 
 # Auditoría de seguridad LLM a precio fijo para chatbots y apps RAG

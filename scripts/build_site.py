@@ -196,7 +196,7 @@ def shell(lang, path, alt, title, desc, body, jsonld):
 
 def org_ld(lang):
     return {"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Jeiperd Solutions", "url": BASE + ("/es/" if lang == "es" else "/"),
-            "email": MAIL, "areaServed": ["US", "ES", "DO"], "availableLanguage": ["en", "es"], "founder": {"@type": "Person", "name": "Jeremy López"}, "sameAs": SAME,
+            "email": MAIL, "areaServed": ["US", "ES", "DO"], "knowsLanguage": ["en", "es"], "founder": {"@type": "Person", "name": "Jeremy López"}, "sameAs": SAME,
             "hasOfferCatalog": {"@type": "OfferCatalog", "name": UI[lang]["services"], "itemListElement": [
                 {"@type": "Offer", "url": BASE + path_of(o, lang), "price": o["min"], "priceCurrency": "USD",
                  "itemOffered": {"@type": "Service", "name": o[lang]["name"], "description": o[lang]["short"]}} for o in OFFERS]}}
@@ -241,7 +241,7 @@ def offer(o, lang):
             f'<div class="actions"><a class="btn ghost" href="{CAL}">{t["book"]}</a><a href="{"/es/" if lang == "es" else "/"}#servicios">{t["back"]}</a></div></section>')
     other = "en" if lang == "es" else "es"
     ld_service = {"@context": "https://schema.org", "@type": "Service", "name": d["name"], "description": d["short"], "provider": {"@type": "ProfessionalService", "name": "Jeiperd Solutions", "url": BASE},
-                  "areaServed": ["US", "ES", "DO"], "availableLanguage": ["en", "es"], "url": BASE + path_of(o, lang),
+                  "areaServed": ["US", "ES", "DO"], "url": BASE + path_of(o, lang),
                   "offers": {"@type": "Offer", "priceCurrency": "USD", "price": o["min"], "priceSpecification": {"@type": "PriceSpecification", "minPrice": o["min"], "priceCurrency": "USD"}}}
     ld_faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in d["faq"]]}
     return shell(lang, path_of(o, lang), path_of(o, other), d["name"] + " | Jeiperd", d["short"], body, [ld_service, ld_faq])

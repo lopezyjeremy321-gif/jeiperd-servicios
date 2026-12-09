@@ -3,7 +3,7 @@ title: "Web bilingüe para abogados y contratistas | Jeiperd"
 description: "Sitio en español nativo e inglés para abogados de inmigración y lesiones y contratistas: WCAG 2.2 AA, Consent Mode v2 y formulario. Desde $600. Agenda."
 url: "https://jeiperd-servicios.vercel.app/es/web-blindada/"
 lang: "es"
-updated: "2026-12-04"
+updated: "2026-12-08"
 ---
 
 # Web bilingüe para despachos de abogados y contratistas

@@ -3,7 +3,7 @@ title: "WCAG 2.2 AA audit and fixes for online stores | Jeiperd"
 description: "Automated and manual WCAG 2.2 AA audit of your store templates, code fixes, a dated retest and monthly scans. From $1,500. Book a 15-minute call."
 url: "https://jeiperd-servicios.vercel.app/accessibility/"
 lang: "en"
-updated: "2026-12-04"
+updated: "2026-12-08"
 ---
 
 # WCAG 2.2 AA audit and fixes for online stores
